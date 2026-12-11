@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f766e" />
+  <title>استبيان التهاب الرئة بفرط التحسس (HP) – مستشفى ابن سينا</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --primary-bg: #f0fdfa;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --danger: #dc2626;
+      --warning-bg: #fffbeb;
+      --warning-border: #f59e0b;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Tahoma', 'Segoe UI', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 92px;
+    }
+
+    /* Sticky Header & Progress */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 14px 16px 12px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+
+    .header-top {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .header-title {
+      font-size: 1rem;
+      font-weight: 800;
+      margin: 0;
+      line-height: 1.3;
+    }
+
+    .header-sub {
+      font-size: 0.78rem;
+      opacity: 0.9;
+      margin: 2px 0 0;
+    }
+
+    .header-badges {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .step-badge {
+      background: rgba(255,255,255,0.2);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .net-badge {
+      padding: 4px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+      background: rgba(16, 185, 129, 0.25);
+      color: #ecfdf5;
+      border: 1px solid rgba(167, 243, 208, 0.45);
+    }
+
+    .net-badge.offline {
+      background: #b45309;
+      color: #fffbeb;
+      border-color: #fcd34d;
+    }
+
+    .progress-track {
+      max-width: 680px;
+      margin: 10px auto 0;
+      height: 6px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 11%;
+      background: #5eead4;
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Offline / Sync Bar */
+    .sync-bar {
+      max-width: 680px;
+      margin: 12px auto 0;
+      padding: 0 12px;
+      display: none;
+    }
+
+    .sync-bar.show { display: block; }
+
+    .sync-card {
+      background: #fffbeb;
+      border: 1.5px solid #f59e0b;
+      border-radius: 12px;
+      padding: 10px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: #92400e;
+      font-weight: 700;
+    }
+
+    .sync-actions {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .sync-btn {
+      padding: 6px 12px;
+      border-radius: 8px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      background: #0f766e;
+      color: #fff;
+    }
+
+    .sync-btn.secondary {
+      background: #fde68a;
+      color: #78350f;
+    }
+
+    .sync-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Container */
+    .container {
+      max-width: 680px;
+      margin: 16px auto;
+      padding: 0 12px;
+    }
+
+    .step {
+      display: none;
+      animation: fadeSlide 0.28s ease;
+    }
+
+    .step.active { display: block; }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Section Card */
+    .section-banner {
+      background: var(--card);
+      border-right: 5px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+
+    .section-banner h2 {
+      margin: 0;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      font-weight: 800;
+    }
+
+    .section-banner p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .q-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      border: 1px solid #e2e8f0;
+    }
+
+    .q-label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.98rem;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .q-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-size: 0.82rem;
+      font-weight: 800;
+      margin-left: 6px;
+    }
+
+    /* Inputs */
+    input[type="text"],
+    input[type="number"],
+    input[type="date"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 12px 14px;
+      font-family: inherit;
+      font-size: 16px; /* Prevents iOS zoom */
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #fff;
+      color: var(--text);
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    @media (max-width: 440px) {
+      .grid-2.stack-sm { grid-template-columns: 1fr; }
+    }
+
+    /* Touch-friendly Option Pills */
+    .options-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .options-group.vertical {
+      flex-direction: column;
+    }
+
+    .opt-pill {
+      position: relative;
+      flex: 1 1 auto;
+      min-width: 90px;
+    }
+
+    .opt-pill input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .opt-pill span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: #f8fafc;
+      font-weight: 600;
+      font-size: 0.93rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.18s ease;
+      user-select: none;
+    }
+
+    .options-group.vertical .opt-pill span {
+      justify-content: flex-start;
+      text-align: right;
+    }
+
+    .opt-pill input:checked + span {
+      background: var(--primary-bg);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+      box-shadow: 0 0 0 1px var(--primary);
+      font-weight: 700;
+    }
+
+    /* Conditional Sub-Panel */
+    .sub-panel {
+      display: none;
+      margin-top: 14px;
+      padding: 14px;
+      background: #f8fafc;
+      border-radius: 10px;
+      border-right: 3px solid var(--primary);
+      animation: fadeSlide 0.22s ease;
+    }
+
+    .sub-panel.show { display: block; }
+
+    .sub-label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--muted);
+      margin: 10px 0 6px;
+    }
+
+    .sub-label:first-child { margin-top: 0; }
+
+    /* Gate Card */
+    .gate-card {
+      background: var(--warning-bg);
+      border: 1.5px solid var(--warning-border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .gate-title {
+      font-weight: 800;
+      color: #92400e;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .skip-notice {
+      display: none;
+      background: #ecfdf5;
+      border: 1px solid #10b981;
+      color: #065f46;
+      padding: 14px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .skip-notice.show { display: block; }
+
+    /* Info Box */
+    .info-box {
+      background: var(--primary-bg);
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.92rem;
+      color: #134e4a;
+      margin-bottom: 14px;
+    }
+
+    /* Local Archive Box */
+    .archive-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-top: 12px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .archive-box.show { display: flex; }
+
+    /* Consent Checkbox */
+    .consent-box {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      cursor: pointer;
+    }
+
+    .consent-box input {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--primary);
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    /* Researcher Toggle Box */
+    .researcher-toggle {
+      width: 100%;
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      margin-bottom: 12px;
+    }
+
+    .domain-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .chip.pos {
+      background: #fef2f2;
+      color: #b91c1c;
+      border: 1px solid #fca5a5;
+    }
+
+    /* Sticky Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-top: 1px solid #e2e8f0;
+      padding: 12px 16px;
+      z-index: 60;
+    }
+
+    .bottom-nav-inner {
+      max-width: 680px;
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn {
+      flex: 1;
+      padding: 13px 18px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s, opacity 0.2s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.28);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: var(--text);
+      flex: 0.65;
+    }
+
+    .btn-success {
+      background: #059669;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+    }
+
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 76px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #991b1b;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 100;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+      display: none;
+      max-width: 92%;
+      text-align: center;
+    }
+
+    .toast.success { background: #065f46; }
+
+    /* Success Screen */
+    .success-card {
+      text-align: center;
+      padding: 32px 20px;
+      background: #fff;
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .success-icon {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 14px;
+      background: #d1fae5;
+      color: #059669;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      font-weight: 800;
+    }
+
+    .success-icon.offline-saved {
+      background: #fef3c7;
+      color: #b45309;
+    }
+  </style>
+</head>
+<body>
+
+<div class="toast" id="toast"></div>
+
+<header class="app-header">
+  <div class="header-top">
+    <div>
+      <h1 class="header-title">استبيان التهاب الرئة بفرط التحسس (HP)</h1>
+      <p class="header-sub">مستشفى ابن سينا التعليمي – الموصل (نسخة ERS لبيئة نينوى)</p>
+    </div>
+    <div class="header-badges">
+      <div class="net-badge" id="netBadge">متصل</div>
+      <div class="step-badge" id="stepBadge">البداية</div>
+    </div>
+  </div>
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
+</header>
+
+<!-- Offline / Pending Sync Banner -->
+<div class="sync-bar" id="syncBar">
+  <div class="sync-card">
+    <span id="syncStatusText">⏳ توجد استمارات محفوظة محلياً بانتظار المزامنة</span>
+    <div class="sync-actions">
+      <button type="button" class="sync-btn" id="syncNowBtn">🔄 مزامنة الآن</button>
+      <button type="button" class="sync-btn secondary" id="exportAllTopBtn">📥 تصدير الكل (CSV)</button>
+    </div>
+  </div>
+</div>
+
+<main class="container">
+  <form id="hpForm" novalidate>
+
+    <!-- ================= STEP 0: WELCOME & CONSENT ================= -->
+    <section class="step active" data-step="0" data-title="البداية">
+      <div class="section-banner">
+        <h2>استبيان التقييم الشامل للتعرضات البيئية والمهنية</h2>
+        <p>دراسة بحثية لمرضى التهاب الرئة بفرط التحسس (Hypersensitivity Pneumonitis)</p>
+      </div>
+
+      <div class="info-box">
+        <strong>توجيه مهم قبل البدء:</strong><br>
+        تشمل الأسئلة التالية <strong>أي تعرض حالي أو سابق</strong> (حتى لو انتهى قبل سنوات، وخصوصاً قبل ظهور ضيق النفس أو السعال)، سواء في البيت، السطح، الحديقة، العمل، أو عند الجيران.
+      </div>
+
+      <div class="q-card">
+        <div class="grid-2 stack-sm">
+          <div>
+            <label class="sub-label" for="form_id">رقم الاستمارة / Study ID (اختياري للمريض)</label>
+            <input type="text" id="form_id" name="form_id" placeholder="مثال: HP-001">
+          </div>
+          <div>
+            <label class="sub-label" for="form_date">التاريخ</label>
+            <input type="date" id="form_date" name="form_date">
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <label class="q-label">الموافقة على المشاركة البحثية (Informed Consent)</label>
+        <p style="font-size:0.88rem; color:var(--muted); margin-top:0;">
+          تُستخدم إجاباتك لأغراض البحث العلمي الطبي فقط في مستشفى ابن سينا التعليمي مع الحفاظ الكامل على سرية المعلومات وعدم نشر أي بيانات شخصية.
+        </p>
+        <label class="consent-box">
+          <input type="checkbox" id="consent" name="consent" value="نعم" required>
+          <span><strong>أوافق طوعاً على المشاركة</strong> في هذا الاستبيان البحثي وأؤكد صحة المعلومات المقدمة قدر الإمكان.</span>
+        </label>
+      </div>
+
+      <!-- Local Device Archive Info (for researcher) -->
+      <div class="archive-box" id="archiveBox">
+        <span id="archiveCountText">💾 محفوظ على هذا الجهاز: 0 استمارة</span>
+        <button type="button" class="sync-btn secondary" id="exportAllHomeBtn">📥 تنزيل كل الاستمارات (Excel CSV)</button>
+      </div>
+    </section>
+
+    <!-- ================= STEP 1: DEMOGRAPHICS ================= -->
+    <section class="step" data-step="1" data-title="1 / 7">
+      <div class="section-banner">
+        <h2>أولاً: البيانات الأساسية والنمط السريري الأولي</h2>
+        <p>معلومات عامة عن العمر، السكن، المهنة، وبداية الأعراض</p>
+      </div>
+
+      <div class="q-card">
+        <div class="grid-2">
+          <div>
+            <label class="q-label"><span class="q-num">1</span>العمر (سنة)</label>
+            <input type="number" name="s1_age" min="18" max="110" placeholder="مثال: 45" required>
+          </div>
+          <div>
+            <label class="q-label">الجنس</label>
+            <div class="options-group">
+              <label class="opt-pill"><input type="radio" name="s1_sex" value="ذكر" required><span>ذكر</span></label>
+              <label class="opt-pill"><input type="radio" name="s1_sex" value="أنثى"><span>أنثى</span></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">2</span>السكن (الحالي أو السكن الأطول سابقاً)</label>
+        <div class="options-group vertical">
+          <label class="opt-pill"><input type="radio" name="s1_residence" value="الموصل - أيسر" data-toggle="res_detail_panel" data-show-val="قضاء/ناحية"><span>الموصل – أيسر</span></label>
+          <label class="opt-pill"><input type="radio" name="s1_residence" value="الموصل - أيمن" data-toggle="res_detail_panel" data-show-val="قضاء/ناحية"><span>الموصل – أيمن</span></label>
+          <label class="opt-pill"><input type="radio" name="s1_residence" value="قضاء/ناحية" data-toggle="res_detail_panel" data-show-val="قضاء/ناحية"><span>قضاء / ناحية</span></label>
+          <label class="opt-pill"><input type="radio" name="s1_residence" value="قرية" data-toggle="res_detail_panel" data-show-val="قضاء/ناحية"><span>قرية</span></label>
+        </div>
+        <div class="sub-panel" id="res_detail_panel">
+          <label class="sub-label">اذكر اسم القضاء أو الناحية:</label>
+          <input type="text" name="s1_residence_detail" placeholder="اكتب اسم القضاء/الناحية">
+        </div>
+      </div>
+
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">3</span>المهنة</label>
+        <label class="sub-label">المهنة الحالية:</label>
+        <input type="text" name="s1_current_job" placeholder="مثال: ربة بيت، موظف، نجار، فلاح...">
+        <label class="sub-label">المهن السابقة (إن وجدت):</label>
+        <input type="text" name="s1_prev_jobs" placeholder="اذكر أي مهن سابقة">
+      </div>
+
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">4</span>التدخين</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s1_smoking" value="غير مدخن"><span>غير مدخن</span></label>
+          <label class="opt-pill"><input type="radio" name="s1_smoking" value="مدخن حالياً"><span>مدخن حالياً</span></label>
+          <label class="opt-pill"><input type="radio" name="s1_smoking" value="مدخن سابقاً"><span>مدخن سابقاً</span></label>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">5</span>مدة الأعراض التنفسية حتى الآن</label>
+        <div class="grid-2">
+          <input type="number" name="s1_symptom_duration_val" min="0" step="0.5" placeholder="الرقم (مثال: 6)">
+          <select name="s1_symptom_duration_unit">
+            <option value="شهر">شهر</option>
+            <option value="سنة">سنة</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">6</span>هل بدأت الأعراض أو تتكرر كنوبات تشبه الإنفلونزا (قشعريرة، حرارة خفيفة، تعب، ضيق نفس وسعال) بعد ساعات من التواجد في مكان معين؟</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s1_flu_like" value="نعم"><span>نعم</span></label>
+          <label class="opt-pill"><input type="radio" name="s1_flu_like" value="لا"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s1_flu_like" value="غير متأكد"><span>غير متأكد</span></label>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 2: AVIAN & ANIMAL ================= -->
+    <section class="step" data-step="2" data-title="2 / 7">
+      <div class="section-banner">
+        <h2>ثانياً: البروتينات الحيوانية والطيور</h2>
+        <p>Avian & Animal Antigens</p>
+      </div>
+
+      <!-- 2.1 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">1</span>هل ربيت طيوراً أو سكنت في بيت تُربى فيه طيور (حالياً أو سابقاً)؟</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s2_1_birds" value="لا" data-toggle="p_s2_1" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s2_1_birds" value="نعم" data-toggle="p_s2_1" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s2_1">
+          <div class="grid-2 stack-sm">
+            <div>
+              <label class="sub-label">الحالة:</label>
+              <div class="options-group">
+                <label class="opt-pill"><input type="radio" name="s2_1_status" value="حالي"><span>حالي</span></label>
+                <label class="opt-pill"><input type="radio" name="s2_1_status" value="سابق"><span>سابق</span></label>
+              </div>
+            </div>
+            <div>
+              <label class="sub-label">المدة (سنة):</label>
+              <input type="number" name="s2_1_years" min="0" step="0.5" placeholder="عدد السنوات">
+            </div>
+          </div>
+
+          <label class="sub-label">النوع (يمكن اختيار أكثر من نوع):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="checkbox" name="s2_1_types" value="حمام"><span>حمام</span></label>
+            <label class="opt-pill"><input type="checkbox" name="s2_1_types" value="دجاج"><span>دجاج</span></label>
+            <label class="opt-pill"><input type="checkbox" name="s2_1_types" value="بط/وز/ديك رومي"><span>بط / وز / ديك رومي</span></label>
+            <label class="opt-pill"><input type="checkbox" name="s2_1_types" value="طيور زينة/كناري/بلابل/ببغاء"><span>طيور زينة / كناري / بلابل / ببغاء</span></label>
+            <label class="opt-pill"><input type="checkbox" name="s2_1_types" value="أخرى"><span>أخرى</span></label>
+          </div>
+          <input type="text" name="s2_1_other_type" placeholder="إذا اخترت أخرى، اذكر النوع..." style="margin-top:8px;">
+
+          <label class="sub-label">المكان (يمكن اختيار أكثر من مكان):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="checkbox" name="s2_1_locations" value="السطح"><span>السطح</span></label>
+            <label class="opt-pill"><input type="checkbox" name="s2_1_locations" value="الطارمة/الحديقة"><span>الطارمة / الحديقة</span></label>
+            <label class="opt-pill"><input type="checkbox" name="s2_1_locations" value="داخل البيت"><span>داخل البيت</span></label>
+            <label class="opt-pill"><input type="checkbox" name="s2_1_locations" value="مكان العمل"><span>مكان العمل</span></label>
+          </div>
+
+          <label class="sub-label">التماس المباشر (تنظيف الأقفاص، كنس السطح من الفضلات، التعامل مع الريش):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s2_1_direct_contact" value="لا"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s2_1_direct_contact" value="نعم"><span>نعم</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2.2 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">2</span>التعرض غير المباشر للطيور (تربية الجيران الملاصقين للحمام/الدواجن على السطح، أو التردد على أسواق الطيور ومربيها):</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s2_2_indirect_birds" value="لا" data-toggle="p_s2_2" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s2_2_indirect_birds" value="نعم" data-toggle="p_s2_2" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s2_2">
+          <label class="sub-label">التفاصيل:</label>
+          <input type="text" name="s2_2_details" placeholder="مثال: جيران يربون حمام...">
+          <label class="sub-label">المدة (سنة):</label>
+          <input type="number" name="s2_2_years" min="0" step="0.5" placeholder="عدد السنوات">
+        </div>
+      </div>
+
+      <!-- 2.3 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">3</span>استخدام وسائد (مخدات)، ألحفة، أو ملابس محشوة بالريش الطبيعي (ريش البط/الإوز/الدجاج):</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s2_3_feathers" value="لا" data-toggle="p_s2_3" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s2_3_feathers" value="نعم" data-toggle="p_s2_3" data-show-val="نعم"><span>نعم</span></label>
+          <label class="opt-pill"><input type="radio" name="s2_3_feathers" value="لا أعلم" data-toggle="p_s2_3" data-show-val="نعم"><span>لا أعلم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s2_3">
+          <label class="sub-label">المدة (سنة):</label>
+          <input type="number" name="s2_3_years" min="0" step="0.5" placeholder="عدد السنوات">
+        </div>
+      </div>
+
+      <!-- 2.4 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">4</span>استخدام أو تنجيد فُرش ووسائد من الصوف الطبيعي أو القطن المخزون منذ فترة طويلة (خاصة في أماكن رطبة):</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s2_4_wool_cotton" value="لا" data-toggle="p_s2_4" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s2_4_wool_cotton" value="نعم" data-toggle="p_s2_4" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s2_4">
+          <label class="sub-label">المدة (سنة):</label>
+          <input type="number" name="s2_4_years" min="0" step="0.5" placeholder="عدد السنوات">
+        </div>
+      </div>
+
+      <!-- 2.5 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">5</span>تربية أو مخالطة حيوانات أخرى (أغنام، أبقار، ماعز، خيول، أرانب) أو التعامل مع الصوف الخام والجلود:</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s2_5_other_animals" value="لا" data-toggle="p_s2_5" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s2_5_other_animals" value="نعم" data-toggle="p_s2_5" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s2_5">
+          <label class="sub-label">النوع:</label>
+          <input type="text" name="s2_5_type" placeholder="مثال: أغنام، أبقار...">
+          <div class="grid-2 stack-sm" style="margin-top:8px;">
+            <div>
+              <label class="sub-label">الحالة:</label>
+              <div class="options-group">
+                <label class="opt-pill"><input type="radio" name="s2_5_status" value="حالي"><span>حالي</span></label>
+                <label class="opt-pill"><input type="radio" name="s2_5_status" value="سابق"><span>سابق</span></label>
+              </div>
+            </div>
+            <div>
+              <label class="sub-label">المدة (سنة):</label>
+              <input type="number" name="s2_5_years" min="0" step="0.5" placeholder="عدد السنوات">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 3: FUNGI & MOLD ================= -->
+    <section class="step" data-step="3" data-title="3 / 7">
+      <div class="section-banner">
+        <h2>ثالثاً: الفطريات والعفن والرطوبة المنزلية</h2>
+        <p>Fungi & Domestic Mold</p>
+      </div>
+
+      <!-- 3.1 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">1</span>وجود رطوبة، تقشّر صبغ، أو عفن ظاهر (أسود/أخضر/أبيض) على جدران البيت، السقف، الحمامات، أو السرداب:</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s3_1_mold" value="لا" data-toggle="p_s3_1" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s3_1_mold" value="نعم" data-toggle="p_s3_1" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s3_1">
+          <div class="grid-2 stack-sm">
+            <div>
+              <label class="sub-label">الحالة:</label>
+              <div class="options-group">
+                <label class="opt-pill"><input type="radio" name="s3_1_status" value="حالي"><span>حالي</span></label>
+                <label class="opt-pill"><input type="radio" name="s3_1_status" value="سابق"><span>سابق</span></label>
+              </div>
+            </div>
+            <div>
+              <label class="sub-label">المدة (سنة):</label>
+              <input type="number" name="s3_1_years" min="0" step="0.5" placeholder="عدد السنوات">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.2 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">2</span>حدوث تسرب مياه مستمر، رطوبة في الأساسات، أو طفح/فيضان سابق في المنزل:</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s3_2_water_leak" value="لا" data-toggle="p_s3_2" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s3_2_water_leak" value="نعم" data-toggle="p_s3_2" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s3_2">
+          <label class="sub-label">المدة (سنة):</label>
+          <input type="number" name="s3_2_years" min="0" step="0.5" placeholder="عدد السنوات">
+        </div>
+      </div>
+
+      <!-- 3.3 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">3</span>طبيعة البناء والتهوية:</label>
+        <div class="options-group vertical">
+          <label class="opt-pill"><input type="radio" name="s3_3_building_type" value="بناء حديث (بلوك/سمنت)"><span>بناء حديث (بلوك / سمنت)</span></label>
+          <label class="opt-pill"><input type="radio" name="s3_3_building_type" value="بناء قديم (حجر حلّان وجص أو سقف خشبي/جندل)"><span>بناء قديم (حجر حلّان وجص أو سقف خشبي/جندل)</span></label>
+        </div>
+        <label class="sub-label" style="margin-top:12px;">هل تهوية المنزل ضعيفة أو لا تدخله الشمس جيداً؟</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s3_3_poor_ventilation" value="لا"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s3_3_poor_ventilation" value="نعم"><span>نعم</span></label>
+        </div>
+      </div>
+
+      <!-- 3.4 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">4</span>استخدام المبردات الصحراوية (الماء وحشوات القش أو الكرتون) في الصيف:</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s3_4_evap_cooler" value="لا" data-toggle="p_s3_4" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s3_4_evap_cooler" value="نعم" data-toggle="p_s3_4" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s3_4">
+          <label class="sub-label">تُنظف وتُبدل حشواتها بانتظام؟</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s3_4_cooler_cleaned" value="نعم"><span>نعم</span></label>
+            <label class="opt-pill"><input type="radio" name="s3_4_cooler_cleaned" value="لا"><span>لا</span></label>
+          </div>
+          <label class="sub-label">تنبعث منها رائحة عفن أو تظهر طحالب خضراء؟</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s3_4_cooler_mold" value="نعم"><span>نعم</span></label>
+            <label class="opt-pill"><input type="radio" name="s3_4_cooler_mold" value="لا"><span>لا</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.5 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">5</span>استخدام أجهزة التكييف (السبلت أو المركزي):</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s3_5_ac" value="لا" data-toggle="p_s3_5" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s3_5_ac" value="نعم" data-toggle="p_s3_5" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s3_5">
+          <label class="sub-label">تُنظف فلاترها ومجاري تصريف الماء بانتظام؟</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s3_5_ac_cleaned" value="نعم"><span>نعم</span></label>
+            <label class="opt-pill"><input type="radio" name="s3_5_ac_cleaned" value="لا"><span>لا</span></label>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3.6 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">6</span>تخزين المؤونة الغذائية (حنطة، برغل، بهارات، أعشاب)، السجاد، أو الكتب والكراتين في مخزن أو سرداب رطب:</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s3_6_damp_storage" value="لا" data-toggle="p_s3_6" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s3_6_damp_storage" value="نعم" data-toggle="p_s3_6" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s3_6">
+          <label class="sub-label">النوع:</label>
+          <input type="text" name="s3_6_type" placeholder="مثال: مؤونة، سجاد، كتب...">
+          <label class="sub-label">المدة (سنة):</label>
+          <input type="number" name="s3_6_years" min="0" step="0.5" placeholder="عدد السنوات">
+        </div>
+      </div>
+
+      <!-- 3.7 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">7</span>وجود نباتات ظل داخلية كثيرة (تربة رطبة داخل الغرف) أو العناية بحديقة منزلية ذات تربة رطبة وأوراق متحللة:</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s3_7_plants" value="لا" data-toggle="p_s3_7" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s3_7_plants" value="نعم" data-toggle="p_s3_7" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s3_7">
+          <label class="sub-label">المدة (سنة):</label>
+          <input type="number" name="s3_7_years" min="0" step="0.5" placeholder="عدد السنوات">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 4: WATER AEROSOLS ================= -->
+    <section class="step" data-step="4" data-title="4 / 7">
+      <div class="section-banner">
+        <h2>رابعاً: المياه الملوثة والرذاذ</h2>
+        <p>NTM & Water Aerosols</p>
+      </div>
+
+      <!-- 4.1 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">1</span>استخدام أجهزة ترطيب الهواء (Humidifiers) أو أجهزة التبخير المنزلي بالماء بشكل متكرر:</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s4_1_humidifier" value="لا" data-toggle="p_s4_1" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s4_1_humidifier" value="نعم" data-toggle="p_s4_1" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s4_1">
+          <label class="sub-label">المدة (سنة):</label>
+          <input type="number" name="s4_1_years" min="0" step="0.5" placeholder="عدد السنوات">
+        </div>
+      </div>
+
+      <!-- 4.2 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">2</span>وجود خزانات مياه (تانكيات) مكشوفة، آبار، أو أنابيب مياه قديمة يظهر فيها ركود أو طحالب/روائح:</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s4_2_water_tanks" value="لا" data-toggle="p_s4_2" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s4_2_water_tanks" value="نعم" data-toggle="p_s4_2" data-show-val="نعم"><span>نعم</span></label>
+          <label class="opt-pill"><input type="radio" name="s4_2_water_tanks" value="لا أعلم" data-toggle="p_s4_2" data-show-val="نعم"><span>لا أعلم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s4_2">
+          <label class="sub-label">المدة (سنة):</label>
+          <input type="number" name="s4_2_years" min="0" step="0.5" placeholder="عدد السنوات">
+        </div>
+      </div>
+
+      <!-- 4.3 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">3</span>التعرض المتكرر لرذاذ المياه في البيئة أو العمل (مرشات التبريد الرذاذي في المقاهي والمطاعم، محطات غسل السيارات، المسابح المغلقة، أو الحمامات البخارية الشعبية):</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s4_3_water_aerosols" value="لا" data-toggle="p_s4_3" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s4_3_water_aerosols" value="نعم" data-toggle="p_s4_3" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s4_3">
+          <label class="sub-label">التفاصيل:</label>
+          <input type="text" name="s4_3_details" placeholder="مثال: غسل سيارات، مرشات مقهى...">
+          <label class="sub-label">المدة (سنة):</label>
+          <input type="number" name="s4_3_years" min="0" step="0.5" placeholder="عدد السنوات">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 5: AGRICULTURE & ORGANIC DUSTS ================= -->
+    <section class="step" data-step="5" data-title="5 / 7">
+      <div class="section-banner">
+        <h2>خامساً: الزراعة والمواد العضوية والغبار الغذائي</h2>
+        <p>Thermophilic Bacteria & Organic Dusts</p>
+      </div>
+
+      <div class="gate-card">
+        <div class="gate-title">سؤال البوابة للقسم الخامس:</div>
+        <label class="q-label" style="margin-bottom:10px;">هل سبق أن عملت أو عشت في بيئة زراعية، أو تعاملت بشكل متكرر مع الحبوب، التبن، الأغذية، الخشب، أو التنور الطيني؟</label>
+        <div class="options-group vertical">
+          <label class="opt-pill"><input type="radio" name="s5_gate" value="لا" data-gate="s5_body" data-skip="s5_skip"><span>لا (تجاوز القسم الخامس بالكامل وانتقل للسادس)</span></label>
+          <label class="opt-pill"><input type="radio" name="s5_gate" value="نعم" data-gate="s5_body" data-skip="s5_skip"><span>نعم (أكمل الفقرات أدناه)</span></label>
+        </div>
+      </div>
+
+      <div class="skip-notice" id="s5_skip">✓ تم تجاوز القسم الخامس — اضغط "التالي" للانتقال مباشرة للقسم السادس.</div>
+
+      <div id="s5_body" style="display:none;">
+        <!-- 5.1 -->
+        <div class="q-card">
+          <label class="q-label"><span class="q-num">1</span>الزراعة، البستنة، أو التعامل مع السماد العضوي (الكمبوست/الدبال/مخلفات الحيوانات):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s5_1_farming" value="لا" data-toggle="p_s5_1" data-show-val="نعم"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s5_1_farming" value="نعم" data-toggle="p_s5_1" data-show-val="نعم"><span>نعم</span></label>
+          </div>
+          <div class="sub-panel" id="p_s5_1">
+            <div class="grid-2 stack-sm">
+              <div><label class="sub-label">الحالة:</label><div class="options-group"><label class="opt-pill"><input type="radio" name="s5_1_status" value="حالي"><span>حالي</span></label><label class="opt-pill"><input type="radio" name="s5_1_status" value="سابق"><span>سابق</span></label></div></div>
+              <div><label class="sub-label">المدة (سنة):</label><input type="number" name="s5_1_years" min="0" step="0.5" placeholder="السنوات"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.2 -->
+        <div class="q-card">
+          <label class="q-label"><span class="q-num">2</span>التعامل مع القش، التبن، الأعلاف الحيوانية، أو تخزين الحطب/الوقود العضوي للتنور الطيني (خاصة الرطب أو المخزون):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s5_2_hay_tandoor" value="لا" data-toggle="p_s5_2" data-show-val="نعم"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s5_2_hay_tandoor" value="نعم" data-toggle="p_s5_2" data-show-val="نعم"><span>نعم</span></label>
+          </div>
+          <div class="sub-panel" id="p_s5_2">
+            <div class="grid-2 stack-sm">
+              <div><label class="sub-label">الحالة:</label><div class="options-group"><label class="opt-pill"><input type="radio" name="s5_2_status" value="حالي"><span>حالي</span></label><label class="opt-pill"><input type="radio" name="s5_2_status" value="سابق"><span>سابق</span></label></div></div>
+              <div><label class="sub-label">المدة (سنة):</label><input type="number" name="s5_2_years" min="0" step="0.5" placeholder="السنوات"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.3 -->
+        <div class="q-card">
+          <label class="q-label"><span class="q-num">3</span>التعامل مع الحبوب المخزونة (الحنطة، الشعير، الذرة) في المخازن، السايلوات، أو المنزل:</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s5_3_grains" value="لا" data-toggle="p_s5_3" data-show-val="نعم"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s5_3_grains" value="نعم" data-toggle="p_s5_3" data-show-val="نعم"><span>نعم</span></label>
+          </div>
+          <div class="sub-panel" id="p_s5_3">
+            <div class="grid-2 stack-sm">
+              <div><label class="sub-label">الحالة:</label><div class="options-group"><label class="opt-pill"><input type="radio" name="s5_3_status" value="حالي"><span>حالي</span></label><label class="opt-pill"><input type="radio" name="s5_3_status" value="سابق"><span>سابق</span></label></div></div>
+              <div><label class="sub-label">المدة (سنة):</label><input type="number" name="s5_3_years" min="0" step="0.5" placeholder="السنوات"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.4 -->
+        <div class="q-card">
+          <label class="q-label"><span class="q-num">4</span>العمل في المطاحن، معامل الطحين، المخابز والأفران (غبار الدقيق والنخالة):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s5_4_flour_bakery" value="لا" data-toggle="p_s5_4" data-show-val="نعم"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s5_4_flour_bakery" value="نعم" data-toggle="p_s5_4" data-show-val="نعم"><span>نعم</span></label>
+          </div>
+          <div class="sub-panel" id="p_s5_4">
+            <div class="grid-2 stack-sm">
+              <div><label class="sub-label">الحالة:</label><div class="options-group"><label class="opt-pill"><input type="radio" name="s5_4_status" value="حالي"><span>حالي</span></label><label class="opt-pill"><input type="radio" name="s5_4_status" value="سابق"><span>سابق</span></label></div></div>
+              <div><label class="sub-label">المدة (سنة):</label><input type="number" name="s5_4_years" min="0" step="0.5" placeholder="السنوات"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 5.5 -->
+        <div class="q-card">
+          <label class="q-label"><span class="q-num">5</span>العمل في العطارة، التوابل والبهارات، طحن القهوة/الشاي، الأعشاب المجففة، أو صناعة الأجبان المحلية (الجبن الموصلي) والمخللات:</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s5_5_spices_cheese" value="لا" data-toggle="p_s5_5" data-show-val="نعم"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s5_5_spices_cheese" value="نعم" data-toggle="p_s5_5" data-show-val="نعم"><span>نعم</span></label>
+          </div>
+          <div class="sub-panel" id="p_s5_5">
+            <label class="sub-label">النوع:</label>
+            <input type="text" name="s5_5_type" placeholder="مثال: عطارة، جبن موصلي، مخللات...">
+            <label class="sub-label">المدة (سنة):</label>
+            <input type="number" name="s5_5_years" min="0" step="0.5" placeholder="عدد السنوات">
+          </div>
+        </div>
+
+        <!-- 5.6 -->
+        <div class="q-card">
+          <label class="q-label"><span class="q-num">6</span>العمل في النجارة، المناشر، معامل الأثاث، أو التنجيد/الندافة (نشارة الخشب، القطن، الصوف):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s5_6_wood_upholstery" value="لا" data-toggle="p_s5_6" data-show-val="نعم"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s5_6_wood_upholstery" value="نعم" data-toggle="p_s5_6" data-show-val="نعم"><span>نعم</span></label>
+          </div>
+          <div class="sub-panel" id="p_s5_6">
+            <div class="grid-2 stack-sm">
+              <div><label class="sub-label">الحالة:</label><div class="options-group"><label class="opt-pill"><input type="radio" name="s5_6_status" value="حالي"><span>حالي</span></label><label class="opt-pill"><input type="radio" name="s5_6_status" value="سابق"><span>سابق</span></label></div></div>
+              <div><label class="sub-label">المدة (سنة):</label><input type="number" name="s5_6_years" min="0" step="0.5" placeholder="السنوات"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 6: OCCUPATIONAL & CHEMICAL ================= -->
+    <section class="step" data-step="6" data-title="6 / 7">
+      <div class="section-banner">
+        <h2>سادساً: المستضدات الصناعية والكيميائية</h2>
+        <p>Occupational & Chemical Antigens</p>
+      </div>
+
+      <div class="gate-card">
+        <div class="gate-title">سؤال البوابة للقسم السادس:</div>
+        <label class="q-label" style="margin-bottom:10px;">هل سبق أن عملت في معامل، ورش صناعية (الحي الصناعي)، صباغة، أو مختبرات؟</label>
+        <div class="options-group vertical">
+          <label class="opt-pill"><input type="radio" name="s6_gate" value="لا" data-gate="s6_body" data-skip="s6_skip"><span>لا (تجاوز القسم السادس بالكامل وانتقل للسابع)</span></label>
+          <label class="opt-pill"><input type="radio" name="s6_gate" value="نعم" data-gate="s6_body" data-skip="s6_skip"><span>نعم (أكمل الفقرات أدناه)</span></label>
+        </div>
+      </div>
+
+      <div class="skip-notice" id="s6_skip">✓ تم تجاوز القسم السادس — اضغط "التالي" للانتقال مباشرة للقسم السابع.</div>
+
+      <div id="s6_body" style="display:none;">
+        <!-- 6.1 -->
+        <div class="q-card">
+          <label class="q-label"><span class="q-num">1</span>الخراطة، الحدادة، أو ورش المعادن التي تستخدم سوائل التبريد والتشحيم (Metalworking fluids):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s6_1_metalworking" value="لا" data-toggle="p_s6_1" data-show-val="نعم"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s6_1_metalworking" value="نعم" data-toggle="p_s6_1" data-show-val="نعم"><span>نعم</span></label>
+          </div>
+          <div class="sub-panel" id="p_s6_1">
+            <div class="grid-2 stack-sm">
+              <div><label class="sub-label">الحالة:</label><div class="options-group"><label class="opt-pill"><input type="radio" name="s6_1_status" value="حالي"><span>حالي</span></label><label class="opt-pill"><input type="radio" name="s6_1_status" value="سابق"><span>سابق</span></label></div></div>
+              <div><label class="sub-label">المدة (سنة):</label><input type="number" name="s6_1_years" min="0" step="0.5" placeholder="السنوات"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.2 -->
+        <div class="q-card">
+          <label class="q-label"><span class="q-num">2</span>ورش صبغ السيارات (الرش)، الأصباغ، البلاستيك، الفوم العازل (الإيزوسيانات/البولي يوريثان)، أو اللواصق الصناعية:</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s6_2_paint_foam" value="لا" data-toggle="p_s6_2" data-show-val="نعم"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s6_2_paint_foam" value="نعم" data-toggle="p_s6_2" data-show-val="نعم"><span>نعم</span></label>
+          </div>
+          <div class="sub-panel" id="p_s6_2">
+            <div class="grid-2 stack-sm">
+              <div><label class="sub-label">الحالة:</label><div class="options-group"><label class="opt-pill"><input type="radio" name="s6_2_status" value="حالي"><span>حالي</span></label><label class="opt-pill"><input type="radio" name="s6_2_status" value="سابق"><span>سابق</span></label></div></div>
+              <div><label class="sub-label">المدة (سنة):</label><input type="number" name="s6_2_years" min="0" step="0.5" placeholder="السنوات"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.3 -->
+        <div class="q-card">
+          <label class="q-label"><span class="q-num">3</span>معامل النسيج، الغزل، الخياطة الصناعية، أو مغاسل وتنظيف السجاد:</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s6_3_textile_carpet" value="لا" data-toggle="p_s6_3" data-show-val="نعم"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s6_3_textile_carpet" value="نعم" data-toggle="p_s6_3" data-show-val="نعم"><span>نعم</span></label>
+          </div>
+          <div class="sub-panel" id="p_s6_3">
+            <div class="grid-2 stack-sm">
+              <div><label class="sub-label">الحالة:</label><div class="options-group"><label class="opt-pill"><input type="radio" name="s6_3_status" value="حالي"><span>حالي</span></label><label class="opt-pill"><input type="radio" name="s6_3_status" value="سابق"><span>سابق</span></label></div></div>
+              <div><label class="sub-label">المدة (سنة):</label><input type="number" name="s6_3_years" min="0" step="0.5" placeholder="السنوات"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6.4 -->
+        <div class="q-card">
+          <label class="q-label"><span class="q-num">4</span>المختبرات، المصانع الدوائية، معامل المنظفات والإنزيمات، أو فرز وتدوير النفايات والكارتون:</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="s6_4_labs_chemicals" value="لا" data-toggle="p_s6_4" data-show-val="نعم"><span>لا</span></label>
+            <label class="opt-pill"><input type="radio" name="s6_4_labs_chemicals" value="نعم" data-toggle="p_s6_4" data-show-val="نعم"><span>نعم</span></label>
+          </div>
+          <div class="sub-panel" id="p_s6_4">
+            <label class="sub-label">النوع:</label>
+            <input type="text" name="s6_4_type" placeholder="اذكر نوع العمل أو المادة...">
+            <label class="sub-label">المدة (سنة):</label>
+            <input type="number" name="s6_4_years" min="0" step="0.5" placeholder="عدد السنوات">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 7: TEMPORAL, PREVENTIVE & RESEARCHER ================= -->
+    <section class="step" data-step="7" data-title="7 / 7">
+      <div class="section-banner">
+        <h2>سابعاً: التقييم الزمني والوقائي والارتباط السريري</h2>
+        <p>الخطوة الأخيرة قبل إرسال الاستبيان</p>
+      </div>
+
+      <!-- 7.1 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">1</span>ارتداء الكمامة الواقية أثناء التعرض للمصادر المذكورة:</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s7_1_mask" value="دائماً"><span>دائماً</span></label>
+          <label class="opt-pill"><input type="radio" name="s7_1_mask" value="أحياناً"><span>أحياناً</span></label>
+          <label class="opt-pill"><input type="radio" name="s7_1_mask" value="أبداً"><span>أبداً</span></label>
+          <label class="opt-pill"><input type="radio" name="s7_1_mask" value="لا ينطبق"><span>لا ينطبق</span></label>
+        </div>
+      </div>
+
+      <!-- 7.2 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">2</span>هل تزداد الأعراض عند التواجد في المنزل أو العمل، وتتحسن عند الابتعاد عنهما (كالسفر لمدينة أخرى أو الرقود في المستشفى)؟</label>
+        <div class="options-group vertical">
+          <label class="opt-pill"><input type="radio" name="s7_2_avoidance_improvement" value="نعم، تحسن واضح"><span>نعم، تحسن واضح</span></label>
+          <label class="opt-pill"><input type="radio" name="s7_2_avoidance_improvement" value="لا فرق"><span>لا فرق</span></label>
+          <label class="opt-pill"><input type="radio" name="s7_2_avoidance_improvement" value="لا ينطبق / لم أبتعد"><span>لا ينطبق / لم أبتعد</span></label>
+        </div>
+      </div>
+
+      <!-- 7.3 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">3</span>هل ترتبط زيادة الأعراض بموسم معين من السنة؟</label>
+        <div class="options-group vertical">
+          <label class="opt-pill"><input type="radio" name="s7_3_seasonality" value="الصيف (فترة المبردات)"><span>الصيف (فترة المبردات)</span></label>
+          <label class="opt-pill"><input type="radio" name="s7_3_seasonality" value="الشتاء (إغلاق النوافذ والرطوبة)"><span>الشتاء (إغلاق النوافذ والرطوبة)</span></label>
+          <label class="opt-pill"><input type="radio" name="s7_3_seasonality" value="الربيع/الخريف (الحصاد/الطيور)"><span>الربيع / الخريف (الحصاد / الطيور)</span></label>
+          <label class="opt-pill"><input type="radio" name="s7_3_seasonality" value="طوال السنة"><span>طوال السنة</span></label>
+        </div>
+      </div>
+
+      <!-- 7.4 -->
+      <div class="q-card">
+        <label class="q-label"><span class="q-num">4</span>هل يوجد أي تعرض، هواية، أو مادة أخرى لم تُذكر وتشك أنها تزيد أعراضك؟</label>
+        <div class="options-group">
+          <label class="opt-pill"><input type="radio" name="s7_4_other_exposure" value="لا" data-toggle="p_s7_4" data-show-val="نعم"><span>لا</span></label>
+          <label class="opt-pill"><input type="radio" name="s7_4_other_exposure" value="نعم" data-toggle="p_s7_4" data-show-val="نعم"><span>نعم</span></label>
+        </div>
+        <div class="sub-panel" id="p_s7_4">
+          <label class="sub-label">اذكر التفاصيل:</label>
+          <textarea name="s7_4_details" rows="3" placeholder="اكتب أي تعرض أو مادة أخرى..."></textarea>
+        </div>
+      </div>
+
+      <!-- OPTIONAL RESEARCHER & CLINICAL SECTION -->
+      <button type="button" class="researcher-toggle" id="toggleResearcherBtn">
+        <span>📋 قسم الباحث والطبيب (اختياري – يُملأ بعد المقابلة)</span>
+        <span id="resArrow">▼</span>
+      </button>
+
+      <div id="researcherPanel" style="display:none;">
+        <div class="q-card" style="border-color:#0f766e; background:#f8fafc;">
+          <label class="sub-label" style="color:var(--primary-dark);">ملخص تلقائي لمجالات التعرض الإيجابية في إجابات المريض:</label>
+          <div class="domain-chips" id="autoDomainChips"></div>
+
+          <hr style="border:none; border-top:1px solid #cbd5e1; margin:14px 0;">
+
+          <label class="q-label">نتيجة تقييم الباحث:</label>
+          <div class="options-group vertical">
+            <label class="opt-pill"><input type="radio" name="res_assessment_result" value="تعرض محدد واضح"><span>تعرض محدد واضح (Single Identified)</span></label>
+            <label class="opt-pill"><input type="radio" name="res_assessment_result" value="تعرض محتمل متعدد"><span>تعرض محتمل متعدد (Multiple)</span></label>
+            <label class="opt-pill"><input type="radio" name="res_assessment_result" value="غير محدد (Unidentified / Cryptogenic)"><span>غير محدد (Unidentified / Cryptogenic)</span></label>
+          </div>
+
+          <label class="q-label" style="margin-top:14px;">المجموعة المسببة الرئيسية المرجحة (ERS):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="checkbox" name="res_primary_ers_group" value="طيور/حيوانات"><span>طيور / حيوانات</span></label>
+            <label class="opt-pill"><input type="checkbox" name="res_primary_ers_group" value="فطريات/رطوبة/مبردات"><span>فطريات / رطوبة / مبردات</span></label>
+            <label class="opt-pill"><input type="checkbox" name="res_primary_ers_group" value="زراعة/مواد عضوية"><span>زراعة / مواد عضوية</span></label>
+            <label class="opt-pill"><input type="checkbox" name="res_primary_ers_group" value="مياه/رذاذ (NTM)"><span>مياه / رذاذ (NTM)</span></label>
+            <label class="opt-pill"><input type="checkbox" name="res_primary_ers_group" value="كيميائية/صناعية"><span>كيميائية / صناعية</span></label>
+          </div>
+
+          <hr style="border:none; border-top:1px solid #cbd5e1; margin:14px 0;">
+          <label class="sub-label" style="color:var(--primary-dark);">البيانات السريرية والوظيفية (من ملف المريض - لمقترح الرسالة):</label>
+
+          <label class="sub-label">العلاج بالأوكسجين المنزلي (Supplemental Oxygen):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="clin_oxygen_therapy" value="لا"><span>لا (No O2)</span></label>
+            <label class="opt-pill"><input type="radio" name="clin_oxygen_therapy" value="نعم"><span>نعم (On O2 Therapy)</span></label>
+          </div>
+
+          <div class="grid-2 stack-sm" style="margin-top:10px;">
+            <div>
+              <label class="sub-label">FVC (% predicted):</label>
+              <input type="number" id="clin_fvc_percent" name="clin_fvc_percent" min="10" max="150" step="0.1" placeholder="مثال: 74">
+            </div>
+            <div>
+              <label class="sub-label">تصنيف FVC تلقائياً:</label>
+              <input type="text" id="clin_fvc_category" name="clin_fvc_category" readonly placeholder="يُحسب تلقائياً">
+            </div>
+          </div>
+
+          <label class="sub-label" style="margin-top:10px;">النمط الشعاعي في المفراس عالي الدقة (HRCT Phenotype):</label>
+          <div class="options-group">
+            <label class="opt-pill"><input type="radio" name="clin_hrct_phenotype" value="Non-fibrotic HP"><span>Non-fibrotic HP</span></label>
+            <label class="opt-pill"><input type="radio" name="clin_hrct_phenotype" value="Fibrotic HP"><span>Fibrotic HP</span></label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= STEP 8: SUCCESS / OFFLINE SAVED SCREEN ================= -->
+    <section class="step" data-step="8" data-title="تم الحفظ">
+      <div class="success-card">
+        <div class="success-icon" id="successIcon">✓</div>
+        <h2 id="successTitle" style="margin:0 0 8px; color:#065f46;">شكراً لمشاركتك!</h2>
+        <p id="successMsg" style="color:var(--muted); margin:0 0 18px;">
+          تم استلام وحفظ استمارتك بنجاح لأغراض البحث العلمي في مستشفى ابن سينا التعليمي.
+        </p>
+        <div style="display:flex; flex-direction:column; gap:10px;">
+          <button type="button" class="btn btn-secondary" id="downloadCsvBtn" style="flex:none;">
+            📥 تنزيل هذه الاستمارة فقط (CSV)
+          </button>
+          <button type="button" class="btn btn-secondary" id="downloadAllCsvBtn" style="flex:none;">
+            📊 تنزيل جميع الاستمارات المحفوظة على الجهاز (CSV)
+          </button>
+          <button type="button" class="btn btn-primary" onclick="resetForNewPatient()" style="flex:none;">
+            + بدء استمارة لمريض جديد
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </form>
+</main>
+
+<div class="bottom-nav" id="bottomNav">
+  <div class="bottom-nav-inner">
+    <button type="button" class="btn btn-secondary" id="prevBtn" style="display:none;">السابق</button>
+    <button type="button" class="btn btn-primary" id="nextBtn">ابدأ الاستبيان</button>
+    <button type="button" class="btn btn-success" id="submitBtn" style="display:none;">حفظ وإرسال الاستبيان ✓</button>
+  </div>
+</div>
+
+<script>
+  // =========================================================================
+  // رابط Google Apps Script Web App:
+  const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbybreavC9bSfXQ9-Tc4uLJiz3Vq2c3ULeQUnSWU8iPlnRGSYAFYOuuJwNaGbNMygKS8/exec";
+  // =========================================================================
+
+  const PENDING_KEY = 'hp_ibn_sina_pending_queue_v1';
+  const ARCHIVE_KEY = 'hp_ibn_sina_all_records_v1';
+
+  const form = document.getElementById('hpForm');
+  const steps = Array.from(document.querySelectorAll('.step'));
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  const submitBtn = document.getElementById('submitBtn');
+  const progressFill = document.getElementById('progressFill');
+  const stepBadge = document.getElementById('stepBadge');
+  const netBadge = document.getElementById('netBadge');
+  const syncBar = document.getElementById('syncBar');
+  const syncStatusText = document.getElementById('syncStatusText');
+  const syncNowBtn = document.getElementById('syncNowBtn');
+  const archiveBox = document.getElementById('archiveBox');
+  const archiveCountText = document.getElementById('archiveCountText');
+  const bottomNav = document.getElementById('bottomNav');
+  const toastEl = document.getElementById('toast');
+  const successIcon = document.getElementById('successIcon');
+  const successTitle = document.getElementById('successTitle');
+  const successMsg = document.getElementById('successMsg');
+
+  let currentStep = 0;
+  let lastSubmittedData = null;
+  let isSyncing = false;
+
+  // Register Service Worker automatically if hosted over HTTPS (for full offline web caching)
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  }
+
+  // Set default today date
+  const dateInput = document.getElementById('form_date');
+  if (dateInput && !dateInput.value) {
+    dateInput.value = new Date().toISOString().split('T')[0];
+  }
+
+  // ---------- LocalStorage Helpers ----------
+  function readStorage(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      return raw ? JSON.parse(raw) : [];
+    } catch {
+      return [];
+    }
+  }
+
+  function writeStorage(key, arr) {
+    try {
+      localStorage.setItem(key, JSON.stringify(arr));
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function addToArchive(record) {
+    const all = readStorage(ARCHIVE_KEY);
+    all.push(record);
+    writeStorage(ARCHIVE_KEY, all);
+  }
+
+  function addToPendingQueue(record) {
+    const queue = readStorage(PENDING_KEY);
+    queue.push(record);
+    writeStorage(PENDING_KEY, queue);
+  }
+
+  // ---------- Network & Sync UI ----------
+  function updateNetworkAndSyncUI() {
+    const online = navigator.onLine;
+    netBadge.textContent = online ? 'متصل' : 'أوفلاين';
+    netBadge.classList.toggle('offline', !online);
+
+    const pending = readStorage(PENDING_KEY);
+    const all = readStorage(ARCHIVE_KEY);
+
+    if (pending.length > 0 || !online) {
+      syncBar.classList.add('show');
+      if (pending.length > 0) {
+        syncStatusText.textContent = online
+          ? `⏳ يوجد ${pending.length} استمارة بانتظار الإرسال إلى Google Sheets`
+          : `📴 وضع عدم الاتصال — محفوظ ${pending.length} استمارة وستُرسل تلقائياً عند عودة الإنترنت`;
+        syncNowBtn.style.display = 'inline-block';
+        syncNowBtn.disabled = isSyncing || !online;
+        syncNowBtn.textContent = isSyncing ? 'جاري المزامنة...' : '🔄 مزامنة الآن';
+      } else {
+        syncStatusText.textContent = '📴 وضع عدم الاتصال — يمكنك ملء وحفظ الاستمارات محلياً بأمان';
+        syncNowBtn.style.display = 'none';
+      }
+    } else {
+      syncBar.classList.remove('show');
+    }
+
+    if (all.length > 0) {
+      archiveBox.classList.add('show');
+      archiveCountText.textContent = `💾 محفوظ احتياطياً على هذا الجهاز: ${all.length} استمارة`;
+    } else {
+      archiveBox.classList.remove('show');
+    }
+  }
+
+  async function sendToGoogleSheet(data) {
+    const isConfigured = GOOGLE_SCRIPT_URL && !GOOGLE_SCRIPT_URL.includes('PASTE_YOUR_GOOGLE_APPS_SCRIPT_URL_HERE');
+    if (!isConfigured || !navigator.onLine) return false;
+
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 10000);
+
+    try {
+      await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(data),
+        signal: controller.signal
+      });
+      clearTimeout(timeoutId);
+      return true;
+    } catch {
+      clearTimeout(timeoutId);
+      return false;
+    }
+  }
+
+  async function syncPendingQueue(silent = false) {
+    if (isSyncing) return;
+    const queue = readStorage(PENDING_KEY);
+    if (queue.length === 0) {
+      updateNetworkAndSyncUI();
+      return;
+    }
+    if (!navigator.onLine) {
+      if (!silent) showToast('لا يوجد اتصال بالإنترنت حالياً. ستتم المزامنة تلقائياً فور عودة الإنترنت.');
+      updateNetworkAndSyncUI();
+      return;
+    }
+
+    isSyncing = true;
+    updateNetworkAndSyncUI();
+
+    const remaining = [];
+    let syncedCount = 0;
+
+    for (let i = 0; i < queue.length; i++) {
+      const ok = await sendToGoogleSheet(queue[i]);
+      if (ok) {
+        syncedCount++;
+      } else {
+        remaining.push(...queue.slice(i));
+        break;
+      }
+    }
+
+    writeStorage(PENDING_KEY, remaining);
+    isSyncing = false;
+    updateNetworkAndSyncUI();
+
+    if (syncedCount > 0) {
+      showToast(`✓ تمت مزامنة ${syncedCount} استمارة بنجاح إلى Google Sheets!`, 4000, true);
+    } else if (!silent) {
+      showToast('تعذر الاتصال بالخادم حالياً. البيانات ما زالت محفوظة بأمان على الجهاز.');
+    }
+  }
+
+  window.addEventListener('online', () => {
+    updateNetworkAndSyncUI();
+    syncPendingQueue(true);
+  });
+
+  window.addEventListener('offline', () => {
+    updateNetworkAndSyncUI();
+    showToast('انقطع الاتصال بالإنترنت — تم التحويل للوضع المحلي (Offline) تلقائياً.');
+  });
+
+  syncNowBtn.addEventListener('click', () => syncPendingQueue(false));
+
+  // ---------- Toast & Step UI ----------
+  function showToast(msg, duration = 3400, isSuccess = false) {
+    toastEl.textContent = msg;
+    toastEl.classList.toggle('success', isSuccess);
+    toastEl.style.display = 'block';
+    clearTimeout(toastEl._timer);
+    toastEl._timer = setTimeout(() => { toastEl.style.display = 'none'; }, duration);
+  }
+
+  function updateStepUI() {
+    steps.forEach((s, idx) => s.classList.toggle('active', idx === currentStep));
+
+    const totalFormSteps = 7;
+    if (currentStep === 8) {
+      bottomNav.style.display = 'none';
+      progressFill.style.width = '100%';
+      stepBadge.textContent = 'مكتمل ✓';
+    } else {
+      bottomNav.style.display = 'block';
+      const pct = Math.round(((currentStep + 1) / (totalFormSteps + 1)) * 100);
+      progressFill.style.width = pct + '%';
+      stepBadge.textContent = steps[currentStep].dataset.title;
+
+      prevBtn.style.display = currentStep === 0 ? 'none' : 'block';
+      if (currentStep === 0) {
+        nextBtn.textContent = 'ابدأ الاستبيان ←';
+        nextBtn.style.display = 'block';
+        submitBtn.style.display = 'none';
+      } else if (currentStep === totalFormSteps) {
+        nextBtn.style.display = 'none';
+        submitBtn.style.display = 'block';
+        updateAutoDomainSummary();
+      } else {
+        nextBtn.textContent = 'التالي ←';
+        nextBtn.style.display = 'block';
+        submitBtn.style.display = 'none';
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function validateCurrentStep() {
+    if (currentStep === 0) {
+      if (!document.getElementById('consent').checked) {
+        showToast('يرجى الموافقة على المشاركة البحثية قبل البدء.');
+        return false;
+      }
+    }
+    if (currentStep === 1) {
+      const age = form.querySelector('[name="s1_age"]').value;
+      const sex = form.querySelector('[name="s1_sex"]:checked');
+      if (!age || Number(age) < 18 || Number(age) > 110) {
+        showToast('يرجى إدخال العمر بشكل صحيح (18 سنة فما فوق).');
+        return false;
+      }
+      if (!sex) {
+        showToast('يرجى اختيار الجنس.');
+        return false;
+      }
+    }
+    return true;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (!validateCurrentStep()) return;
+    if (currentStep < 7) {
+      currentStep++;
+      updateStepUI();
+    }
+  });
+
+  prevBtn.addEventListener('click', () => {
+    if (currentStep > 0) {
+      currentStep--;
+      updateStepUI();
+    }
+  });
+
+  // Conditional sub-panels
+  document.querySelectorAll('[data-toggle]').forEach(input => {
+    input.addEventListener('change', () => {
+      const panelId = input.dataset.toggle;
+      const showVal = input.dataset.showVal;
+      const panel = document.getElementById(panelId);
+      if (!panel) return;
+      const shouldShow = input.checked && input.value === showVal;
+      panel.classList.toggle('show', shouldShow);
+      if (!shouldShow) clearContainerInputs(panel);
+    });
+  });
+
+  // Gate questions (Sections 5 & 6)
+  document.querySelectorAll('[data-gate]').forEach(input => {
+    input.addEventListener('change', () => {
+      const body = document.getElementById(input.dataset.gate);
+      const skip = document.getElementById(input.dataset.skip);
+      if (input.value === 'نعم') {
+        body.style.display = 'block';
+        skip.classList.remove('show');
+      } else {
+        body.style.display = 'none';
+        skip.classList.add('show');
+        clearContainerInputs(body);
+      }
+    });
+  });
+
+  function clearContainerInputs(container) {
+    container.querySelectorAll('input, textarea, select').forEach(el => {
+      if (el.type === 'radio' || el.type === 'checkbox') el.checked = false;
+      else el.value = '';
+    });
+    container.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('show'));
+  }
+
+  // Auto-categorize FVC (>=80 Normal, <80 Reduced)
+  const fvcInput = document.getElementById('clin_fvc_percent');
+  const fvcCat = document.getElementById('clin_fvc_category');
+  fvcInput.addEventListener('input', () => {
+    const val = parseFloat(fvcInput.value);
+    if (isNaN(val)) fvcCat.value = '';
+    else fvcCat.value = val >= 80 ? 'Normal (≥80%)' : 'Reduced (<80%)';
+  });
+
+  // Toggle Researcher Section
+  document.getElementById('toggleResearcherBtn').addEventListener('click', () => {
+    const panel = document.getElementById('researcherPanel');
+    const arrow = document.getElementById('resArrow');
+    const isOpen = panel.style.display === 'block';
+    panel.style.display = isOpen ? 'none' : 'block';
+    arrow.textContent = isOpen ? '▼' : '▲';
+    if (!isOpen) updateAutoDomainSummary();
+  });
+
+  // Collect all form data cleanly
+  function collectFormData() {
+    const getVal = (name) => {
+      const checked = form.querySelectorAll(`[name="${name}"]:checked`);
+      if (checked.length > 0) {
+        return Array.from(checked).map(c => c.value).join(' ، ');
+      }
+      const el = form.querySelector(`[name="${name}"]`);
+      if (!el || el.type === 'radio' || el.type === 'checkbox') return '';
+      return el.value.trim();
+    };
+
+    const data = {
+      timestamp: new Date().toLocaleString('en-GB'),
+      form_id: getVal('form_id'),
+      form_date: getVal('form_date'),
+      consent: getVal('consent'),
+
+      // Section 1
+      s1_age: getVal('s1_age'),
+      s1_sex: getVal('s1_sex'),
+      s1_residence: getVal('s1_residence'),
+      s1_residence_detail: getVal('s1_residence_detail'),
+      s1_current_job: getVal('s1_current_job'),
+      s1_prev_jobs: getVal('s1_prev_jobs'),
+      s1_smoking: getVal('s1_smoking'),
+      s1_symptom_duration_val: getVal('s1_symptom_duration_val'),
+      s1_symptom_duration_unit: getVal('s1_symptom_duration_val') ? getVal('s1_symptom_duration_unit') : '',
+      s1_flu_like: getVal('s1_flu_like'),
+
+      // Section 2
+      s2_1_birds: getVal('s2_1_birds'),
+      s2_1_status: getVal('s2_1_status'),
+      s2_1_years: getVal('s2_1_years'),
+      s2_1_types: getVal('s2_1_types'),
+      s2_1_other_type: getVal('s2_1_other_type'),
+      s2_1_locations: getVal('s2_1_locations'),
+      s2_1_direct_contact: getVal('s2_1_direct_contact'),
+      s2_2_indirect_birds: getVal('s2_2_indirect_birds'),
+      s2_2_details: getVal('s2_2_details'),
+      s2_2_years: getVal('s2_2_years'),
+      s2_3_feathers: getVal('s2_3_feathers'),
+      s2_3_years: getVal('s2_3_years'),
+      s2_4_wool_cotton: getVal('s2_4_wool_cotton'),
+      s2_4_years: getVal('s2_4_years'),
+      s2_5_other_animals: getVal('s2_5_other_animals'),
+      s2_5_type: getVal('s2_5_type'),
+      s2_5_status: getVal('s2_5_status'),
+      s2_5_years: getVal('s2_5_years'),
+
+      // Section 3
+      s3_1_mold: getVal('s3_1_mold'),
+      s3_1_status: getVal('s3_1_status'),
+      s3_1_years: getVal('s3_1_years'),
+      s3_2_water_leak: getVal('s3_2_water_leak'),
+      s3_2_years: getVal('s3_2_years'),
+      s3_3_building_type: getVal('s3_3_building_type'),
+      s3_3_poor_ventilation: getVal('s3_3_poor_ventilation'),
+      s3_4_evap_cooler: getVal('s3_4_evap_cooler'),
+      s3_4_cooler_cleaned: getVal('s3_4_cooler_cleaned'),
+      s3_4_cooler_mold: getVal('s3_4_cooler_mold'),
+      s3_5_ac: getVal('s3_5_ac'),
+      s3_5_ac_cleaned: getVal('s3_5_ac_cleaned'),
+      s3_6_damp_storage: getVal('s3_6_damp_storage'),
+      s3_6_type: getVal('s3_6_type'),
+      s3_6_years: getVal('s3_6_years'),
+      s3_7_plants: getVal('s3_7_plants'),
+      s3_7_years: getVal('s3_7_years'),
+
+      // Section 4
+      s4_1_humidifier: getVal('s4_1_humidifier'),
+      s4_1_years: getVal('s4_1_years'),
+      s4_2_water_tanks: getVal('s4_2_water_tanks'),
+      s4_2_years: getVal('s4_2_years'),
+      s4_3_water_aerosols: getVal('s4_3_water_aerosols'),
+      s4_3_details: getVal('s4_3_details'),
+      s4_3_years: getVal('s4_3_years'),
+
+      // Section 5
+      s5_gate: getVal('s5_gate'),
+      s5_1_farming: getVal('s5_1_farming'),
+      s5_1_status: getVal('s5_1_status'),
+      s5_1_years: getVal('s5_1_years'),
+      s5_2_hay_tandoor: getVal('s5_2_hay_tandoor'),
+      s5_2_status: getVal('s5_2_status'),
+      s5_2_years: getVal('s5_2_years'),
+      s5_3_grains: getVal('s5_3_grains'),
+      s5_3_status: getVal('s5_3_status'),
+      s5_3_years: getVal('s5_3_years'),
+      s5_4_flour_bakery: getVal('s5_4_flour_bakery'),
+      s5_4_status: getVal('s5_4_status'),
+      s5_4_years: getVal('s5_4_years'),
+      s5_5_spices_cheese: getVal('s5_5_spices_cheese'),
+      s5_5_type: getVal('s5_5_type'),
+      s5_5_years: getVal('s5_5_years'),
+      s5_6_wood_upholstery: getVal('s5_6_wood_upholstery'),
+      s5_6_status: getVal('s5_6_status'),
+      s5_6_years: getVal('s5_6_years'),
+
+      // Section 6
+      s6_gate: getVal('s6_gate'),
+      s6_1_metalworking: getVal('s6_1_metalworking'),
+      s6_1_status: getVal('s6_1_status'),
+      s6_1_years: getVal('s6_1_years'),
+      s6_2_paint_foam: getVal('s6_2_paint_foam'),
+      s6_2_status: getVal('s6_2_status'),
+      s6_2_years: getVal('s6_2_years'),
+      s6_3_textile_carpet: getVal('s6_3_textile_carpet'),
+      s6_3_status: getVal('s6_3_status'),
+      s6_3_years: getVal('s6_3_years'),
+      s6_4_labs_chemicals: getVal('s6_4_labs_chemicals'),
+      s6_4_type: getVal('s6_4_type'),
+      s6_4_years: getVal('s6_4_years'),
+
+      // Section 7
+      s7_1_mask: getVal('s7_1_mask'),
+      s7_2_avoidance_improvement: getVal('s7_2_avoidance_improvement'),
+      s7_3_seasonality: getVal('s7_3_seasonality'),
+      s7_4_other_exposure: getVal('s7_4_other_exposure'),
+      s7_4_details: getVal('s7_4_details'),
+
+      // Researcher & Clinical
+      res_assessment_result: getVal('res_assessment_result'),
+      res_primary_ers_group: getVal('res_primary_ers_group'),
+      clin_oxygen_therapy: getVal('clin_oxygen_therapy'),
+      clin_fvc_percent: getVal('clin_fvc_percent'),
+      clin_fvc_category: getVal('clin_fvc_category'),
+      clin_hrct_phenotype: getVal('clin_hrct_phenotype')
+    };
+
+    // Auto-calculate exposure domains for SPSS analysis
+    const avianPos = [data.s2_1_birds, data.s2_2_indirect_birds, data.s2_3_feathers, data.s2_4_wool_cotton, data.s2_5_other_animals].includes('نعم');
+    const fungiPos = [data.s3_1_mold, data.s3_2_water_leak, data.s3_4_evap_cooler, data.s3_6_damp_storage, data.s3_7_plants].includes('نعم');
+    const waterPos = [data.s4_1_humidifier, data.s4_2_water_tanks, data.s4_3_water_aerosols].includes('نعم');
+    const agriPos = [data.s5_1_farming, data.s5_2_hay_tandoor, data.s5_3_grains, data.s5_4_flour_bakery, data.s5_5_spices_cheese, data.s5_6_wood_upholstery].includes('نعم');
+    const chemPos = [data.s6_1_metalworking, data.s6_2_paint_foam, data.s6_3_textile_carpet, data.s6_4_labs_chemicals].includes('نعم');
+
+    data.auto_domain_avian = avianPos ? 'نعم' : 'لا';
+    data.auto_domain_fungi_mold = fungiPos ? 'نعم' : 'لا';
+    data.auto_domain_water_ntm = waterPos ? 'نعم' : 'لا';
+    data.auto_domain_organic_agri = agriPos ? 'نعم' : 'لا';
+    data.auto_domain_chemical = chemPos ? 'نعم' : 'لا';
+    data.auto_positive_domains_count = [avianPos, fungiPos, waterPos, agriPos, chemPos].filter(Boolean).length;
+
+    return data;
+  }
+
+  function updateAutoDomainSummary() {
+    const d = collectFormData();
+    const domains = [
+      { label: 'طيور/حيوانات', pos: d.auto_domain_avian === 'نعم' },
+      { label: 'فطريات/رطوبة/مبردات', pos: d.auto_domain_fungi_mold === 'نعم' },
+      { label: 'مياه/رذاذ (NTM)', pos: d.auto_domain_water_ntm === 'نعم' },
+      { label: 'زراعة/مواد عضوية', pos: d.auto_domain_organic_agri === 'نعم' },
+      { label: 'كيميائية/صناعية', pos: d.auto_domain_chemical === 'نعم' }
+    ];
+    const container = document.getElementById('autoDomainChips');
+    container.innerHTML = domains.map(item =>
+      `<span class="chip ${item.pos ? 'pos' : ''}">${item.pos ? '● ' : ''}${item.label}: ${item.pos ? 'نعم' : 'لا'}</span>`
+    ).join('');
+  }
+
+  // Submit handler (Online + Seamless Offline Queue)
+  submitBtn.addEventListener('click', async () => {
+    const data = collectFormData();
+    lastSubmittedData = data;
+
+    // Always keep a local backup on the device
+    addToArchive(data);
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'جاري الحفظ...';
+
+    const sentOnline = await sendToGoogleSheet(data);
+
+    if (sentOnline) {
+      successIcon.textContent = '✓';
+      successIcon.classList.remove('offline-saved');
+      successTitle.textContent = 'شكراً لمشاركتك!';
+      successTitle.style.color = '#065f46';
+      successMsg.textContent =
+        'تم إرسال وحفظ استمارتك بنجاح في قاعدة بيانات البحث العلمي (Google Sheets – مستشفى ابن سينا التعليمي).';
+      // Also flush any older pending records if online
+      syncPendingQueue(true);
+    } else {
+      // Save to pending queue for automatic sync later
+      addToPendingQueue(data);
+      successIcon.textContent = '💾';
+      successIcon.classList.add('offline-saved');
+      successTitle.textContent = 'تم الحفظ محلياً (وضع عدم الاتصال)';
+      successTitle.style.color = '#92400e';
+      successMsg.innerHTML =
+        'لا يوجد اتصال بالإنترنت حالياً، لذلك تم <strong>حفظ الاستمارة بأمان على الجهاز</strong>.<br>سيتم إرسالها تلقائياً إلى Google Sheets فور عودة الإنترنت، أو يمكنك تنزيل ملف Excel (CSV) أدناه.';
+    }
+
+    updateNetworkAndSyncUI();
+    currentStep = 8;
+    updateStepUI();
+
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'حفظ وإرسال الاستبيان ✓';
+  });
+
+  // ---------- CSV Export Helpers ----------
+  function exportRecordsToCsv(records, filename) {
+    if (!records || records.length === 0) {
+      showToast('لا توجد استمارات محفوظة للتصدير.');
+      return;
+    }
+    const keys = Object.keys(records[0]);
+    const rows = records.map(rec =>
+      keys.map(k => `"${String(rec[k] ?? '').replace(/"/g, '""')}"`).join(',')
+    );
+    const csv = '\uFEFF' + keys.join(',') + '\n' + rows.join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  document.getElementById('downloadCsvBtn').addEventListener('click', () => {
+    if (!lastSubmittedData) return;
+    exportRecordsToCsv([lastSubmittedData], `HP_Study_${lastSubmittedData.form_id || 'patient'}.csv`);
+  });
+
+  function exportAllSaved() {
+    const all = readStorage(ARCHIVE_KEY);
+    const today = new Date().toISOString().split('T')[0];
+    exportRecordsToCsv(all, `HP_Study_All_Patients_${today}.csv`);
+  }
+
+  document.getElementById('downloadAllCsvBtn').addEventListener('click', exportAllSaved);
+  document.getElementById('exportAllTopBtn').addEventListener('click', exportAllSaved);
+  document.getElementById('exportAllHomeBtn').addEventListener('click', exportAllSaved);
+
+  function resetForNewPatient() {
+    form.reset();
+    document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('show'));
+    document.querySelectorAll('.skip-notice').forEach(s => s.classList.remove('show'));
+    document.getElementById('s5_body').style.display = 'none';
+    document.getElementById('s6_body').style.display = 'none';
+    document.getElementById('researcherPanel').style.display = 'none';
+    document.getElementById('resArrow').textContent = '▼';
+    dateInput.value = new Date().toISOString().split('T')[0];
+    currentStep = 0;
+    updateNetworkAndSyncUI();
+    updateStepUI();
+  }
+
+  // Initial setup
+  updateNetworkAndSyncUI();
+  updateStepUI();
+  if (navigator.onLine) {
+    syncPendingQueue(true);
+  }
+</script>
+</body>
+</html>
