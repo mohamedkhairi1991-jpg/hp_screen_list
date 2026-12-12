@@ -1,5 +1,5 @@
 /* Service worker for the HP questionnaire: lets the form open and work without internet. */
-const CACHE = 'hp-form-v2';
+const CACHE = 'hp-form-v3';
 const CORE = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
@@ -18,21 +18,25 @@ self.addEventListener('fetch', (e) => {
   const req = e.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
-  // never cache the Google Apps Script endpoint
   if (url.hostname.endsWith('script.google.com') || url.hostname.endsWith('googleusercontent.com')) return;
 
-  e.respondWith(
-    caches.match(req).then((hit) => {
-      const net = fetch(req)
+  if (url.origin === self.location.origin) {
+    // our own files: newest version first, cached copy only when offline
+    e.respondWith(
+      fetch(req)
         .then((res) => {
-          if (res && (res.ok || res.type === 'opaque')) {
-            const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(req, copy));
-          }
+          if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
           return res;
         })
-        .catch(() => hit || (req.mode === 'navigate' ? caches.match('./index.html') : undefined));
-      return hit || net;
-    })
+        .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))
+    );
+    return;
+  }
+  // fonts etc.: cache first
+  e.respondWith(
+    caches.match(req).then((hit) => hit || fetch(req).then((res) => {
+      if (res && (res.ok || res.type === 'opaque')) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+      return res;
+    }).catch(() => undefined))
   );
 });

@@ -483,7 +483,10 @@ function chooseMode(m){
   if(m!=='self'){
     const pin = prompt('أدخل رمز الباحث');
     if(pin===null) return;
-    if(pin!==STAFF_PIN){ toast('الرمز غير صحيح'); return; }
+    const norm = x => String(x).trim()
+      .replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0)-0x0660)
+      .replace(/[\u06F0-\u06F9]/g, c => c.charCodeAt(0)-0x06F0);
+    if(norm(pin)!==norm(STAFF_PIN)){ toast('الرمز غير صحيح'); return; }
   }
   if(m==='tools'){ mode='tools'; renderTools(); showStep('tools'); return; }
   mode = m; resetForm();
