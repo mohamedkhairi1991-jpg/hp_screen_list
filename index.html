@@ -109,7 +109,13 @@ input[readonly]{background:#f1f5f9}
 .det-row span{color:var(--muted)}
 .det-row b{color:var(--text)}
 .empty-note{text-align:center;color:var(--muted);padding:20px}
-.foot{text-align:center;font-size:.72rem;color:#94a3b8;padding:18px 8px 6px;user-select:none;-webkit-user-select:none;cursor:default}
+.staff-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:18px 8px 6px}
+.staff-link{background:none;border:1px solid #cbd5e1;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:.78rem;color:#64748b;cursor:pointer}
+.staff-on{font-size:.8rem;font-weight:800;color:#1e3a8a;background:#dbeafe;border-radius:999px;padding:5px 12px}
+.locked-sec{position:relative;background:#f1f5f9;border:1.5px dashed #94a3b8;border-radius:var(--radius);padding:16px;margin-top:6px;opacity:.6;pointer-events:none;user-select:none;-webkit-user-select:none}
+.locked-sec h3{margin:0 0 10px;font-size:.95rem;color:#475569}
+.locked-row{background:#e2e8f0;border-radius:10px;padding:10px 12px;margin-top:8px;color:#64748b;font-size:.88rem;font-weight:700}
+.locked-row i{display:block;height:28px;margin-top:6px;border-radius:8px;background:#cbd5e1;font-style:normal}
 .pin-overlay{position:fixed;inset:0;background:rgba(15,23,42,.55);z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
 .pin-box{background:#fff;border-radius:16px;padding:20px;width:100%;max-width:320px;box-shadow:0 12px 40px rgba(0,0,0,.25);text-align:center}
 .pin-box h3{margin:0 0 12px;font-size:1rem;color:var(--primary-dark)}
@@ -146,17 +152,9 @@ input[readonly]{background:#f1f5f9}
 <form id="hpForm" novalidate onsubmit="return false">
 
   <!-- MODE -->
-  <section class="step" data-step="mode">
-    <div class="section-banner"><h2>قائمة الباحث</h2><p>هذه القائمة لا تظهر للمرضى.</p></div>
-    <button type="button" class="mode-btn" data-mode="staff"><strong>🩺 مقابلة (باحث / ممرضة)</strong><span>الباحث أو الممرضة يسأل المريض. تشمل البيانات السريرية وتنظير القصبات.</span></button>
-    <button type="button" class="mode-btn" data-mode="self"><strong>👤 تسليم الجهاز للمريض</strong><span>يُغلق قسم الباحث تلقائياً، ويرى المريض الاستبيان فقط.</span></button>
-    <button type="button" class="mode-btn dark" data-mode="records"><strong>📂 الاستمارات السابقة</strong><span>عرض الاستمارات، إضافة البيانات السريرية، التصدير والمزامنة.</span></button>
-    <button type="button" class="btn btn-secondary block" id="lockBtn">🔒 خروج من قسم الباحث</button>
-  </section>
-
   <!-- START -->
-  <section class="step" data-step="start">
-    <div class="section-banner"><h2 id="startTitle">البداية</h2><p id="startSub"></p></div>
+  <section class="step active" data-step="start">
+    <div class="section-banner"><h2>ملء الاستبيان</h2><p>يرجى الإجابة بدقة، وإذا لم تفهم سؤالاً اسأل الممرضة أو الطبيب</p></div>
     <div class="info-box">
       <strong>رقم الاستمارة يُعطى تلقائياً</strong> عند الإرسال (مثال: HP-0001).<br>
       تشمل الأسئلة التالية <strong>أي تعرض حالي أو سابق</strong> (حتى لو انتهى قبل سنوات، وخصوصاً قبل ظهور ضيق النفس أو السعال)، سواء في البيت، السطح، الحديقة، العمل، أو عند الجيران.
@@ -173,13 +171,6 @@ input[readonly]{background:#f1f5f9}
       <div class="fld">
         <label class="sub-label" for="form_date">التاريخ</label>
         <input type="date" id="form_date" name="form_date">
-      </div>
-      <div class="fld hidden" id="filledByWrap" data-name="filled_by">
-        <label class="sub-label">من قام بملء الاستمارة؟</label>
-        <div class="options-group">
-          <label class="opt-pill"><input type="radio" name="filled_by" value="1"><span>الباحث</span></label>
-          <label class="opt-pill"><input type="radio" name="filled_by" value="2"><span>الممرضة</span></label>
-        </div>
       </div>
     </div>
     <div class="q-card">
@@ -231,7 +222,12 @@ input[readonly]{background:#f1f5f9}
   </section>
 
 </form>
-<div class="foot" id="foot">جميع المعلومات سرية وتُستخدم لأغراض البحث العلمي فقط</div>
+<div class="staff-bar">
+  <button type="button" class="staff-link" id="staffLoginBtn">🔒 دخول الباحث</button>
+  <span class="staff-on hidden" id="staffOn">🩺 وضع الباحث</span>
+  <button type="button" class="staff-link hidden" id="toRecordsLink">📂 الاستمارات السابقة</button>
+  <button type="button" class="staff-link hidden" id="lockBtn">خروج</button>
+</div>
 </main>
 
 <div class="pin-overlay hidden" id="pinOverlay">
@@ -263,7 +259,6 @@ const ARCHIVE_KEY   = "hp_ibn_sina_records_v2";
 // To change it: compute sha256("hp-ibnsina|NEWPIN") and paste the hex here.
 const STAFF_PIN_HASH = "e4652a2ac4e40ab9de90703f71245b692aba3f090098b4d5ebf722e81a3647a6";
 const STAFF_KEY = "hp_staff_session";
-// Hidden entrance: tap the small grey line at the bottom of the page 3 times quickly.
 
 /* ===================== LISTS ===================== */
 const YN  = [['1','نعم'],['0','لا']];
@@ -396,7 +391,7 @@ const SECTIONS = [
    Q('هل يوجد أي تعرض، هواية، أو مادة أخرى لم تُذكر وتشك أنها تزيد أعراضك؟','other_exposure',YN,[
      {k:'other_exposure_details',label:'اذكر التفاصيل',type:'textarea',ph:'اكتب أي تعرض أو مادة أخرى...'}],{noex:true})
  ]},
- {id:'clin', title:'البيانات السريرية والوظيفية (للباحث)', sub:'تُملأ من ملف المريض، ويمكن إضافتها لاحقاً من "الاستمارات السابقة"', qs:[
+ {id:'clin', title:'قسم الباحث (الفريق الطبي)', sub:'تُملأ من ملف المريض، ويمكن إضافتها لاحقاً من "الاستمارات السابقة"', qs:[
    F('تقييم الباحث',[
      {k:'assessment',label:'نتيجة تقييم الباحث',type:'radio',vertical:true,
        opts:[['1','تعرض محدد واضح (Single Identified)'],['2','تعرض محتمل متعدد (Multiple)'],['3','غير محدد (Unidentified / Cryptogenic)']]},
@@ -499,14 +494,27 @@ function renderSection(sec){
       <div class="hidden" data-gatebody="${sec.id}">${cards}</div>`;
   }
   let pre = '', extra = '';
+  if(sec.id==='s7'){
+    extra = `<div class="locked-sec" id="lockedClin" aria-hidden="true">
+      <h3>🔒 ${CLIN_SEC_TITLE} – يُملأ من قبل الفريق الطبي فقط</h3>
+      ${CLIN_PREVIEW.map(t=>`<div class="locked-row">${t}<i></i></div>`).join('')}</div>`;
+  }
   if(sec.id==='clin'){
-    pre = `<div class="target-box hidden" id="clinTarget"></div>`;
+    pre = `<div class="target-box hidden" id="clinTarget"></div>
+      <div class="q-card" id="filledByCard"><label class="q-label">من قام بملء الاستمارة؟</label>
+      <div class="fld" data-name="filled_by"><div class="options-group">
+        <label class="opt-pill"><input type="radio" name="filled_by" value="1"><span>الباحث</span></label>
+        <label class="opt-pill"><input type="radio" name="filled_by" value="2"><span>الممرضة</span></label>
+        <label class="opt-pill"><input type="radio" name="filled_by" value="3"><span>المريض بنفسه</span></label>
+      </div></div></div>`;
     extra = `<div class="q-card">
       <div class="fld"><label class="sub-label">تصنيف FVC تلقائياً</label><input type="text" id="fvcCat" readonly placeholder="يُحسب تلقائياً"></div>
       <div class="fld" id="chipsWrap"><label class="sub-label">ملخص تلقائي لمجالات التعرض الإيجابية</label><div class="domain-chips" id="domainChips"></div></div></div>`;
   }
   return `<section class="step" data-step="${sec.id}"><div class="section-banner"><h2>${sec.title}</h2><p>${sec.sub}</p></div>${pre}${body}${extra}</section>`;
 }
+const CLIN_SEC_TITLE = 'قسم الباحث';
+const CLIN_PREVIEW = ['من قام بملء الاستمارة', 'تقييم الباحث', 'FVC / HRCT / الأوكسجين', 'تنظير القصبات ونتيجة الغسل (BAL)'];
 document.getElementById('sectionSteps').innerHTML = SECTIONS.map(renderSection).join('');
 
 /* ===================== HELPERS ===================== */
@@ -569,29 +577,32 @@ form.addEventListener('change', e=>{ const n=e.target.closest('.fld'); if(n) n.c
 form.addEventListener('input', e=>{ const n=e.target.closest('.fld'); if(n) n.classList.remove('warn'); refresh(); });
 
 /* ===================== STATE & FLOW ===================== */
-const FLOWS = {
-  self:     ['start','s1','s2','s3','s4','s5','s6','s7'],
-  staff:    ['start','s1','s2','s3','s4','s5','s6','s7','clin'],
-  clinical: ['clin']
-};
-const TITLES = {start:'البداية', s1:'1 / 7', s2:'2 / 7', s3:'3 / 7', s4:'4 / 7', s5:'5 / 7', s6:'6 / 7', s7:'7 / 7', clin:'سريري'};
-let mode = null, idx = 0, warnedFor = null, clinTarget = null;
+const FORM_STEPS = ['start','s1','s2','s3','s4','s5','s6','s7'];
+function flowFor(m){
+  if(m==='clinical') return ['clin'];
+  if(m==='form') return isStaff() ? FORM_STEPS.concat('clin') : FORM_STEPS;
+  return null;
+}
+const TITLES = {start:'البداية', s1:'1 / 7', s2:'2 / 7', s3:'3 / 7', s4:'4 / 7', s5:'5 / 7', s6:'6 / 7', s7:'7 / 7', clin:'الباحث'};
+let mode = null, idx = 0, warnedFor = null, clinTarget = null, curStep = 'start';
 const stepEls = Array.from(document.querySelectorAll('.step'));
 const bottomNav = $('#bottomNav'), prevBtn = $('#prevBtn'), nextBtn = $('#nextBtn'), submitBtn = $('#submitBtn');
 
-function showStep(id){
-  warnedFor = null;
+function showStep(id, keepScroll){
+  if(id!==curStep) warnedFor = null;
+  curStep = id;
   stepEls.forEach(s=>s.classList.toggle('active', s.dataset.step===id));
-  const inFlow = mode && FLOWS[mode] && FLOWS[mode].indexOf(id)>=0;
+  const flow = flowFor(mode);
+  const inFlow = !!flow && flow.indexOf(id)>=0;
   bottomNav.classList.toggle('hidden', !inFlow);
   if(inFlow){
-    const flow = FLOWS[mode];
     idx = flow.indexOf(id);
     const last = idx===flow.length-1;
     nextBtn.classList.toggle('hidden', last);
     submitBtn.classList.toggle('hidden', !last);
-    prevBtn.classList.toggle('hidden', idx===0 && mode==='self' && !isStaff());
+    prevBtn.classList.toggle('hidden', idx===0 && mode==='form');
     nextBtn.textContent = id==='start' ? 'ابدأ الاستبيان ←' : 'التالي ←';
+    submitBtn.textContent = mode==='clinical' ? 'حفظ البيانات ✓' : 'إنهاء الاستبيان ✓';
     $('#progressFill').style.width = Math.round((idx+1)/flow.length*100)+'%';
     $('#stepBadge').textContent = TITLES[id];
   } else {
@@ -599,36 +610,40 @@ function showStep(id){
     $('#stepBadge').textContent = id==='done' ? 'مكتمل ✓' : (id==='records' ? 'السجلات' : '—');
   }
   if(id==='clin') updateChips();
-  window.scrollTo({top:0, behavior:'smooth'});
+  if(!keepScroll) window.scrollTo({top:0, behavior:'smooth'});
 }
 function resetForm(){
   form.reset(); refresh();
   form.querySelectorAll('.fld.warn').forEach(n=>n.classList.remove('warn'));
   $('#form_date').value = todayStr();
 }
-function chooseMode(m){
-  if(m!=='self' && !isStaff()){ startPatient(); return; }
-  if(m==='records'){ mode='records'; renderRecords(); showStep('records'); return; }
-  if(m==='self' && isStaff()) lockStaff();
-  mode = m; clinTarget = null; resetForm();
-  $('#filledByWrap').classList.toggle('hidden', m!=='staff');
-  $('#startTitle').textContent = m==='staff' ? 'مقابلة المريض' : 'ملء الاستبيان';
-  $('#startSub').textContent = m==='staff' ? 'الباحث أو الممرضة يسأل المريض ويدخل الإجابات'
-                                           : 'يرجى الإجابة بدقة، وإذا لم تفهم سؤالاً اسأل الممرضة';
+function startForm(){
+  mode = 'form'; clinTarget = null; resetForm();
   $('#chipsWrap').classList.remove('hidden');
   $('#clinTarget').classList.add('hidden');
+  $('#filledByCard').classList.remove('hidden');
   showStep('start');
 }
-document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>chooseMode(b.dataset.mode)));
+function openRecords(){
+  if(!isStaff()) return;
+  mode = 'records'; renderRecords(); showStep('records');
+}
+function updateStaffUI(){
+  const on = isStaff();
+  $('#staffLoginBtn').classList.toggle('hidden', on);
+  ['staffOn','toRecordsLink','lockBtn'].forEach(id=>$('#'+id).classList.toggle('hidden', !on));
+  $('#lockedClin').classList.toggle('hidden', on);
+  $('#toRecordsBtn').classList.toggle('hidden', !on);
+  if(!on && (mode==='records' || mode==='clinical')){ startForm(); return; }
+  if(!on && curStep==='clin'){ showStep('s7'); return; }
+  showStep(curStep, true);   // refresh buttons (e.g. s7 gets "Next" to the researcher page)
+}
 
 /* ===================== WARNINGS (nothing is mandatory except consent) ===================== */
 function short(t){ t = String(t||''); return t.length>50 ? t.slice(0,50)+'…' : t; }
 function checkStep(id){
   const list = [];
-  if(id==='start'){
-    if(mode==='staff' && !getVal('filled_by')) list.push({name:'filled_by', label:'من قام بملء الاستمارة'});
-    return list;
-  }
+  if(id==='start') return list;
   const sec = SECTIONS.find(s=>s.id===id);
   if(!sec) return list;
   if(sec.gate && getVal(sec.id+'_gate')==='') list.push({name:sec.id+'_gate', label:'سؤال البوابة'});
@@ -662,17 +677,16 @@ function canProceed(id){
   return false;
 }
 nextBtn.addEventListener('click',()=>{
-  const flow = FLOWS[mode], id = flow[idx];
+  const flow = flowFor(mode), id = flow[idx];
   if(!canProceed(id)) return;
   showStep(flow[idx+1]);
 });
 prevBtn.addEventListener('click',()=>{
   if(idx===0){
-    if(mode==='clinical' && isStaff()){ mode='records'; renderRecords(); showStep('records'); return; }
-    if(isStaff()){ mode=null; showStep('mode'); }
+    if(mode==='clinical') openRecords();
     return;
   }
-  showStep(FLOWS[mode][idx-1]);
+  showStep(flowFor(mode)[idx-1]);
 });
 
 /* ===================== COLLECT ===================== */
@@ -714,10 +728,10 @@ function buildRecord(){
   rec.patient_name = $('#patient_name').value.trim();
   rec.patient_phone = $('#patient_phone').value.trim();
   rec.form_date = $('#form_date').value;
-  rec.filled_by = mode==='self' ? 3 : (getVal('filled_by') ? Number(getVal('filled_by')) : '');
+  rec.filled_by = isStaff() ? (getVal('filled_by') ? Number(getVal('filled_by')) : '') : 3;
   rec.consent = 1;
   SECTIONS.forEach(sec=>{ if(sec.id!=='clin') gather(sec, rec); });
-  if(mode==='staff'){
+  if(isStaff()){
     gatherClin(rec);
     if(CLIN_KEYS.some(k=>rec[k]!=='' && rec[k]!=null)) rec.clin_timestamp = rec.timestamp;
   }
@@ -729,7 +743,7 @@ function buildRecord(){
   return rec;
 }
 function updateChips(){
-  if(mode!=='staff') return;
+  if(mode!=='form') return;
   const rec = {}; SECTIONS.forEach(sec=>{ if(sec.id!=='clin') gather(sec, rec); });
   $('#domainChips').innerHTML = Object.keys(DOMAINS).map(d=>{
     const v = domainValue(DOMAINS[d], rec), pos = v===1;
@@ -812,14 +826,14 @@ $('#syncNowBtn').addEventListener('click', ()=>syncAll(false));
 /* ===================== SUBMIT ===================== */
 const newUid = ()=> Date.now()+'-'+Math.random().toString(36).slice(2,8);
 submitBtn.addEventListener('click', async ()=>{
-  const flow = FLOWS[mode];
+  const flow = flowFor(mode);
   if(!canProceed(flow[idx])) return;
   submitBtn.disabled = true; submitBtn.textContent = 'جاري الحفظ...';
   try{
     if(mode==='clinical') await submitClinical();
     else await submitNew();
   } finally {
-    submitBtn.disabled = false; submitBtn.textContent = 'حفظ وإرسال ✓';
+    submitBtn.disabled = false; submitBtn.textContent = mode==='clinical' ? 'حفظ البيانات ✓' : 'إنهاء الاستبيان ✓';
   }
 });
 async function submitNew(){
@@ -889,13 +903,14 @@ function showDone(st, kind, sid){
     msg.textContent = 'لم يتأكد وصولها إلى Google Sheets بعد. ستُرسل تلقائياً عند توفر الاتصال، ويظهر رقمها في "الاستمارات السابقة".';
   }
   $('#toRecordsBtn').classList.toggle('hidden', !isStaff());
+  curStep = 'done';
   stepEls.forEach(s=>s.classList.toggle('active', s.dataset.step==='done'));
   bottomNav.classList.add('hidden');
   $('#progressFill').style.width='100%'; $('#stepBadge').textContent='مكتمل ✓';
   window.scrollTo({top:0});
 }
-$('#newFormBtn').addEventListener('click', ()=>{ resetForm(); if(isStaff()){ mode=null; showStep('mode'); } else startPatient(); });
-$('#toRecordsBtn').addEventListener('click', ()=>chooseMode('records'));
+$('#newFormBtn').addEventListener('click', startForm);
+$('#toRecordsBtn').addEventListener('click', openRecords);
 
 /* ===================== PREVIOUS FORMS ===================== */
 const STATUS_LABEL = {synced:['تم الإرسال','synced'], pending:['بانتظار الإرسال','pending'],
@@ -992,6 +1007,7 @@ function openClinical(entry, typedId){
   $('#clinTarget').innerHTML = `🩺 البيانات السريرية للاستمارة: <span dir="ltr">${esc(label)}</span>`;
   $('#clinTarget').classList.remove('hidden');
   $('#chipsWrap').classList.add('hidden');
+  $('#filledByCard').classList.add('hidden');
   showStep('clin');
 }
 $('#clinByIdBtn').addEventListener('click', ()=>{
@@ -1002,7 +1018,7 @@ $('#clinByIdBtn').addEventListener('click', ()=>{
   const local = readArchive().find(e=>e.kind==='new' && String(e.record.study_id).toUpperCase()===id);
   openClinical(local || null, id);
 });
-$('#recBack').addEventListener('click', ()=>{ mode=null; isStaff() ? showStep('mode') : startPatient(); });
+$('#recBack').addEventListener('click', startForm);
 
 /* ===================== EXPORT ===================== */
 function mergedRecords(){ return readArchive().filter(e=>e.kind==='new' && e.status!=='duplicate').map(mergedFor); }
@@ -1082,7 +1098,6 @@ function sha256hex(str){
 function isStaff(){ try{ return sessionStorage.getItem(STAFF_KEY)==='1'; }catch(e){ return !!window._hpStaff; } }
 function unlockStaff(){ try{ sessionStorage.setItem(STAFF_KEY,'1'); }catch(e){ window._hpStaff = true; } }
 function lockStaff(){ try{ sessionStorage.removeItem(STAFF_KEY); }catch(e){} window._hpStaff = false; }
-function startPatient(){ chooseMode('self'); }
 
 let pinFails = 0, pinBlockedUntil = 0;
 function openPin(){
@@ -1097,7 +1112,7 @@ function tryPin(){
     .replace(/[٠-٩]/g, c=>c.charCodeAt(0)-0x0660)
     .replace(/[۰-۹]/g, c=>c.charCodeAt(0)-0x06F0);
   if(sha256hex('hp-ibnsina|'+v)===STAFF_PIN_HASH){
-    pinFails = 0; closePin(); unlockStaff(); mode=null; resetForm(); showStep('mode'); return;
+    pinFails = 0; closePin(); unlockStaff(); updateStaffUI(); toast('✓ تم دخول الباحث', 2500, 'ok'); return;
   }
   pinFails++;
   $('#pinInput').value='';
@@ -1107,13 +1122,9 @@ function tryPin(){
 $('#pinOk').addEventListener('click', tryPin);
 $('#pinCancel').addEventListener('click', closePin);
 $('#pinInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); tryPin(); } });
-let footTaps = [];
-$('#foot').addEventListener('click', ()=>{
-  const now = Date.now();
-  footTaps = footTaps.filter(t=>now-t<1500); footTaps.push(now);
-  if(footTaps.length>=3){ footTaps = []; isStaff() ? (mode=null, showStep('mode')) : openPin(); }
-});
-$('#lockBtn').addEventListener('click', ()=>{ lockStaff(); startPatient(); });
+$('#staffLoginBtn').addEventListener('click', openPin);
+$('#toRecordsLink').addEventListener('click', openRecords);
+$('#lockBtn').addEventListener('click', ()=>{ lockStaff(); updateStaffUI(); toast('تم الخروج من وضع الباحث', 2500, 'ok'); });
 
 /* ===================== INIT ===================== */
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
@@ -1121,7 +1132,7 @@ if('serviceWorker' in navigator && (location.protocol==='https:' || location.hos
 }
 $('#form_date').value = todayStr();
 refresh(); updateBar();
-if(isStaff()){ mode=null; showStep('mode'); } else startPatient();
+startForm(); updateStaffUI();
 if(navigator.onLine) syncAll(true);
 </script>
 </body>
