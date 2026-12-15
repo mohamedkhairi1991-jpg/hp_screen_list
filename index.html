@@ -27,7 +27,6 @@ body{margin:0;font-family:'Cairo','Tahoma','Segoe UI',Arial,sans-serif;backgroun
 .sync-bar.show{display:block}
 .sync-card{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:12px;padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;font-size:.84rem;color:#92400e;font-weight:700}
 .sync-btn{padding:7px 13px;border-radius:8px;border:none;font-family:inherit;font-size:.82rem;font-weight:700;cursor:pointer;background:#0f766e;color:#fff}
-.sync-btn.secondary{background:#fde68a;color:#78350f}
 .sync-btn:disabled{opacity:.6}
 .container{max-width:680px;margin:16px auto;padding:0 12px}
 .step{display:none;animation:fs .28s ease}
@@ -40,10 +39,13 @@ body{margin:0;font-family:'Cairo','Tahoma','Segoe UI',Arial,sans-serif;backgroun
 .q-label{display:block;font-weight:700;font-size:.98rem;margin-bottom:10px}
 .q-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;background:var(--primary-light);color:var(--primary-dark);font-size:.82rem;font-weight:800;margin-left:6px}
 .sub-label{display:block;font-size:.88rem;font-weight:700;color:var(--muted);margin:0 0 6px}
+.opt-note{font-weight:400;font-size:.8rem;color:#94a3b8}
 .fld+.fld{margin-top:12px}
 .fld.sub{background:#f8fafc;border-right:3px solid var(--primary);padding:10px 12px;border-radius:10px;margin-top:12px;animation:fs .22s ease}
 .fld.err{outline:2px solid #dc2626;outline-offset:4px;border-radius:10px}
-input[type=text],input[type=number],input[type=date],textarea,select{width:100%;padding:12px 14px;font-family:inherit;font-size:16px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--text)}
+.fld.warn{outline:2px dashed #f59e0b;outline-offset:4px;border-radius:10px;background:#fffbeb}
+input[type=text],input[type=tel],input[type=number],input[type=date],input[type=search],textarea,select{width:100%;padding:12px 14px;font-family:inherit;font-size:16px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--text)}
+select{appearance:auto}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
 input[readonly]{background:#f1f5f9}
 .options-group{display:flex;flex-wrap:wrap;gap:8px}
@@ -68,6 +70,7 @@ input[readonly]{background:#f1f5f9}
 .domain-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chip{padding:5px 10px;border-radius:999px;font-size:.8rem;font-weight:700;background:#e2e8f0;color:#475569}
 .chip.pos{background:#fef2f2;color:#b91c1c;border:1px solid #fca5a5}
+.target-box{background:#eff6ff;border:1.5px solid #93c5fd;color:#1e3a8a;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-weight:700;font-size:.92rem}
 .bottom-nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-top:1px solid #e2e8f0;padding:12px 16px;z-index:60}
 .bottom-nav-inner{max-width:680px;margin:0 auto;display:flex;gap:10px}
 .btn{flex:1;padding:13px 18px;border-radius:12px;border:none;font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer}
@@ -76,12 +79,36 @@ input[readonly]{background:#f1f5f9}
 .btn-secondary{background:#e2e8f0;color:var(--text);flex:.65}
 .btn-success{background:#059669;color:#fff}
 .btn:disabled{opacity:.55}
+.btn.block{display:block;width:100%;flex:none}
 .toast{position:fixed;top:76px;left:50%;transform:translateX(-50%);background:#991b1b;color:#fff;padding:10px 18px;border-radius:10px;font-size:.9rem;font-weight:700;z-index:100;box-shadow:0 6px 20px rgba(0,0,0,.2);display:none;max-width:92%;text-align:center}
 .toast.success{background:#065f46}
+.toast.warn{background:#b45309}
 .success-card{text-align:center;padding:32px 20px;background:#fff;border-radius:18px;box-shadow:var(--shadow)}
 .success-icon{width:68px;height:68px;margin:0 auto 14px;background:#d1fae5;color:#059669;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2rem;font-weight:800}
 .success-icon.warn{background:#fef3c7;color:#b45309}
+.id-big{display:inline-block;margin:4px 0 16px;padding:8px 18px;border-radius:12px;background:var(--primary-bg);border:2px solid var(--primary);color:var(--primary-dark);font-size:1.4rem;font-weight:800;letter-spacing:1px;direction:ltr}
 .stat-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #e2e8f0;font-size:.92rem}
+.tool-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tool-grid .btn{font-size:.85rem;padding:11px 8px;flex:none}
+.row-inline{display:flex;gap:8px}
+.row-inline .btn{flex:none;padding:12px 14px;font-size:.9rem}
+.rec-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:12px 14px;margin-bottom:10px;box-shadow:var(--shadow)}
+.rec-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.rec-id{font-weight:800;color:var(--primary-dark);direction:ltr}
+.rec-meta{font-size:.85rem;color:var(--muted);margin-top:2px}
+.badge{font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.badge.synced{background:#d1fae5;color:#065f46}
+.badge.pending{background:#fef3c7;color:#92400e}
+.badge.bad{background:#fee2e2;color:#991b1b}
+.rec-actions{display:flex;gap:8px;margin-top:10px}
+.rec-btn{flex:1;padding:9px;border-radius:9px;border:1.5px solid var(--border);background:#f8fafc;font-family:inherit;font-size:.85rem;font-weight:700;cursor:pointer;color:var(--text)}
+.rec-btn.pri{background:var(--primary-bg);border-color:var(--primary);color:var(--primary-dark)}
+.rec-detail{margin-top:10px;border-top:1px dashed var(--border);padding-top:8px}
+.det-sec{margin:10px 0 4px;font-weight:800;color:var(--primary-dark);font-size:.88rem}
+.det-row{display:flex;flex-direction:column;padding:5px 0;border-bottom:1px solid #f1f5f9;font-size:.84rem}
+.det-row span{color:var(--muted)}
+.det-row b{color:var(--text)}
+.empty-note{text-align:center;color:var(--muted);padding:20px}
 </style>
 </head>
 <body>
@@ -114,23 +141,26 @@ input[readonly]{background:#f1f5f9}
   <!-- MODE -->
   <section class="step active" data-step="mode">
     <div class="section-banner"><h2>اختر طريقة الاستخدام</h2><p>من سيقوم بملء الاستمارة؟</p></div>
-    <button type="button" class="mode-btn" data-mode="self"><strong>👤 المريض يملأ بنفسه</strong><span>للمرضى القادرين على القراءة. لا تظهر البيانات السريرية.</span></button>
-    <button type="button" class="mode-btn" data-mode="staff"><strong>🩺 مقابلة (باحث / ممرضة)</strong><span>يتطلب رمز الباحث. تشمل الاستمارة قسم البيانات السريرية.</span></button>
-    <button type="button" class="mode-btn" data-mode="clinical"><strong>📋 إدخال البيانات السريرية فقط</strong><span>يتطلب رمز الباحث. لإضافة FVC وHRCT لاستمارة موجودة برقمها.</span></button>
-    <button type="button" class="mode-btn dark" data-mode="tools"><strong>⚙️ أدوات الباحث</strong><span>تصدير البيانات، المزامنة، قاموس المتغيرات.</span></button>
+    <button type="button" class="mode-btn" data-mode="self"><strong>👤 المريض يملأ بنفسه</strong><span>للمرضى القادرين على القراءة. لا يظهر قسم البيانات السريرية.</span></button>
+    <button type="button" class="mode-btn" data-mode="staff"><strong>🩺 مقابلة (باحث / ممرضة)</strong><span>الباحث أو الممرضة يسأل المريض. تشمل قسم البيانات السريرية والقصبي (Bronchoscopy).</span></button>
+    <button type="button" class="mode-btn dark" data-mode="records"><strong>📂 الاستمارات السابقة</strong><span>عرض الاستمارات، إضافة البيانات السريرية، التصدير والمزامنة.</span></button>
   </section>
 
   <!-- START -->
   <section class="step" data-step="start">
     <div class="section-banner"><h2 id="startTitle">البداية</h2><p id="startSub"></p></div>
-    <div class="info-box" id="startInfo">
-      <strong>توجيه مهم قبل البدء:</strong><br>
+    <div class="info-box">
+      <strong>رقم الاستمارة يُعطى تلقائياً</strong> عند الإرسال (مثال: HP-0001).<br>
       تشمل الأسئلة التالية <strong>أي تعرض حالي أو سابق</strong> (حتى لو انتهى قبل سنوات، وخصوصاً قبل ظهور ضيق النفس أو السعال)، سواء في البيت، السطح، الحديقة، العمل، أو عند الجيران.
     </div>
     <div class="q-card">
-      <div class="fld" data-name="form_id">
-        <label class="sub-label" for="form_id">رقم الاستمارة / Study ID (إلزامي، يعطيه الباحث أو الممرضة)</label>
-        <input type="text" id="form_id" name="form_id" placeholder="مثال: HP-001" autocomplete="off" autocapitalize="characters">
+      <div class="fld">
+        <label class="sub-label" for="patient_name">اسم المريض <span class="opt-note">(اختياري)</span></label>
+        <input type="text" id="patient_name" name="patient_name" autocomplete="off">
+      </div>
+      <div class="fld">
+        <label class="sub-label" for="patient_phone">رقم الهاتف <span class="opt-note">(اختياري)</span></label>
+        <input type="tel" id="patient_phone" name="patient_phone" inputmode="tel" placeholder="07xxxxxxxxx" autocomplete="off" dir="ltr" style="text-align:right">
       </div>
       <div class="fld">
         <label class="sub-label" for="form_date">التاريخ</label>
@@ -144,10 +174,10 @@ input[readonly]{background:#f1f5f9}
         </div>
       </div>
     </div>
-    <div class="q-card" id="consentWrap">
+    <div class="q-card">
       <label class="q-label">الموافقة على المشاركة البحثية</label>
       <p style="font-size:.88rem;color:var(--muted);margin-top:0">تُستخدم الإجابات لأغراض البحث العلمي الطبي فقط في مستشفى ابن سينا التعليمي مع الحفاظ على سرية المعلومات وعدم نشر أي بيانات شخصية.</p>
-      <label class="consent-box" id="consentBox">
+      <label class="consent-box">
         <input type="checkbox" id="consent">
         <span><strong>أوافق طوعاً على المشاركة</strong> في هذا الاستبيان البحثي وأؤكد صحة المعلومات قدر الإمكان.</span>
       </label>
@@ -156,17 +186,28 @@ input[readonly]{background:#f1f5f9}
 
   <div id="sectionSteps"></div>
 
-  <!-- TOOLS -->
-  <section class="step" data-step="tools">
-    <div class="section-banner"><h2>أدوات الباحث</h2><p>حالة البيانات المحفوظة على هذا الجهاز</p></div>
+  <!-- RECORDS -->
+  <section class="step" data-step="records">
+    <div class="section-banner"><h2>الاستمارات السابقة</h2><p>الاستمارات المحفوظة على هذا الجهاز. النسخة الكاملة من كل الأجهزة موجودة في Google Sheets.</p></div>
     <div class="q-card" id="toolStats"></div>
-    <div class="q-card" style="display:flex;flex-direction:column;gap:10px">
-      <button type="button" class="btn btn-primary" id="toolSync" style="flex:none">🔄 مزامنة مع Google Sheets الآن</button>
-      <button type="button" class="btn btn-secondary" id="toolExport" style="flex:none">📥 تصدير كل الاستمارات (CSV لـ Excel / SPSS)</button>
-      <button type="button" class="btn btn-secondary" id="toolCodebook" style="flex:none">📖 تنزيل قاموس المتغيرات (Codebook)</button>
-      <button type="button" class="btn btn-secondary" id="toolClear" style="flex:none">🧹 حذف المرسَل بنجاح من هذا الجهاز</button>
-      <button type="button" class="btn btn-secondary" id="toolBack" style="flex:none">← رجوع</button>
+    <div class="q-card">
+      <div class="tool-grid">
+        <button type="button" class="btn btn-primary" id="toolSync">🔄 مزامنة</button>
+        <button type="button" class="btn btn-secondary" id="toolExport">📥 تصدير CSV</button>
+        <button type="button" class="btn btn-secondary" id="toolCodebook">📖 قاموس المتغيرات</button>
+        <button type="button" class="btn btn-secondary" id="toolClear">🧹 حذف المرسَل</button>
+      </div>
     </div>
+    <div class="q-card">
+      <label class="sub-label" for="clinById">إضافة بيانات سريرية لاستمارة ليست على هذا الجهاز (مثلاً ملأها المريض من هاتفه):</label>
+      <div class="row-inline">
+        <input type="text" id="clinById" placeholder="رقم الاستمارة، مثال: HP-0012" dir="ltr" style="text-align:right" autocomplete="off">
+        <button type="button" class="btn btn-primary" id="clinByIdBtn">إضافة</button>
+      </div>
+    </div>
+    <input type="search" id="recSearch" placeholder="🔍 بحث بالرقم أو الاسم أو الهاتف" style="margin-bottom:12px">
+    <div id="recList"></div>
+    <button type="button" class="btn btn-secondary block" id="recBack" style="margin-top:8px">← رجوع</button>
   </section>
 
   <!-- DONE -->
@@ -174,8 +215,10 @@ input[readonly]{background:#f1f5f9}
     <div class="success-card">
       <div class="success-icon" id="successIcon">✓</div>
       <h2 id="successTitle" style="margin:0 0 8px;color:#065f46">شكراً لمشاركتك!</h2>
+      <div id="successId"></div>
       <p id="successMsg" style="color:var(--muted);margin:0 0 18px"></p>
-      <button type="button" class="btn btn-primary" id="newFormBtn" style="width:100%;flex:none">+ استمارة جديدة</button>
+      <button type="button" class="btn btn-primary block" id="newFormBtn">+ استمارة جديدة</button>
+      <button type="button" class="btn btn-secondary block" id="toRecordsBtn" style="margin-top:8px">📂 الاستمارات السابقة</button>
     </div>
   </section>
 
@@ -193,15 +236,24 @@ input[readonly]{background:#f1f5f9}
 <script>
 /* ===================== CONFIG ===================== */
 const SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbwTysEIP3AQr56Wb1uRB9FUG88cZNBZTvOvmayRfuEUozHD1-oj7DNWiJjqCySohQmK/exec";
-const SHARED_SECRET = "mousl_hp_panal";
-const STAFF_PIN     = "1991";
+const SHARED_SECRET = "mousl_hp_panal";   // must equal SECRET in Code.gs
 const ARCHIVE_KEY   = "hp_ibn_sina_records_v2";
 
-/* ===================== SCHEMA ===================== */
+/* ===================== LISTS ===================== */
 const YN  = [['1','نعم'],['0','لا']];
 const YN9 = [['1','نعم'],['0','لا'],['9','لا أعلم']];
 const STATUS = [['1','حالي'],['2','سابق']];
+const DISTRICTS = [['1','تلكيف'],['2','الحمدانية / بغديدا'],['3','برطلة'],['4','بعشيقة'],['5','الشيخان'],['6','تلعفر'],
+  ['7','سنجار'],['8','البعاج'],['9','الحضر'],['10','مخمور'],['11','القيارة'],['12','حمام العليل'],['13','الشورة'],
+  ['14','زمار'],['15','ربيعة'],['16','النمرود'],['17','وانة'],['99','أخرى']];
+const JOBS = [['1','ربة بيت'],['2','موظف/ة (عمل مكتبي)'],['3','معلم/ة'],['4','كادر صحي'],['5','طالب/ة'],['6','متقاعد/ة'],
+  ['7','لا يعمل'],['8','فلاح / مزارع'],['9','مربي مواشي أو دواجن أو طيور'],['10','عامل بناء / كاسب'],
+  ['11','نجار / عامل أثاث أو منشرة'],['12','حداد / خراط / ورشة معادن'],['13','صباغ سيارات / عامل أصباغ'],
+  ['14','خباز / عامل مطحنة أو فرن'],['15','عطار / بهارات / أعشاب'],['16','خياط / عامل نسيج / ندّاف'],
+  ['17','سائق'],['18','بائع / صاحب محل'],['19','عسكري / شرطة'],['20','عامل مصنع أو مختبر'],['99','أخرى']];
+const JOBS_PREV = [['0','لا يوجد']].concat(JOBS);
 
+/* ===================== SCHEMA ===================== */
 function Q(text, k, opts, subs, o){
   o = o || {}; opts = opts || YN;
   const main = {k, label:text, type:'radio', opts, main:true, req:true,
@@ -222,11 +274,11 @@ const SECTIONS = [
      {k:'sex',label:'الجنس',type:'radio',opts:[['1','ذكر'],['2','أنثى']],req:true}]),
    Q('السكن (الحالي أو السكن الأطول سابقاً)','residence',
      [['1','الموصل – أيسر'],['2','الموصل – أيمن'],['3','قضاء / ناحية'],['4','قرية']],
-     [{k:'residence_detail',label:'اذكر اسم القضاء أو الناحية أو القرية:',type:'text',when:['residence',['3','4']]}],
+     [{k:'residence_detail',label:'القضاء أو الناحية (أو الذي تتبع له القرية):',type:'select',opts:DISTRICTS,other:true,req:true,when:['residence',['3','4']]}],
      {vertical:true,noex:true}),
    F('المهنة',[
-     {k:'job_current',label:'المهنة الحالية',type:'text',ph:'مثال: ربة بيت، موظف، نجار، فلاح...',req:true},
-     {k:'job_prev',label:'المهن السابقة (إن وجدت)',type:'text'}]),
+     {k:'job_current',label:'المهنة الحالية',type:'select',opts:JOBS,other:true,req:true},
+     {k:'job_prev',label:'المهنة السابقة (إن وجدت)',type:'select',opts:JOBS_PREV,other:true}]),
    Q('التدخين','smoking',[['0','غير مدخن'],['1','مدخن حالياً'],['2','مدخن سابقاً']],[
      {k:'smoke_cigs',label:'عدد السجائر يومياً (تقريباً)',type:'num',min:0,max:200,when:['smoking',['1','2']]},
      {k:'smoke_years',label:'عدد سنوات التدخين',type:'num',min:0,max:80,when:['smoking',['1','2']]}],{noex:true}),
@@ -239,18 +291,21 @@ const SECTIONS = [
  {id:'s2', title:'ثانياً: البروتينات الحيوانية والطيور', sub:'Avian & Animal Antigens', qs:[
    Q('هل ربيت طيوراً أو سكنت في بيت تُربى فيه طيور (حالياً أو سابقاً)؟','birds',YN,[
      'status','years',
-     {k:'birds_types',label:'النوع (يمكن اختيار أكثر من نوع)',type:'multi',req:true,
+     {k:'birds_types',label:'النوع (يمكن اختيار أكثر من نوع)',type:'multi',req:true,other:true,
        opts:[['pigeon','حمام'],['chicken','دجاج'],['waterfowl','بط / وز / ديك رومي'],['ornamental','طيور زينة / كناري / بلابل / ببغاء'],['other','أخرى']]},
-     {k:'birds_type_other',label:'اذكر النوع',type:'text',when:['birds_types',['other']]},
      {k:'birds_locations',label:'المكان (يمكن اختيار أكثر من مكان)',type:'multi',req:true,
        opts:[['roof','السطح'],['garden','الطارمة / الحديقة'],['indoor','داخل البيت'],['work','مكان العمل']]},
      {k:'birds_contact',label:'التماس المباشر (تنظيف الأقفاص، كنس السطح من الفضلات، التعامل مع الريش)',type:'radio',opts:YN,req:true}]),
    Q('التعرض غير المباشر للطيور (تربية الجيران الملاصقين للحمام/الدواجن على السطح، أو التردد على أسواق الطيور ومربيها):','indirect_birds',YN,[
-     {k:'indirect_birds_details',label:'التفاصيل',type:'text',ph:'مثال: جيران يربون حمام...'},'years']),
+     {k:'indirect_birds_details',label:'التفاصيل',type:'multi',other:true,
+       opts:[['neighbor_pigeons','جيران يربون حمام'],['neighbor_poultry','جيران يربون دواجن'],['market','التردد على أسواق الطيور'],['breeders','زيارة مربي الطيور'],['other','أخرى']]},
+     'years']),
    Q('استخدام وسائد (مخدات)، ألحفة، أو ملابس محشوة بالريش الطبيعي (ريش البط/الإوز/الدجاج):','feathers',YN9,['years']),
    Q('استخدام أو تنجيد فُرش ووسائد من الصوف الطبيعي أو القطن المخزون منذ فترة طويلة (خاصة في أماكن رطبة):','wool_cotton',YN,['years']),
    Q('تربية أو مخالطة حيوانات أخرى (أغنام، أبقار، ماعز، خيول، أرانب) أو التعامل مع الصوف الخام والجلود:','other_animals',YN,[
-     {k:'other_animals_type',label:'النوع',type:'text',req:true,ph:'مثال: أغنام، أبقار...'},'status','years'])
+     {k:'other_animals_type',label:'النوع (يمكن اختيار أكثر من نوع)',type:'multi',req:true,other:true,
+       opts:[['sheep','أغنام'],['cattle','أبقار'],['goats','ماعز'],['horses','خيول / حمير'],['rabbits','أرانب'],['wool_leather','صوف خام / جلود'],['other','أخرى']]},
+     'status','years'])
  ]},
  {id:'s3', title:'ثالثاً: الفطريات والعفن والرطوبة المنزلية', sub:'Fungi & Domestic Mold', qs:[
    Q('وجود رطوبة، تقشّر صبغ، أو عفن ظاهر (أسود/أخضر/أبيض) على جدران البيت، السقف، الحمامات، أو السرداب:','mold',YN,['status','years']),
@@ -264,14 +319,18 @@ const SECTIONS = [
    Q('استخدام أجهزة التكييف (السبلت أو المركزي):','ac',YN,[
      {k:'ac_cleaned',label:'تُنظف فلاترها ومجاري تصريف الماء بانتظام؟',type:'radio',opts:YN,req:true}],{noex:true}),
    Q('تخزين المؤونة الغذائية (حنطة، برغل، بهارات، أعشاب)، السجاد، أو الكتب والكراتين في مخزن أو سرداب رطب:','damp_storage',YN,[
-     {k:'damp_storage_type',label:'النوع',type:'text',ph:'مثال: مؤونة، سجاد، كتب...'},'years']),
+     {k:'damp_storage_type',label:'النوع',type:'multi',other:true,
+       opts:[['food','مؤونة غذائية'],['carpets','سجاد'],['books','كتب / كراتين'],['other','أخرى']]},
+     'years']),
    Q('وجود نباتات ظل داخلية كثيرة (تربة رطبة داخل الغرف) أو العناية بحديقة منزلية ذات تربة رطبة وأوراق متحللة:','plants',YN,['years'])
  ]},
  {id:'s4', title:'رابعاً: المياه الملوثة والرذاذ', sub:'NTM & Water Aerosols', qs:[
    Q('استخدام أجهزة ترطيب الهواء (Humidifiers) أو أجهزة التبخير المنزلي بالماء بشكل متكرر:','humidifier',YN,['years']),
    Q('وجود خزانات مياه (تانكيات) مكشوفة، آبار، أو أنابيب مياه قديمة يظهر فيها ركود أو طحالب/روائح:','water_tanks',YN9,['years']),
    Q('التعرض المتكرر لرذاذ المياه في البيئة أو العمل (مرشات التبريد الرذاذي في المقاهي والمطاعم، محطات غسل السيارات، المسابح المغلقة، أو الحمامات البخارية الشعبية):','water_aerosols',YN,[
-     {k:'water_aerosols_details',label:'التفاصيل',type:'text',ph:'مثال: غسل سيارات، مرشات مقهى...'},'years'])
+     {k:'water_aerosols_details',label:'المصدر',type:'multi',other:true,
+       opts:[['misting','مرشات رذاذ (مقاهي / مطاعم)'],['carwash','غسل سيارات'],['pool','مسابح مغلقة'],['steam','حمامات بخارية'],['other','أخرى']]},
+     'years'])
  ]},
  {id:'s5', title:'خامساً: الزراعة والمواد العضوية والغبار الغذائي', sub:'Thermophilic Bacteria & Organic Dusts',
   gate:{text:'هل سبق أن عملت أو عشت في بيئة زراعية، أو تعاملت بشكل متكرر مع الحبوب، التبن، الأغذية، الخشب، أو التنور الطيني؟',
@@ -282,7 +341,9 @@ const SECTIONS = [
    Q('التعامل مع الحبوب المخزونة (الحنطة، الشعير، الذرة) في المخازن، السايلوات، أو المنزل:','grains',YN,['status','years']),
    Q('العمل في المطاحن، معامل الطحين، المخابز والأفران (غبار الدقيق والنخالة):','flour_bakery',YN,['status','years']),
    Q('العمل في العطارة، التوابل والبهارات، طحن القهوة/الشاي، الأعشاب المجففة، أو صناعة الأجبان المحلية (الجبن الموصلي) والمخللات:','spices_cheese',YN,[
-     {k:'spices_cheese_type',label:'النوع',type:'text',ph:'مثال: عطارة، جبن موصلي، مخللات...'},'years']),
+     {k:'spices_cheese_type',label:'النوع',type:'multi',other:true,
+       opts:[['spices','عطارة / بهارات'],['coffee','طحن قهوة / شاي'],['herbs','أعشاب مجففة'],['cheese','أجبان محلية'],['pickles','مخللات'],['other','أخرى']]},
+     'years']),
    Q('العمل في النجارة، المناشر، معامل الأثاث، أو التنجيد/الندافة (نشارة الخشب، القطن، الصوف):','wood_upholstery',YN,['status','years'])
  ]},
  {id:'s6', title:'سادساً: المستضدات الصناعية والكيميائية', sub:'Occupational & Chemical Antigens',
@@ -293,7 +354,9 @@ const SECTIONS = [
    Q('ورش صبغ السيارات (الرش)، الأصباغ، البلاستيك، الفوم العازل (الإيزوسيانات/البولي يوريثان)، أو اللواصق الصناعية:','paint_foam',YN,['status','years']),
    Q('معامل النسيج، الغزل، الخياطة الصناعية، أو مغاسل وتنظيف السجاد:','textile_carpet',YN,['status','years']),
    Q('المختبرات، المصانع الدوائية، معامل المنظفات والإنزيمات، أو فرز وتدوير النفايات والكارتون:','labs_chemicals',YN,[
-     {k:'labs_chemicals_type',label:'النوع',type:'text',ph:'اذكر نوع العمل أو المادة...'},'years'])
+     {k:'labs_chemicals_type',label:'النوع',type:'multi',other:true,
+       opts:[['lab','مختبرات'],['pharma','مصانع دوائية'],['detergent','منظفات / إنزيمات'],['waste','فرز وتدوير النفايات / الكارتون'],['other','أخرى']]},
+     'years'])
  ]},
  {id:'s7', title:'سابعاً: التقييم الزمني والوقائي', sub:'الخطوة الأخيرة قبل الإرسال', qs:[
    Q('ارتداء الكمامة الواقية أثناء التعرض للمصادر المذكورة:','mask',
@@ -307,7 +370,7 @@ const SECTIONS = [
    Q('هل يوجد أي تعرض، هواية، أو مادة أخرى لم تُذكر وتشك أنها تزيد أعراضك؟','other_exposure',YN,[
      {k:'other_exposure_details',label:'اذكر التفاصيل',type:'textarea',ph:'اكتب أي تعرض أو مادة أخرى...'}],{noex:true})
  ]},
- {id:'clin', title:'البيانات السريرية والوظيفية (للباحث)', sub:'اختياري – تُملأ من ملف المريض بعد المقابلة', qs:[
+ {id:'clin', title:'البيانات السريرية والوظيفية (للباحث)', sub:'تُملأ من ملف المريض، ويمكن إضافتها لاحقاً من "الاستمارات السابقة"', qs:[
    F('تقييم الباحث',[
      {k:'assessment',label:'نتيجة تقييم الباحث',type:'radio',vertical:true,
        opts:[['1','تعرض محدد واضح (Single Identified)'],['2','تعرض محتمل متعدد (Multiple)'],['3','غير محدد (Unidentified / Cryptogenic)']]},
@@ -316,11 +379,31 @@ const SECTIONS = [
    F('البيانات السريرية',[
      {k:'o2',label:'العلاج بالأوكسجين المنزلي',type:'radio',opts:[['0','لا (No O2)'],['1','نعم (On O2 Therapy)']]},
      {k:'fvc',label:'FVC (% predicted)',type:'num',min:10,max:150,step:0.1,ph:'مثال: 74'},
-     {k:'hrct',label:'النمط الشعاعي في HRCT',type:'radio',opts:[['1','Non-fibrotic HP'],['2','Fibrotic HP']]}])
+     {k:'hrct',label:'النمط الشعاعي في HRCT',type:'radio',opts:[['1','Non-fibrotic HP'],['2','Fibrotic HP']]}]),
+   F('تنظير القصبات (Bronchoscopy)',[
+     {k:'bronch',label:'هل أُجري للمريض تنظير قصبات؟',type:'radio',opts:[['1','نعم'],['0','لا'],['9','غير معروف']]},
+     {k:'bal_lymph',label:'نسبة الخلايا اللمفاوية في الغسل (BAL lymphocytes %)',type:'num',min:0,max:100,step:0.1,ph:'مثال: 35',when:['bronch',['1']]},
+     {k:'bal_result',label:'نتيجة الغسل القصبي (Wash / BAL) – يمكن اختيار أكثر من نتيجة',type:'multi',other:true,when:['bronch',['1']],
+       opts:[['lymphocytosis','زيادة اللمفاويات (Lymphocytosis)'],['neutrophilia','زيادة العدلات (Neutrophilia)'],['eosinophilia','زيادة الحمضات (Eosinophilia)'],
+             ['afb','AFB / TB موجب'],['fungal','زرع فطري موجب'],['bacterial','نمو بكتيري'],['malignant','خلايا خبيثة'],
+             ['normal','طبيعي / سلبي'],['pending','النتيجة لم تصدر بعد'],['other','أخرى']]}])
  ]}
 ];
+
+/* expand "other" options into a text box, prefix names */
 const FBN = {};
 SECTIONS.forEach(sec=>{
+  sec.qs.forEach(q=>{
+    const out = [];
+    q.fields.forEach(f=>{
+      out.push(f);
+      if(f.other){
+        out.push({k:f.k+'_other_txt', label:'اكتب (أخرى):', type:'text', req:false, otherOf:f.label,
+                  when:[f.k,[f.type==='multi'?'other':'99']]});
+      }
+    });
+    q.fields = out;
+  });
   sec.fields = [];
   sec.qs.forEach(q=>q.fields.forEach(f=>{
     f.name = sec.id+'_'+f.k;
@@ -330,12 +413,12 @@ SECTIONS.forEach(sec=>{
 });
 const DOMAINS = {avian:'s2', fungi:'s3', water:'s4', agri:'s5', chem:'s6'};
 const DOMAIN_LABELS = {avian:'طيور/حيوانات', fungi:'فطريات/رطوبة/مبردات', water:'مياه/رذاذ (NTM)', agri:'زراعة/مواد عضوية', chem:'كيميائية/صناعية'};
-const META_KEYS = ['timestamp','client_uid','study_id','form_date','filled_by','consent'];
+const META_KEYS = ['timestamp','client_uid','study_id','patient_name','patient_phone','form_date','filled_by','consent'];
 const DERIVED_KEYS = ['s1_duration_months','s1_pack_years','domain_avian','domain_fungi','domain_water','domain_agri','domain_chem','domain_count'];
 function colsOf(f){ return f.type==='multi' ? f.opts.map(o=>f.name+'_'+o[0]) : [f.name]; }
 const ALL_KEYS = [].concat(META_KEYS);
 SECTIONS.forEach(sec=>{
-  if(sec.id==='clin'){ return; }
+  if(sec.id==='clin') return;
   if(sec.gate) ALL_KEYS.push(sec.id+'_gate');
   sec.fields.forEach(f=>ALL_KEYS.push(...colsOf(f)));
 });
@@ -348,6 +431,7 @@ ALL_KEYS.push(...CLIN_KEYS, 'clin_timestamp');
 
 /* ===================== RENDER ===================== */
 const form = document.getElementById('hpForm');
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
 function renderField(f){
   const ph = f.ph ? ` placeholder="${f.ph}"` : '';
   let inner = '';
@@ -357,6 +441,9 @@ function renderField(f){
   } else if(f.type==='multi'){
     inner = `<div class="options-group">` +
       f.opts.map(o=>`<label class="opt-pill"><input type="checkbox" name="${f.name}" value="${o[0]}"><span>${o[1]}</span></label>`).join('') + '</div>';
+  } else if(f.type==='select'){
+    inner = `<select name="${f.name}"><option value="">— اختر —</option>` +
+      f.opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('') + '</select>';
   } else if(f.type==='num'){
     inner = `<input type="number" name="${f.name}" inputmode="decimal"${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''} step="${f.step||1}"${ph}>`;
   } else if(f.type==='textarea'){
@@ -385,21 +472,25 @@ function renderSection(sec){
       <div class="skip-notice" id="${sec.id}_skip">${sec.gate.skip}</div>
       <div class="hidden" data-gatebody="${sec.id}">${cards}</div>`;
   }
-  let extra = '';
+  let pre = '', extra = '';
   if(sec.id==='clin'){
-    extra = `<div class="q-card" id="clinExtra">
+    pre = `<div class="target-box hidden" id="clinTarget"></div>`;
+    extra = `<div class="q-card">
       <div class="fld"><label class="sub-label">تصنيف FVC تلقائياً</label><input type="text" id="fvcCat" readonly placeholder="يُحسب تلقائياً"></div>
       <div class="fld" id="chipsWrap"><label class="sub-label">ملخص تلقائي لمجالات التعرض الإيجابية</label><div class="domain-chips" id="domainChips"></div></div></div>`;
   }
-  return `<section class="step" data-step="${sec.id}"><div class="section-banner"><h2>${sec.title}</h2><p>${sec.sub}</p></div>${body}${extra}</section>`;
+  return `<section class="step" data-step="${sec.id}"><div class="section-banner"><h2>${sec.title}</h2><p>${sec.sub}</p></div>${pre}${body}${extra}</section>`;
 }
 document.getElementById('sectionSteps').innerHTML = SECTIONS.map(renderSection).join('');
 
 /* ===================== HELPERS ===================== */
 const $ = (s)=>document.querySelector(s);
 const toastEl = $('#toast');
-function toast(msg, ms, ok){
-  toastEl.textContent = msg; toastEl.classList.toggle('success', !!ok); toastEl.style.display='block';
+function toast(msg, ms, kind){
+  toastEl.textContent = msg;
+  toastEl.classList.toggle('success', kind===true || kind==='ok');
+  toastEl.classList.toggle('warn', kind==='warn');
+  toastEl.style.display='block';
   clearTimeout(toastEl._t); toastEl._t = setTimeout(()=>{toastEl.style.display='none'}, ms||3600);
 }
 function getVal(name){
@@ -409,6 +500,13 @@ function getVal(name){
   if(t==='radio'){ const c = form.querySelector(`[name="${name}"]:checked`); return c ? c.value : ''; }
   if(t==='checkbox'){ return Array.from(form.querySelectorAll(`[name="${name}"]:checked`)).map(c=>c.value); }
   return els[0].value.trim();
+}
+function setVal(name, v){
+  const els = form.querySelectorAll(`[name="${name}"]`);
+  if(!els.length) return;
+  const t = els[0].type;
+  if(t==='radio') els.forEach(e=>{ e.checked = String(e.value)===String(v); });
+  else els[0].value = (v==null ? '' : v);
 }
 function numv(v){ return (typeof v==='string' && /^-?\d+(\.\d+)?$/.test(v)) ? Number(v) : v; }
 function fieldNode(name){ return form.querySelector(`.fld[data-name="${name}"]`); }
@@ -441,21 +539,22 @@ function refresh(){
   const fvc = parseFloat(getVal('clin_fvc'));
   $('#fvcCat').value = isNaN(fvc) ? '' : (fvc>=80 ? 'Normal (≥80%)' : 'Reduced (<80%)');
 }
-form.addEventListener('change', refresh);
-form.addEventListener('input', refresh);
+form.addEventListener('change', e=>{ const n=e.target.closest('.fld'); if(n) n.classList.remove('warn'); refresh(); });
+form.addEventListener('input', e=>{ const n=e.target.closest('.fld'); if(n) n.classList.remove('warn'); refresh(); });
 
 /* ===================== STATE & FLOW ===================== */
 const FLOWS = {
   self:     ['start','s1','s2','s3','s4','s5','s6','s7'],
   staff:    ['start','s1','s2','s3','s4','s5','s6','s7','clin'],
-  clinical: ['start','clin']
+  clinical: ['clin']
 };
 const TITLES = {start:'البداية', s1:'1 / 7', s2:'2 / 7', s3:'3 / 7', s4:'4 / 7', s5:'5 / 7', s6:'6 / 7', s7:'7 / 7', clin:'سريري'};
-let mode = null, idx = 0, lastStatus = null;
+let mode = null, idx = 0, warnedFor = null, clinTarget = null;
 const stepEls = Array.from(document.querySelectorAll('.step'));
 const bottomNav = $('#bottomNav'), prevBtn = $('#prevBtn'), nextBtn = $('#nextBtn'), submitBtn = $('#submitBtn');
 
 function showStep(id){
+  warnedFor = null;
   stepEls.forEach(s=>s.classList.toggle('active', s.dataset.step===id));
   const inFlow = mode && FLOWS[mode] && FLOWS[mode].indexOf(id)>=0;
   bottomNav.classList.toggle('hidden', !inFlow);
@@ -470,83 +569,84 @@ function showStep(id){
     $('#stepBadge').textContent = TITLES[id];
   } else {
     $('#progressFill').style.width = id==='done' ? '100%' : '0';
-    $('#stepBadge').textContent = id==='done' ? 'مكتمل ✓' : '—';
+    $('#stepBadge').textContent = id==='done' ? 'مكتمل ✓' : (id==='records' ? 'السجلات' : '—');
   }
   if(id==='clin') updateChips();
   window.scrollTo({top:0, behavior:'smooth'});
 }
 function resetForm(){
   form.reset(); refresh();
+  form.querySelectorAll('.fld.warn').forEach(n=>n.classList.remove('warn'));
   $('#form_date').value = todayStr();
 }
 function chooseMode(m){
-  if(m!=='self'){
-    const pin = prompt('أدخل رمز الباحث');
-    if(pin===null) return;
-    const norm = x => String(x).trim()
-      .replace(/[\u0660-\u0669]/g, c => c.charCodeAt(0)-0x0660)
-      .replace(/[\u06F0-\u06F9]/g, c => c.charCodeAt(0)-0x06F0);
-    if(norm(pin)!==norm(STAFF_PIN)){ toast('الرمز غير صحيح'); return; }
-  }
-  if(m==='tools'){ mode='tools'; renderTools(); showStep('tools'); return; }
-  mode = m; resetForm();
-  const clinical = m==='clinical';
-  $('#consentWrap').classList.toggle('hidden', clinical);
+  if(m==='records'){ mode='records'; renderRecords(); showStep('records'); return; }
+  mode = m; clinTarget = null; resetForm();
   $('#filledByWrap').classList.toggle('hidden', m!=='staff');
-  $('#startInfo').classList.toggle('hidden', clinical);
-  $('#startTitle').textContent = clinical ? 'إدخال البيانات السريرية' : (m==='staff' ? 'مقابلة المريض' : 'ملء الاستبيان');
-  $('#startSub').textContent = clinical ? 'أدخل رقم الاستمارة الموجودة لإضافة البيانات السريرية إليها'
-                                         : (m==='staff' ? 'الباحث أو الممرضة تسأل المريض وتدخل الإجابات' : 'يرجى الإجابة بدقة، وإذا لم تفهم سؤالاً اسأل الممرضة');
-  $('#chipsWrap').classList.toggle('hidden', m!=='staff');
+  $('#startTitle').textContent = m==='staff' ? 'مقابلة المريض' : 'ملء الاستبيان';
+  $('#startSub').textContent = m==='staff' ? 'الباحث أو الممرضة يسأل المريض ويدخل الإجابات'
+                                           : 'يرجى الإجابة بدقة، وإذا لم تفهم سؤالاً اسأل الممرضة';
+  $('#chipsWrap').classList.remove('hidden');
+  $('#clinTarget').classList.add('hidden');
   showStep('start');
 }
 document.querySelectorAll('.mode-btn').forEach(b=>b.addEventListener('click',()=>chooseMode(b.dataset.mode)));
 
-/* ===================== VALIDATION ===================== */
-function fail(msg, name){
-  toast(msg);
-  const n = name && fieldNode(name);
-  if(n){ n.scrollIntoView({block:'center', behavior:'smooth'}); n.classList.add('err'); setTimeout(()=>n.classList.remove('err'),2500); }
-  return false;
-}
-function short(t){ t = String(t||''); return t.length>60 ? t.slice(0,60)+'…' : t; }
-function validateStep(id){
+/* ===================== WARNINGS (nothing is mandatory except consent) ===================== */
+function short(t){ t = String(t||''); return t.length>50 ? t.slice(0,50)+'…' : t; }
+function checkStep(id){
+  const list = [];
   if(id==='start'){
-    const sid = $('#form_id').value.trim();
-    if(!sid) return fail('رقم الاستمارة (Study ID) إلزامي.','form_id');
-    if(mode==='staff' && !getVal('filled_by')) return fail('اختر من قام بملء الاستمارة.','filled_by');
-    if(mode!=='clinical' && !$('#consent').checked) return fail('يرجى الموافقة على المشاركة البحثية قبل البدء.');
-    return true;
+    if(mode==='staff' && !getVal('filled_by')) list.push({name:'filled_by', label:'من قام بملء الاستمارة'});
+    return list;
   }
   const sec = SECTIONS.find(s=>s.id===id);
-  if(!sec) return true;
-  if(sec.gate && getVal(sec.id+'_gate')==='') return fail('أجب عن سؤال البوابة أولاً.', sec.id+'_gate');
+  if(!sec) return list;
+  if(sec.gate && getVal(sec.id+'_gate')==='') list.push({name:sec.id+'_gate', label:'سؤال البوابة'});
   for(const f of sec.fields){
     if(!isVisible(f.name)) continue;
     const v = getVal(f.name);
     if(f.type==='num' && v!==''){
       const x = parseFloat(v);
-      if(isNaN(x) || (f.min!=null && x<f.min) || (f.max!=null && x>f.max))
-        return fail(`قيمة غير صحيحة: ${short(f.label)} (المسموح ${f.min}–${f.max})`, f.name);
+      if(isNaN(x) || (f.min!=null && x<f.min) || (f.max!=null && x>f.max)){
+        list.push({name:f.name, label:`${f.label}: قيمة خارج المدى (${f.min}–${f.max})`}); continue;
+      }
     }
     if(!f.req) continue;
     const empty = Array.isArray(v) ? v.length===0 : v==='';
-    if(empty) return fail('يرجى الإجابة: '+short(f.label), f.name);
+    if(empty) list.push({name:f.name, label:f.label});
   }
-  return true;
+  return list;
+}
+function canProceed(id){
+  if(id==='start' && !$('#consent').checked){
+    toast('الموافقة على المشاركة البحثية ضرورية قبل البدء.'); return false;
+  }
+  const list = checkStep(id);
+  if(!list.length || warnedFor===id){ warnedFor = null; return true; }
+  warnedFor = id;
+  form.querySelectorAll('.fld.warn').forEach(n=>n.classList.remove('warn'));
+  list.forEach(it=>{ const n = fieldNode(it.name); if(n) n.classList.add('warn'); });
+  const first = fieldNode(list[0].name);
+  if(first) first.scrollIntoView({block:'center', behavior:'smooth'});
+  toast(`⚠️ ${list.length===1 ? 'يوجد سؤال واحد غير مكتمل' : `يوجد ${list.length} أسئلة غير مكتملة`} (${short(list[0].label)}). أكملها، أو اضغط الزر مرة أخرى للمتابعة بدونها.`, 6000, 'warn');
+  return false;
 }
 nextBtn.addEventListener('click',()=>{
   const flow = FLOWS[mode], id = flow[idx];
-  if(!validateStep(id)) return;
-  if(mode==='staff' || mode==='self' || mode==='clinical') showStep(flow[idx+1]);
+  if(!canProceed(id)) return;
+  showStep(flow[idx+1]);
 });
 prevBtn.addEventListener('click',()=>{
-  if(idx===0){ mode=null; showStep('mode'); return; }
+  if(idx===0){
+    if(mode==='clinical'){ mode='records'; renderRecords(); showStep('records'); return; }
+    mode=null; showStep('mode'); return;
+  }
   showStep(FLOWS[mode][idx-1]);
 });
 
 /* ===================== COLLECT ===================== */
-function gather(sec, rec, includeGateFill){
+function gather(sec, rec){
   const gateOff = sec.gate && getVal(sec.id+'_gate')==='0';
   if(sec.gate) rec[sec.id+'_gate'] = numv(getVal(sec.id+'_gate'));
   sec.fields.forEach(f=>{
@@ -558,7 +658,7 @@ function gather(sec, rec, includeGateFill){
     }
     let v = vis ? getVal(f.name) : '';
     if(gateOff && f.ex) v = '0';
-    rec[f.name] = (f.type==='radio' || f.type==='num') ? numv(v) : v;
+    rec[f.name] = (f.type==='radio' || f.type==='num' || f.type==='select') ? numv(v) : v;
   });
 }
 function domainValue(secId, rec){
@@ -570,33 +670,32 @@ function domainValue(secId, rec){
 }
 function gatherClin(rec){
   gather(CLIN_SEC, rec);
-  // no ERS group ticked = not entered (blank), so an update never overwrites saved values with 0
-  const ersCols = Object.keys(rec).filter(k=>k.indexOf('clin_ers_')===0);
-  if(!ersCols.some(k=>rec[k]===1)) ersCols.forEach(k=>{ rec[k]=''; });
+  // a multi-choice with nothing ticked = not entered (blank), so an update never overwrites saved values with 0
+  CLIN_SEC.fields.filter(f=>f.type==='multi').forEach(f=>{
+    const cols = f.opts.map(o=>f.name+'_'+o[0]);
+    if(!cols.some(k=>rec[k]===1)) cols.forEach(k=>{ rec[k]=''; });
+  });
   const fvc = rec.clin_fvc;
   rec.clin_fvc_cat = (fvc==='' || fvc==null) ? '' : (fvc>=80 ? 1 : 2);
 }
 function buildRecord(){
   const rec = {}; ALL_KEYS.forEach(k=>rec[k]='');
   rec.timestamp = new Date().toISOString();
-  rec.study_id = $('#form_id').value.trim().toUpperCase();
+  rec.patient_name = $('#patient_name').value.trim();
+  rec.patient_phone = $('#patient_phone').value.trim();
   rec.form_date = $('#form_date').value;
-  rec.filled_by = mode==='self' ? 3 : Number(getVal('filled_by'));
+  rec.filled_by = mode==='self' ? 3 : (getVal('filled_by') ? Number(getVal('filled_by')) : '');
   rec.consent = 1;
   SECTIONS.forEach(sec=>{ if(sec.id!=='clin') gather(sec, rec); });
-  if(mode==='staff'){ gatherClin(rec); rec.clin_timestamp = rec.timestamp; }
+  if(mode==='staff'){
+    gatherClin(rec);
+    if(CLIN_KEYS.some(k=>rec[k]!=='' && rec[k]!=null)) rec.clin_timestamp = rec.timestamp;
+  }
   if(rec.s1_dur_val!=='' && rec.s1_dur_unit!=='') rec.s1_duration_months = Math.round((rec.s1_dur_unit===2 ? rec.s1_dur_val*12 : rec.s1_dur_val)*10)/10;
   if(rec.s1_smoke_cigs!=='' && rec.s1_smoke_years!=='') rec.s1_pack_years = Math.round(rec.s1_smoke_cigs/20*rec.s1_smoke_years*10)/10;
   let cnt = 0;
   Object.keys(DOMAINS).forEach(d=>{ const v = domainValue(DOMAINS[d], rec); rec['domain_'+d] = v; if(v===1) cnt++; });
   rec.domain_count = cnt;
-  return rec;
-}
-function buildClinRecord(){
-  const rec = {};
-  rec.study_id = $('#form_id').value.trim().toUpperCase();
-  rec.clin_timestamp = new Date().toISOString();
-  gatherClin(rec);
   return rec;
 }
 function updateChips(){
@@ -611,9 +710,9 @@ function updateChips(){
 /* ===================== STORAGE & SYNC ===================== */
 function readArchive(){ try{ return JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]'); }catch(e){ return []; } }
 function writeArchive(a){ try{ localStorage.setItem(ARCHIVE_KEY, JSON.stringify(a)); return true; }catch(e){ return false; } }
-function setStatus(uid, status){
+function setStatus(uid, status, sid){
   const a = readArchive(), e = a.find(x=>x.uid===uid);
-  if(e){ e.status = status; writeArchive(a); }
+  if(e){ e.status = status; if(sid && e.kind==='new') e.record.study_id = sid; writeArchive(a); }
 }
 async function postEntry(entry){
   if(!SCRIPT_URL) return {ok:false, error:'not_configured'};
@@ -631,28 +730,35 @@ function statusFrom(r){
   if(r && r.error==='duplicate') return 'duplicate';
   if(r && r.error==='not_found') return 'not_found';
   if(r && r.error==='unauthorized') return 'auth_error';
+  if(r && r.error==='missing_id') return 'server_old';
   return 'pending';
 }
+const BAD = ['duplicate','not_found','auth_error','server_old'];
 let syncing = false;
 async function syncAll(silent){
   if(syncing) return; syncing = true; updateBar();
   let done = 0, issues = 0;
-  const pend = readArchive().filter(e=>e.status==='pending');
+  const pend = readArchive().filter(e=>e.status==='pending' || e.status==='server_old');
+  // new forms first, so their numbers exist before clinical updates are sent
+  pend.sort((a,b)=>(a.kind==='new'?0:1)-(b.kind==='new'?0:1));
   for(const e of pend){
-    const st = statusFrom(await postEntry(e));
+    const r = await postEntry(e);
+    const st = statusFrom(r);
     if(st==='pending') break;
-    setStatus(e.uid, st);
+    setStatus(e.uid, st, r && r.study_id);
     if(st==='synced') done++; else issues++;
   }
   syncing = false; updateBar();
-  if(done) toast(`✓ تمت مزامنة ${done} استمارة مع Google Sheets`, 3500, true);
-  else if(issues) toast('بعض الاستمارات تحتاج مراجعة (مكررة أو غير موجودة).');
+  if(mode==='records') renderRecords();
+  if(done) toast(`✓ تمت مزامنة ${done} استمارة مع Google Sheets`, 3500, 'ok');
+  else if(issues) toast('بعض الاستمارات تحتاج مراجعة (افتح الاستمارات السابقة).');
   else if(!silent && pend.length) toast('تعذر الاتصال بالخادم. البيانات محفوظة بأمان على الجهاز.');
+  else if(!silent) toast('لا توجد استمارات بانتظار الإرسال.', 2500, 'ok');
 }
 function updateBar(){
   const a = readArchive();
   const pend = a.filter(e=>e.status==='pending').length;
-  const bad = a.filter(e=>['duplicate','not_found','auth_error'].indexOf(e.status)>=0).length;
+  const bad = a.filter(e=>BAD.indexOf(e.status)>=0).length;
   const online = navigator.onLine;
   $('#netBadge').textContent = online ? 'متصل' : 'أوفلاين';
   $('#netBadge').classList.toggle('offline', !online);
@@ -662,70 +768,95 @@ function updateBar(){
     let t = '';
     if(!online) t = '📴 لا يوجد إنترنت — يمكنك الاستمرار، وستُرسل البيانات تلقائياً لاحقاً.';
     if(pend>0) t = (online?'⏳ ':'📴 ') + `${pend} استمارة بانتظار الإرسال إلى Google Sheets`;
-    if(bad>0) t += `  ⚠️ ${bad} تحتاج مراجعة (الأدوات)`;
+    if(bad>0) t += `  ⚠️ ${bad} تحتاج مراجعة`;
     $('#syncStatusText').textContent = t;
-    $('#syncNowBtn').classList.toggle('hidden', pend===0);
+    $('#syncNowBtn').classList.toggle('hidden', pend===0 && bad===0);
     $('#syncNowBtn').disabled = syncing || !online;
     $('#syncNowBtn').textContent = syncing ? 'جاري المزامنة...' : '🔄 مزامنة الآن';
   } else bar.classList.remove('show');
 }
 window.addEventListener('online', ()=>{ updateBar(); syncAll(true); });
-window.addEventListener('offline', ()=>{ updateBar(); toast('انقطع الاتصال — سيتم الحفظ على الجهاز.'); });
+window.addEventListener('offline', ()=>{ updateBar(); toast('انقطع الاتصال — سيتم الحفظ على الجهاز.', 3000, 'warn'); });
 $('#syncNowBtn').addEventListener('click', ()=>syncAll(false));
 
 /* ===================== SUBMIT ===================== */
+const newUid = ()=> Date.now()+'-'+Math.random().toString(36).slice(2,8);
 submitBtn.addEventListener('click', async ()=>{
   const flow = FLOWS[mode];
-  if(!validateStep(flow[idx])) return;
-  const kind = mode==='clinical' ? 'update' : 'new';
-  const archive = readArchive();
-  let record;
-  if(kind==='new'){
-    record = buildRecord();
-    if(archive.some(e=>e.kind==='new' && e.record.study_id===record.study_id))
-      return fail('رقم الاستمارة مستخدم مسبقاً على هذا الجهاز. استخدم رقماً آخر.','form_id');
-  } else {
-    record = buildClinRecord();
-    if(!CLIN_KEYS.some(k=>record[k]!=='' && record[k]!=null && k!=='clin_fvc_cat') )
-      return fail('أدخل قيمة سريرية واحدة على الأقل.');
-  }
-  const entry = {uid: Date.now()+'-'+Math.random().toString(36).slice(2,8), kind, record, status:'pending'};
-  if(kind==='new') record.client_uid = entry.uid;
-  archive.push(entry);
-  const saved = writeArchive(archive);
+  if(!canProceed(flow[idx])) return;
   submitBtn.disabled = true; submitBtn.textContent = 'جاري الحفظ...';
+  try{
+    if(mode==='clinical') await submitClinical();
+    else await submitNew();
+  } finally {
+    submitBtn.disabled = false; submitBtn.textContent = 'حفظ وإرسال ✓';
+  }
+});
+async function submitNew(){
+  const record = buildRecord();
+  const entry = {uid:newUid(), kind:'new', record, status:'pending'};
+  record.client_uid = entry.uid;
+  const archive = readArchive(); archive.push(entry);
+  const saved = writeArchive(archive);
   const res = await postEntry(entry);
   const st = statusFrom(res);
-  submitBtn.disabled = false; submitBtn.textContent = 'حفظ وإرسال ✓';
-  if(!saved && st==='pending'){
-    toast('تعذر الحفظ على الجهاز ولا يوجد اتصال. لا تغلق الصفحة وحاول مرة أخرى.');
-    return;
+  if(!saved && st!=='synced'){
+    toast('تعذر الحفظ على الجهاز ولا يوجد اتصال. لا تغلق الصفحة وحاول مرة أخرى.'); return;
   }
-  if(saved) setStatus(entry.uid, st);
-  lastStatus = st;
-  showDone(st, kind);
+  if(saved) setStatus(entry.uid, st, res && res.study_id);
+  showDone(st, 'new', res && res.study_id);
   updateBar();
   if(st==='synced') syncAll(true);
-});
-function showDone(st, kind){
+}
+async function submitClinical(){
+  const clin = {}; gatherClin(clin);
+  if(!CLIN_KEYS.some(k=>k!=='clin_fvc_cat' && clin[k]!=='' && clin[k]!=null)){
+    toast('لم تُدخل أي بيانات سريرية.'); return;
+  }
+  clin.clin_timestamp = new Date().toISOString();
+  const archive = readArchive();
+  const base = clinTarget.uid ? archive.find(e=>e.uid===clinTarget.uid) : null;
+  if(base && (base.status==='pending' || base.status==='server_old')){
+    // not sent yet: put the clinical data into the same form before sending
+    Object.assign(base.record, clin);
+    writeArchive(archive);
+    const r = await postEntry(base);
+    const st = statusFrom(r);
+    if(st!=='pending') setStatus(base.uid, st, r && r.study_id);
+    showDone(st, 'update', (r && r.study_id) || '');
+    updateBar(); return;
+  }
+  const sid = base ? base.record.study_id : clinTarget.study_id;
+  if(base){ Object.keys(clin).forEach(k=>{ if(clin[k]!=='' && clin[k]!=null) base.record[k] = clin[k]; }); }
+  const entry = {uid:newUid(), kind:'update', record:Object.assign({study_id:sid}, clin), status:'pending'};
+  archive.push(entry);
+  writeArchive(archive);
+  const r = await postEntry(entry);
+  const st = statusFrom(r);
+  setStatus(entry.uid, st);
+  showDone(st, 'update', sid);
+  updateBar();
+}
+function showDone(st, kind, sid){
   const icon=$('#successIcon'), title=$('#successTitle'), msg=$('#successMsg');
   icon.classList.toggle('warn', st!=='synced');
+  $('#successId').innerHTML = sid ? `<div style="font-size:.85rem;color:var(--muted)">رقم الاستمارة</div><div class="id-big">${esc(sid)}</div>` : '';
   if(st==='synced'){
     icon.textContent='✓'; title.style.color='#065f46';
-    title.textContent = kind==='update' ? 'تم تحديث البيانات السريرية' : 'شكراً لمشاركتك!';
-    msg.textContent = 'تم إرسال البيانات وحفظها في قاعدة بيانات البحث (Google Sheets) وتأكد الخادم من الاستلام.';
-  } else if(st==='duplicate'){
-    icon.textContent='⚠️'; title.style.color='#92400e'; title.textContent='رقم الاستمارة مكرر';
-    msg.textContent = 'يوجد في الجدول استمارة بنفس الرقم، لم تُكتب. النسخة محفوظة على الجهاز، راجع الباحث.';
+    title.textContent = kind==='update' ? 'تم حفظ البيانات السريرية' : 'شكراً لمشاركتك!';
+    msg.textContent = 'تم الإرسال وتأكد الحفظ في Google Sheets. اكتب رقم الاستمارة على ملف المريض.';
   } else if(st==='not_found'){
     icon.textContent='⚠️'; title.style.color='#92400e'; title.textContent='لا توجد استمارة بهذا الرقم';
-    msg.textContent = 'لم يُعثر على سجل في الجدول لإضافة البيانات السريرية إليه. تأكد من الرقم، النسخة محفوظة على الجهاز.';
+    msg.textContent = 'لم يُعثر على الرقم في الجدول. تأكد من الرقم. البيانات محفوظة على الجهاز.';
   } else if(st==='auth_error'){
     icon.textContent='⚠️'; title.style.color='#92400e'; title.textContent='رفض الخادم الإرسال';
-    msg.textContent = 'الرمز السري (SHARED_SECRET) غير مطابق في Code.gs. البيانات محفوظة على الجهاز.';
+    msg.textContent = 'الرمز السري في Code.gs غير مطابق. البيانات محفوظة على الجهاز.';
+  } else if(st==='server_old'){
+    icon.textContent='⚠️'; title.style.color='#92400e'; title.textContent='يجب تحديث Code.gs';
+    msg.textContent = 'سكربت Google قديم ولا يعطي أرقاماً تلقائية. حدّث Code.gs وانشر نسخة جديدة، ثم اضغط مزامنة. البيانات محفوظة على الجهاز.';
   } else {
     icon.textContent='💾'; title.style.color='#92400e'; title.textContent='حُفظت على الجهاز بانتظار الإرسال';
-    msg.textContent = 'لم يتأكد وصول الاستمارة إلى Google Sheets (لا إنترنت أو الخادم لم يرد). ستُرسل تلقائياً عند توفر الاتصال.';
+    msg.textContent = 'لم يتأكد وصولها إلى Google Sheets بعد. ستُرسل تلقائياً عند توفر الاتصال، ويظهر رقمها في "الاستمارات السابقة".';
   }
   stepEls.forEach(s=>s.classList.toggle('active', s.dataset.step==='done'));
   bottomNav.classList.add('hidden');
@@ -733,17 +864,117 @@ function showDone(st, kind){
   window.scrollTo({top:0});
 }
 $('#newFormBtn').addEventListener('click', ()=>{ mode=null; resetForm(); showStep('mode'); });
+$('#toRecordsBtn').addEventListener('click', ()=>chooseMode('records'));
 
-/* ===================== STAFF TOOLS / EXPORT ===================== */
-function mergedRecords(){
-  const map = new Map();
-  readArchive().filter(e=>e.kind==='new' && e.status!=='duplicate').forEach(e=>map.set(e.record.study_id, Object.assign({}, e.record)));
-  readArchive().filter(e=>e.kind==='update').forEach(e=>{
-    const base = map.get(e.record.study_id); if(!base) return;
-    Object.keys(e.record).forEach(k=>{ if(k!=='study_id' && e.record[k]!=='' && e.record[k]!=null) base[k] = e.record[k]; });
+/* ===================== PREVIOUS FORMS ===================== */
+const STATUS_LABEL = {synced:['تم الإرسال','synced'], pending:['بانتظار الإرسال','pending'],
+  duplicate:['مكرر','bad'], not_found:['رقم غير موجود','bad'], auth_error:['رُفض (الرمز السري)','bad'], server_old:['حدّث Code.gs','bad']};
+function mergedFor(entry){
+  const r = Object.assign({}, entry.record), sid = r.study_id;
+  if(sid) readArchive().filter(e=>e.kind==='update' && e.record.study_id===sid).forEach(u=>{
+    Object.keys(u.record).forEach(k=>{ if(k!=='study_id' && u.record[k]!=='' && u.record[k]!=null) r[k]=u.record[k]; });
   });
-  return Array.from(map.values());
+  return r;
 }
+function answerText(f, r){
+  if(f.type==='multi'){
+    return f.opts.filter(o=>String(r[f.name+'_'+o[0]])==='1').map(o=>o[1]).join('، ');
+  }
+  const v = r[f.name];
+  if(v==='' || v==null) return '';
+  if(f.type==='radio' || f.type==='select'){ const o = f.opts.find(o=>String(o[0])===String(v)); return o ? o[1] : String(v); }
+  return String(v);
+}
+function detRows(items){ return items.map(it=>`<div class="det-row"><span>${esc(it[0])}</span><b>${esc(it[1])}</b></div>`).join(''); }
+function recordHTML(r){
+  let h = detRows([
+    ['الاسم', r.patient_name||'—'], ['الهاتف', r.patient_phone||'—'], ['التاريخ', r.form_date||'—'],
+    ['ملأها', {1:'الباحث',2:'الممرضة',3:'المريض'}[r.filled_by]||'—']]);
+  SECTIONS.forEach(sec=>{
+    const items = [];
+    if(sec.gate && r[sec.id+'_gate']!=='' && r[sec.id+'_gate']!=null) items.push(['سؤال البوابة', String(r[sec.id+'_gate'])==='1'?'نعم':'لا (تم تجاوز القسم)']);
+    sec.fields.forEach(f=>{
+      const a = answerText(f, r);
+      if(a!=='') items.push([f.otherOf ? f.otherOf+' – أخرى' : f.label, a]);
+    });
+    if(sec.id==='clin' && r.clin_fvc_cat) items.push(['تصنيف FVC', r.clin_fvc_cat===1||r.clin_fvc_cat==='1' ? 'Normal (≥80%)' : 'Reduced (<80%)']);
+    if(items.length) h += `<div class="det-sec">${esc(sec.title)}</div>` + detRows(items);
+  });
+  const doms = Object.keys(DOMAINS).filter(d=>String(r['domain_'+d])==='1').map(d=>DOMAIN_LABELS[d]);
+  h += `<div class="det-sec">مجالات التعرض الإيجابية</div>` + detRows([['العدد: '+(r.domain_count===''?'—':r.domain_count), doms.join('، ')||'لا يوجد']]);
+  return h;
+}
+function renderRecords(){
+  const a = readArchive();
+  const c = s=>a.filter(e=>e.status===s).length;
+  const forms = a.filter(e=>e.kind==='new');
+  $('#toolStats').innerHTML = [
+    ['الاستمارات على هذا الجهاز', forms.length], ['تم إرسالها', forms.filter(e=>e.status==='synced').length],
+    ['بانتظار الإرسال (مع التحديثات السريرية)', c('pending')], ['تحتاج مراجعة', a.filter(e=>BAD.indexOf(e.status)>=0).length]
+  ].map(r=>`<div class="stat-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('');
+  const q = $('#recSearch').value.trim().toLowerCase();
+  const list = forms.slice().reverse().filter(e=>{
+    if(!q) return true;
+    const r = e.record;
+    return [r.study_id, r.patient_name, r.patient_phone].some(x=>String(x||'').toLowerCase().indexOf(q)>=0);
+  });
+  if(!list.length){ $('#recList').innerHTML = `<div class="empty-note">${q?'لا توجد نتائج':'لا توجد استمارات على هذا الجهاز بعد'}</div>`; return; }
+  $('#recList').innerHTML = list.map(e=>{
+    const r = mergedFor(e), sl = STATUS_LABEL[e.status] || [e.status,'pending'];
+    const hasClin = CLIN_KEYS.some(k=>k!=='clin_fvc_cat' && r[k]!=='' && r[k]!=null);
+    return `<div class="rec-card">
+      <div class="rec-head"><span class="rec-id">${esc(r.study_id || 'بانتظار الرقم')}</span><span class="badge ${sl[1]}">${sl[0]}</span></div>
+      <div class="rec-meta">${esc(r.patient_name||'بدون اسم')}${r.patient_phone?' · '+esc(r.patient_phone):''} · ${esc(r.form_date||'')}${hasClin?' · 🩺 سريري':''}</div>
+      <div class="rec-actions">
+        <button type="button" class="rec-btn" data-act="view" data-uid="${e.uid}">👁️ عرض</button>
+        <button type="button" class="rec-btn pri" data-act="clin" data-uid="${e.uid}">🩺 ${hasClin?'تعديل':'إضافة'} البيانات السريرية</button>
+      </div>
+      <div class="rec-detail hidden" id="det-${e.uid}"></div>
+    </div>`;
+  }).join('');
+}
+$('#recSearch').addEventListener('input', renderRecords);
+$('#recList').addEventListener('click', ev=>{
+  const b = ev.target.closest('.rec-btn'); if(!b) return;
+  const e = readArchive().find(x=>x.uid===b.dataset.uid); if(!e) return;
+  if(b.dataset.act==='view'){
+    const d = document.getElementById('det-'+e.uid);
+    if(d.classList.contains('hidden')){ d.innerHTML = recordHTML(mergedFor(e)); d.classList.remove('hidden'); b.textContent='🔼 إخفاء'; }
+    else { d.classList.add('hidden'); b.textContent='👁️ عرض'; }
+  } else openClinical(e);
+});
+function openClinical(entry, typedId){
+  mode = 'clinical'; resetForm();
+  clinTarget = entry ? {uid:entry.uid, study_id:entry.record.study_id} : {uid:null, study_id:typedId};
+  if(entry){
+    const r = mergedFor(entry);
+    CLIN_SEC.fields.forEach(f=>{
+      if(f.type==='multi') f.opts.forEach(o=>{ const el = form.querySelector(`[name="${f.name}"][value="${o[0]}"]`); if(el) el.checked = String(r[f.name+'_'+o[0]])==='1'; });
+      else setVal(f.name, r[f.name]);
+    });
+    refresh();
+    // second pass: text boxes that open only after their choice is restored
+    CLIN_SEC.fields.filter(f=>f.when).forEach(f=>{ if(f.type!=='multi') setVal(f.name, r[f.name]); });
+    refresh();
+  }
+  const label = entry ? `${entry.record.study_id || 'استمارة لم تُرسل بعد'} – ${entry.record.patient_name || 'بدون اسم'}` : typedId;
+  $('#clinTarget').innerHTML = `🩺 البيانات السريرية للاستمارة: <span dir="ltr">${esc(label)}</span>`;
+  $('#clinTarget').classList.remove('hidden');
+  $('#chipsWrap').classList.add('hidden');
+  showStep('clin');
+}
+$('#clinByIdBtn').addEventListener('click', ()=>{
+  let id = $('#clinById').value.trim().toUpperCase().replace(/\s+/g,'');
+  id = id.replace(/[٠-٩]/g, c=>c.charCodeAt(0)-0x0660).replace(/[۰-۹]/g, c=>c.charCodeAt(0)-0x06F0);
+  if(/^\d+$/.test(id)) id = 'HP-' + id.padStart(4,'0');
+  if(!id) return toast('اكتب رقم الاستمارة.');
+  const local = readArchive().find(e=>e.kind==='new' && String(e.record.study_id).toUpperCase()===id);
+  openClinical(local || null, id);
+});
+$('#recBack').addEventListener('click', ()=>{ mode=null; showStep('mode'); });
+
+/* ===================== EXPORT ===================== */
+function mergedRecords(){ return readArchive().filter(e=>e.kind==='new' && e.status!=='duplicate').map(mergedFor); }
 function csvCell(v){
   let s = (v===null||v===undefined) ? '' : String(v);
   if(typeof v==='string' && /^[=+\-@\t\r]/.test(s)) s = "'" + s;
@@ -764,14 +995,16 @@ function exportCodebook(){
   const rows = [['variable','label','values']];
   const add = (v,l,vals)=>rows.push([v,l,vals]);
   add('timestamp','Entry time (ISO)','text'); add('client_uid','Internal unique id','text');
-  add('study_id','Study ID','text'); add('form_date','Form date','date');
+  add('study_id','Study ID (automatic, HP-0001...)','text'); add('patient_name','Patient name (optional)','text');
+  add('patient_phone','Phone (optional)','text'); add('form_date','Form date','date');
   add('filled_by','Filled by','1=researcher; 2=nurse; 3=patient'); add('consent','Consent','1=yes');
   SECTIONS.forEach(sec=>{
     if(sec.gate) add(sec.id+'_gate','Gate: '+sec.gate.text,'0=no (section skipped, items coded 0); 1=yes');
     sec.fields.forEach(f=>{
-      if(f.type==='multi') f.opts.forEach(o=>add(f.name+'_'+o[0], f.label+' – '+o[1], '0=no; 1=yes'));
-      else if(f.type==='radio') add(f.name, f.label, f.opts.map(o=>o[0]+'='+o[1]).join('; ') + (f.ex?'; (9=unknown if offered)':''));
-      else add(f.name, f.label, f.type==='num' ? 'numeric' : 'text');
+      const lbl = f.otherOf ? f.otherOf+' – other (text)' : f.label;
+      if(f.type==='multi') f.opts.forEach(o=>add(f.name+'_'+o[0], lbl+' – '+o[1], '0=no; 1=yes'));
+      else if(f.type==='radio' || f.type==='select') add(f.name, lbl, f.opts.map(o=>o[0]+'='+o[1]).join('; '));
+      else add(f.name, lbl, f.type==='num' ? 'numeric' : 'text');
     });
   });
   add('s1_duration_months','Symptom duration in months (derived)','numeric');
@@ -782,24 +1015,15 @@ function exportCodebook(){
   add('clin_timestamp','Clinical data entry time','text');
   download('HP_Codebook.csv', rows.map(r=>r.map(csvCell).join(',')).join('\n'));
 }
-function renderTools(){
-  const a = readArchive();
-  const c = s=>a.filter(e=>e.status===s).length;
-  $('#toolStats').innerHTML = [
-    ['إجمالي السجلات على الجهاز', a.length], ['تمت مزامنتها', c('synced')], ['بانتظار الإرسال', c('pending')],
-    ['رقم مكرر في الجدول', c('duplicate')], ['رقم غير موجود (تحديث سريري)', c('not_found')], ['رفض الرمز السري', c('auth_error')]
-  ].map(r=>`<div class="stat-row"><span>${r[0]}</span><strong>${r[1]}</strong></div>`).join('');
-}
-$('#toolSync').addEventListener('click', async ()=>{ await syncAll(false); renderTools(); });
+$('#toolSync').addEventListener('click', ()=>syncAll(false));
 $('#toolExport').addEventListener('click', exportAll);
 $('#toolCodebook').addEventListener('click', exportCodebook);
 $('#toolClear').addEventListener('click', ()=>{
   const a = readArchive(), keep = a.filter(e=>e.status!=='synced');
   if(a.length===keep.length) return toast('لا توجد سجلات مرسلة لحذفها.');
-  if(!confirm(`سيتم حذف ${a.length-keep.length} سجل مرسل من هذا الجهاز (النسخة موجودة في Google Sheets). تأكد أنك صدّرت ما تحتاجه. متابعة؟`)) return;
-  writeArchive(keep); renderTools(); updateBar(); toast('تم الحذف.', 2500, true);
+  if(!confirm(`سيتم حذف ${a.length-keep.length} سجل مرسل من هذا الجهاز فقط (تبقى في Google Sheets). متابعة؟`)) return;
+  writeArchive(keep); renderRecords(); updateBar(); toast('تم الحذف.', 2500, 'ok');
 });
-$('#toolBack').addEventListener('click', ()=>{ mode=null; showStep('mode'); });
 
 /* ===================== INIT ===================== */
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
