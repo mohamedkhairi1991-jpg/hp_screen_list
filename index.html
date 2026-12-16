@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0f766e" />
-<title>استبيان التهاب الرئة بفرط التحسس (HP) – مستشفى ابن سينا</title>
+<title>استبيان التعرضات – عيادة الدكتور رامي الحيالي</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -114,6 +114,38 @@ input[readonly]{background:#f1f5f9}
 .miss{display:inline-block;margin-top:6px;font-size:.78rem;font-weight:800;color:#991b1b;background:#fee2e2;border:1px solid #fca5a5;border-radius:999px;padding:3px 10px}
 .miss.okc{color:#065f46;background:#d1fae5;border-color:#6ee7b7}
 .rec-btn.del{flex:.45;color:#991b1b}
+.seg{display:flex;gap:6px;margin-bottom:10px}
+.seg button{flex:1;padding:9px;border-radius:10px;border:1.5px solid var(--border);background:#fff;font-family:inherit;font-weight:800;font-size:.85rem;cursor:pointer;color:var(--muted)}
+.seg button.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.btn-print{background:#1e3a8a;color:#fff}
+#reportView{position:fixed;inset:0;z-index:300;background:rgba(15,23,42,.6);overflow:auto;padding:12px}
+.rep-actions{position:sticky;top:0;display:flex;gap:8px;max-width:760px;margin:0 auto 10px}
+.rep-actions .btn{flex:1}
+.rep-page{background:#fff;max-width:760px;margin:0 auto;padding:28px 30px;border-radius:6px;color:#000;font-size:13.5px;line-height:1.7}
+.rep-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0f766e;padding-bottom:10px;margin-bottom:14px}
+.rep-clinic{font-size:20px;font-weight:800;color:#0f766e}
+.rep-sub{font-size:12px;color:#475569}
+.rep-title{font-size:16px;font-weight:800;text-align:center;margin:6px 0 14px}
+.rep-info{width:100%;border-collapse:collapse;margin-bottom:14px}
+.rep-info td{border:1px solid #cbd5e1;padding:6px 8px;font-size:13px}
+.rep-info td.k{background:#f1f5f9;font-weight:700;width:18%;white-space:nowrap}
+.rep-sec{margin:14px 0 6px;font-size:14px;font-weight:800;color:#0f766e;border-bottom:1px solid #99f6e4;padding-bottom:3px}
+.rep-item{padding:5px 0;border-bottom:1px dashed #e2e8f0}
+.rep-item b{display:block}
+.rep-item span{color:#334155;font-size:12.5px}
+.rep-none{color:#64748b;font-style:italic}
+.rep-unk{color:#92400e}
+.rep-foot{margin-top:22px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:11.5px;color:#475569;display:flex;justify-content:space-between;gap:12px}
+.rep-sign{margin-top:30px;text-align:left;font-size:12.5px}
+@media print{
+  @page{size:A4;margin:12mm}
+  body{background:#fff;padding:0}
+  body.printing > *:not(#reportView){display:none!important}
+  body.printing #reportView{position:static;background:#fff;padding:0;overflow:visible}
+  body.printing .rep-actions{display:none!important}
+  body.printing .rep-page{max-width:none;padding:0;border-radius:0}
+  .rep-item{break-inside:avoid}
+}
 .staff-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:18px 8px 6px}
 .staff-link{background:none;border:1px solid #cbd5e1;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:.78rem;color:#64748b;cursor:pointer}
 .staff-on{font-size:.8rem;font-weight:800;color:#1e3a8a;background:#dbeafe;border-radius:999px;padding:5px 12px}
@@ -136,7 +168,7 @@ input[readonly]{background:#f1f5f9}
   <div class="header-top">
     <div>
       <h1 class="header-title">استبيان التهاب الرئة بفرط التحسس (HP)</h1>
-      <p class="header-sub">مستشفى ابن سينا التعليمي – الموصل</p>
+      <p class="header-sub" id="clinicName">عيادة الدكتور رامي الحيالي</p>
     </div>
     <div class="header-badges">
       <div class="net-badge" id="netBadge">متصل</div>
@@ -180,7 +212,7 @@ input[readonly]{background:#f1f5f9}
     </div>
     <div class="q-card">
       <label class="q-label">الموافقة على المشاركة البحثية</label>
-      <p style="font-size:.88rem;color:var(--muted);margin-top:0">تُستخدم الإجابات لأغراض البحث العلمي الطبي فقط في مستشفى ابن سينا التعليمي مع الحفاظ على سرية المعلومات وعدم نشر أي بيانات شخصية.</p>
+      <p style="font-size:.88rem;color:var(--muted);margin-top:0">تُستخدم الإجابات لأغراض طبية وبحثية في عيادة الدكتور رامي الحيالي مع الحفاظ على سرية المعلومات وعدم نشر أي بيانات شخصية.</p>
       <label class="consent-box">
         <input type="checkbox" id="consent">
         <span><strong>أوافق طوعاً على المشاركة</strong> في هذا الاستبيان البحثي وأؤكد صحة المعلومات قدر الإمكان.</span>
@@ -194,8 +226,13 @@ input[readonly]{background:#f1f5f9}
   <section class="step" data-step="records">
     <div class="section-banner"><h2>الاستمارات السابقة</h2><p>الاستمارات المحفوظة على هذا الجهاز. النسخة الكاملة من كل الأجهزة موجودة في Google Sheets.</p></div>
     <div class="q-card" style="border:1.5px solid #fdba74;background:#fff7ed">
-      <div class="pend-head"><b>📥 بانتظار المراجعة / غير المكتملة</b><button type="button" class="sync-btn" id="pendRefresh">🔄 تحديث</button></div>
-      <p style="margin:0 0 8px;font-size:.82rem;color:#9a3412">استمارات المرضى وأي استمارة ناقصة تبقى هنا، ولا تدخل الجدول النهائي إلا بعد أن تراجعها وتعتمدها.</p>
+      <div class="pend-head"><b>☁️ كل الاستمارات (من Google Sheets)</b><button type="button" class="sync-btn" id="pendRefresh">🔄 تحديث</button></div>
+      <div class="seg">
+        <button type="button" class="on" data-tab="pending" id="tabPending">📥 بانتظار المراجعة</button>
+        <button type="button" data-tab="approved" id="tabApproved">✅ المعتمدة</button>
+      </div>
+      <p style="margin:0 0 8px;font-size:.82rem;color:#9a3412" id="tabNote">استمارات المرضى وأي استمارة ناقصة تبقى هنا، ولا تدخل الجدول النهائي إلا بعد أن تراجعها وتعتمدها.</p>
+      <input type="search" id="srvSearch" placeholder="🔍 بحث بالرقم أو الاسم أو الهاتف" style="margin-bottom:10px">
       <div id="pendList"><div class="empty-note">اضغط تحديث</div></div>
     </div>
     <div class="det-sec" style="margin:14px 2px 8px">📱 المحفوظة على هذا الجهاز</div>
@@ -227,6 +264,7 @@ input[readonly]{background:#f1f5f9}
       <h2 id="successTitle" style="margin:0 0 8px;color:#065f46">شكراً لمشاركتك!</h2>
       <div id="successId"></div>
       <p id="successMsg" style="color:var(--muted);margin:0 0 18px"></p>
+      <button type="button" class="btn btn-print block hidden" id="doneReportBtn" style="margin-bottom:8px">🖨️ عرض وطباعة التقرير</button>
       <button type="button" class="btn btn-primary block" id="newFormBtn">+ استمارة جديدة</button>
       <button type="button" class="btn btn-secondary block" id="toRecordsBtn" style="margin-top:8px">📂 الاستمارات السابقة</button>
     </div>
@@ -240,6 +278,14 @@ input[readonly]{background:#f1f5f9}
   <button type="button" class="staff-link hidden" id="lockBtn">خروج</button>
 </div>
 </main>
+
+<div id="reportView" class="hidden">
+  <div class="rep-actions">
+    <button type="button" class="btn btn-print" id="repPrint">🖨️ طباعة</button>
+    <button type="button" class="btn btn-secondary" id="repClose">إغلاق</button>
+  </div>
+  <div class="rep-page" id="repPage"></div>
+</div>
 
 <div class="pin-overlay hidden" id="pinOverlay">
   <div class="pin-box">
@@ -266,6 +312,7 @@ input[readonly]{background:#f1f5f9}
 const SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbwTysEIP3AQr56Wb1uRB9FUG88cZNBZTvOvmayRfuEUozHD1-oj7DNWiJjqCySohQmK/exec";
 const SHARED_SECRET = "mousl_hp_panal";   // must equal SECRET in Code.gs
 const ARCHIVE_KEY   = "hp_ibn_sina_records_v2";
+const CLINIC_NAME   = "عيادة الدكتور رامي الحيالي";
 // The researcher PIN is NOT stored in this page. It is checked by Code.gs (STAFF_PIN there).
 // After the first online login, this device keeps only a hash of it so the researcher can log in offline.
 const STAFF_KEY = "hp_staff_session";
@@ -312,7 +359,7 @@ const SECTIONS = [
      {k:'job_current',label:'المهنة الحالية',type:'select',opts:JOBS,other:true,req:true},
      {k:'job_prev',label:'المهنة السابقة (إن وجدت)',type:'select',opts:JOBS_PREV,other:true}]),
    Q('التدخين','smoking',[['0','غير مدخن'],['1','مدخن حالياً'],['2','مدخن سابقاً']],[
-     {k:'smoke_cigs',label:'عدد السجائر يومياً (تقريباً)',type:'num',min:0,max:200,when:['smoking',['1','2']]},
+     {k:'smoke_packs',label:'عدد الباكيتات يومياً (مثال: 1 أو 0.5)',type:'num',min:0,max:10,step:0.25,ph:'مثال: 1',when:['smoking',['1','2']]},
      {k:'smoke_years',label:'عدد سنوات التدخين',type:'num',min:0,max:80,when:['smoking',['1','2']]}],{noex:true}),
    F('مدة الأعراض التنفسية حتى الآن',[
      {k:'dur_val',label:'المدة',type:'num',req:true,min:0,max:600,step:0.5,ph:'مثال: 6'},
@@ -625,7 +672,7 @@ function showStep(id, keepScroll){
   if(id==='clin') updateChips();
   if(!keepScroll) window.scrollTo({top:0, behavior:'smooth'});
 }
-function submitLabel(){ return mode==='clinical' ? 'حفظ البيانات ✓' : (mode==='review' ? 'حفظ / اعتماد ✓' : 'إنهاء الاستبيان ✓'); }
+function submitLabel(){ return mode==='clinical' ? 'حفظ البيانات ✓' : (mode==='review' ? (reviewTarget && reviewTarget._tab==='approved' ? 'حفظ التعديلات ✓' : 'حفظ / اعتماد ✓') : 'إنهاء الاستبيان ✓'); }
 function resetForm(){
   form.reset(); refresh();
   form.querySelectorAll('.fld.warn').forEach(n=>n.classList.remove('warn'));
@@ -763,7 +810,7 @@ function buildRecord(){
     if(CLIN_KEYS.some(k=>rec[k]!=='' && rec[k]!=null)) rec.clin_timestamp = rec.timestamp;
   }
   if(rec.s1_dur_val!=='' && rec.s1_dur_unit!=='') rec.s1_duration_months = Math.round((rec.s1_dur_unit===2 ? rec.s1_dur_val*12 : rec.s1_dur_val)*10)/10;
-  if(rec.s1_smoke_cigs!=='' && rec.s1_smoke_years!=='') rec.s1_pack_years = Math.round(rec.s1_smoke_cigs/20*rec.s1_smoke_years*10)/10;
+  if(rec.s1_smoke_packs!=='' && rec.s1_smoke_years!=='') rec.s1_pack_years = Math.round(rec.s1_smoke_packs*rec.s1_smoke_years*10)/10;
   let cnt = 0;
   Object.keys(DOMAINS).forEach(d=>{ const v = domainValue(DOMAINS[d], rec); rec['domain_'+d] = v; if(v===1) cnt++; });
   rec.domain_count = cnt;
@@ -923,11 +970,11 @@ async function submitReview(){
   record.reviewed_at = new Date().toISOString();
   const miss = record.missing_patient + record.missing_staff;
   let approve = true;
-  if(miss>0){
+  if(miss>0 && reviewTarget._tab!=='approved'){
     approve = confirm(`الاستمارة ما زال ينقصها ${miss} بند.\n\nموافق (OK): اعتمادها ونقلها للجدول النهائي رغم النقص.\nإلغاء (Cancel): حفظ التعديلات وإبقاؤها في قائمة غير المكتملة.`);
   }
   const r = await postApi({kind:'review', staff_pin:staffPin(), approve, record});
-  if(r && r.ok){ showDone('synced', approve ? 'approved' : 'incomplete', record.study_id, record); return; }
+  if(r && r.ok){ showDone('synced', r.edited ? 'edited' : (approve ? 'approved' : 'incomplete'), record.study_id, record); return; }
   if(r && r.error==='bad_pin'){ toast('انتهت صلاحية دخول الباحث. ادخل من جديد.'); lockStaff(); updateStaffUI(); return; }
   if(r && r.error==='locked'){ toast('الدخول مقفل مؤقتاً بسبب محاولات خاطئة. حاول بعد 15 دقيقة.'); return; }
   toast(r && r.error==='not_found' ? 'لم تعد هذه الاستمارة في قائمة المراجعة (ربما اعتُمدت من جهاز آخر).' : 'تعذر الحفظ. تأكد من الاتصال وحاول مرة أخرى.');
@@ -939,7 +986,10 @@ function missText(r){
   if(p>0) parts.push(`أسئلة المريض (${p})`);
   return parts.length ? 'ينقصها: '+parts.join(' · ') : '';
 }
+let lastRecord = null;
 function showDone(st, kind, sid, record){
+  lastRecord = record ? Object.assign({}, record, sid ? {study_id:sid} : {}) : null;
+  $('#doneReportBtn').classList.toggle('hidden', !lastRecord || kind==='update');
   const icon=$('#successIcon'), title=$('#successTitle'), msg=$('#successMsg');
   icon.classList.toggle('warn', st!=='synced');
   $('#successId').innerHTML = sid ? `<div style="font-size:.85rem;color:var(--muted)">رقم الاستمارة</div><div class="id-big">${esc(sid)}</div>` : '';
@@ -949,6 +999,9 @@ function showDone(st, kind, sid, record){
   } else if(st==='synced' && kind==='incomplete'){
     icon.textContent='📥'; icon.classList.add('warn'); title.style.color='#92400e'; title.textContent='حُفظت في قائمة غير المكتملة';
     msg.textContent = (record ? missText(record)+'. ' : '') + 'تجدها في "الاستمارات السابقة" ← بانتظار المراجعة.';
+  } else if(st==='synced' && kind==='edited'){
+    icon.textContent='✓'; title.style.color='#065f46'; title.textContent='تم حفظ التعديلات';
+    msg.textContent = 'عُدّلت الاستمارة في الجدول النهائي (Responses).';
   } else if(st==='synced' && kind==='approved'){
     icon.textContent='✓'; title.style.color='#065f46'; title.textContent='تم الاعتماد';
     msg.textContent = 'نُقلت الاستمارة إلى الجدول النهائي (Responses).';
@@ -978,6 +1031,7 @@ function showDone(st, kind, sid, record){
   window.scrollTo({top:0});
 }
 $('#newFormBtn').addEventListener('click', startForm);
+$('#doneReportBtn').addEventListener('click', ()=>{ if(lastRecord) showReport(lastRecord); });
 $('#toRecordsBtn').addEventListener('click', openRecords);
 
 /* ===================== PREVIOUS FORMS ===================== */
@@ -1018,36 +1072,63 @@ function recordHTML(r){
   h += `<div class="det-sec">مجالات التعرض الإيجابية</div>` + detRows([['العدد: '+(r.domain_count===''?'—':r.domain_count), doms.join('، ')||'لا يوجد']]);
   return h;
 }
-let pendCache = [];
+let srvForms = {pending:[], approved:[]}, srvTab = 'pending', srvLoaded = false;
 async function loadPending(){
   const box = $('#pendList');
   if(!navigator.onLine){ box.innerHTML = '<div class="empty-note">تحتاج اتصال بالإنترنت لعرض هذه القائمة.</div>'; return; }
   box.innerHTML = '<div class="empty-note">جاري التحميل...</div>';
-  const r = await postApi({kind:'list_pending', staff_pin:staffPin()});
+  let r = await postApi({kind:'list_forms', staff_pin:staffPin()});
+  if(r && r.error==='unknown_kind'){   // older Code.gs: pending only
+    const o = await postApi({kind:'list_pending', staff_pin:staffPin()});
+    r = (o && o.ok) ? {ok:true, pending:o.rows||[], approved:[], old:true} : o;
+  }
   if(!r || !r.ok){
     if(r && r.error==='bad_pin'){ lockStaff(); updateStaffUI(); toast('ادخل كباحث من جديد.'); return; }
     box.innerHTML = `<div class="empty-note">${r && r.error==='locked' ? 'الدخول مقفل مؤقتاً (محاولات خاطئة). حاول بعد 15 دقيقة.' : (r && r.error==='unknown_kind' ? 'حدّث Code.gs لتفعيل هذه القائمة.' : 'تعذر التحميل. حاول مرة أخرى.')}</div>`;
     return;
   }
-  pendCache = r.rows || [];
-  if(!pendCache.length){ box.innerHTML = '<div class="empty-note">✓ لا توجد استمارات بانتظار المراجعة</div>'; return; }
-  box.innerHTML = pendCache.slice().reverse().map(p=>{
+  srvForms = {pending:(r.pending||[]).map(x=>Object.assign(x,{_tab:'pending'})), approved:(r.approved||[]).map(x=>Object.assign(x,{_tab:'approved'}))};
+  srvLoaded = true;
+  $('#tabPending').textContent = `📥 بانتظار المراجعة (${srvForms.pending.length})`;
+  $('#tabApproved').textContent = r.old ? '✅ المعتمدة (حدّث Code.gs)' : `✅ المعتمدة (${srvForms.approved.length})`;
+  renderSrv();
+}
+function renderSrv(){
+  const box = $('#pendList');
+  $('#tabNote').textContent = srvTab==='pending'
+    ? 'استمارات المرضى وأي استمارة ناقصة تبقى هنا، ولا تدخل الجدول النهائي إلا بعد أن تراجعها وتعتمدها.'
+    : 'الاستمارات المعتمدة في الجدول النهائي. يمكنك فتح أي واحدة وتعديلها أو طباعة تقريرها في أي وقت.';
+  if(!srvLoaded) return;
+  const q = $('#srvSearch').value.trim().toLowerCase();
+  const list = srvForms[srvTab].slice().reverse().filter(p=>!q || [p.study_id,p.patient_name,p.patient_phone].some(x=>String(x||'').toLowerCase().indexOf(q)>=0));
+  if(!list.length){ box.innerHTML = `<div class="empty-note">${q ? 'لا توجد نتائج' : (srvTab==='pending' ? '✓ لا توجد استمارات بانتظار المراجعة' : 'لا توجد استمارات معتمدة بعد')}</div>`; return; }
+  box.innerHTML = list.map(p=>{
     const mt = missText(p);
+    const badge = srvTab==='approved' ? `<span class="miss okc">✓ معتمدة${p.reviewed_at?' · '+esc(String(p.reviewed_at).slice(0,10)):''}</span>${mt?` <span class="miss">⚠️ ${esc(mt)}</span>`:''}`
+                                      : `<span class="miss ${mt?'':'okc'}">${mt ? '⚠️ '+esc(mt) : '✓ مكتملة – بانتظار الاعتماد'}</span>`;
     return `<div class="rec-card">
       <div class="rec-head"><span class="rec-id">${esc(p.study_id)}</span><span class="badge ${p.source==='patient'?'pending':'synced'}">${p.source==='patient'?'ملأها المريض':'ملأها الفريق'}</span></div>
       <div class="rec-meta">${esc(p.patient_name||'بدون اسم')}${p.patient_phone?' · '+esc(p.patient_phone):''} · ${esc(p.form_date||'')}</div>
-      <span class="miss ${mt?'':'okc'}">${mt ? '⚠️ '+esc(mt) : '✓ مكتملة – بانتظار الاعتماد'}</span>
+      ${badge}
       <div class="rec-actions">
-        <button type="button" class="rec-btn pri" data-pact="review" data-sid="${esc(p.study_id)}">✏️ مراجعة وإكمال</button>
-        <button type="button" class="rec-btn del" data-pact="del" data-sid="${esc(p.study_id)}">🗑️ حذف</button>
+        <button type="button" class="rec-btn pri" data-pact="review" data-sid="${esc(p.study_id)}">✏️ ${srvTab==='pending'?'مراجعة وإكمال':'فتح وتعديل'}</button>
+        <button type="button" class="rec-btn" data-pact="report" data-sid="${esc(p.study_id)}">🖨️ تقرير</button>
+        ${srvTab==='pending' ? `<button type="button" class="rec-btn del" data-pact="del" data-sid="${esc(p.study_id)}">🗑️</button>` : ''}
       </div></div>`;
   }).join('');
 }
 $('#pendRefresh').addEventListener('click', loadPending);
+$('#srvSearch').addEventListener('input', renderSrv);
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click', ()=>{
+  srvTab = b.dataset.tab;
+  document.querySelectorAll('.seg button').forEach(x=>x.classList.toggle('on', x===b));
+  renderSrv();
+}));
 $('#pendList').addEventListener('click', async ev=>{
   const b = ev.target.closest('[data-pact]'); if(!b) return;
-  const p = pendCache.find(x=>String(x.study_id)===b.dataset.sid); if(!p) return;
+  const p = srvForms[srvTab].find(x=>String(x.study_id)===b.dataset.sid); if(!p) return;
   if(b.dataset.pact==='review'){ openReview(p); return; }
+  if(b.dataset.pact==='report'){ showReport(p); return; }
   if(!confirm(`حذف الاستمارة ${p.study_id} (${p.patient_name||'بدون اسم'}) نهائياً؟ استخدم هذا فقط للاستمارات الخاطئة أو الوهمية.`)) return;
   const r = await postApi({kind:'delete_pending', staff_pin:staffPin(), study_id:p.study_id});
   if(r && r.ok){ toast('تم الحذف.', 2500, 'ok'); loadPending(); } else toast('تعذر الحذف.');
@@ -1071,17 +1152,17 @@ function fillForm(r){
 function openReview(p){
   mode = 'review'; reviewTarget = p; clinTarget = null;
   fillForm(p);
-  $('#clinTarget').innerHTML = `✏️ مراجعة الاستمارة <span dir="ltr">${esc(p.study_id)}</span> – ${esc(p.patient_name||'بدون اسم')}`;
+  $('#clinTarget').innerHTML = `✏️ ${p._tab==='approved'?'تعديل الاستمارة المعتمدة':'مراجعة الاستمارة'} <span dir="ltr">${esc(p.study_id)}</span> – ${esc(p.patient_name||'بدون اسم')}`;
   $('#clinTarget').classList.remove('hidden');
   $('#chipsWrap').classList.remove('hidden');
   $('#filledByCard').classList.remove('hidden');
   // jump to the first page that still has something missing
   const steps = FORM_STEPS.concat('clin');
-  const first = steps.find(id=>checkStep(id).length) || 'clin';
+  const first = steps.find(id=>checkStep(id).length) || (p._tab==='approved' ? 'start' : 'clin');
   showStep(first);
   const items = checkStep(first);
   items.forEach(it=>{ const n = fieldNode(it.name); if(n) n.classList.add('warn'); });
-  toast(missText(p) || 'الاستمارة مكتملة. راجعها ثم اعتمدها من الصفحة الأخيرة.', 5000, 'warn');
+  toast(missText(p) || (p._tab==='approved' ? 'عدّل ما تريد ثم احفظ من الصفحة الأخيرة.' : 'الاستمارة مكتملة. راجعها ثم اعتمدها من الصفحة الأخيرة.'), 5000, 'warn');
 }
 function renderRecords(){
   const a = readArchive();
@@ -1106,6 +1187,7 @@ function renderRecords(){
       <div class="rec-meta">${esc(r.patient_name||'بدون اسم')}${r.patient_phone?' · '+esc(r.patient_phone):''} · ${esc(r.form_date||'')}${hasClin?' · 🩺 سريري':''}</div>
       <div class="rec-actions">
         <button type="button" class="rec-btn" data-act="view" data-uid="${e.uid}">👁️ عرض</button>
+        <button type="button" class="rec-btn" data-act="report" data-uid="${e.uid}">🖨️ تقرير</button>
         <button type="button" class="rec-btn pri" data-act="clin" data-uid="${e.uid}">🩺 ${hasClin?'تعديل':'إضافة'} البيانات السريرية</button>
       </div>
       <div class="rec-detail hidden" id="det-${e.uid}"></div>
@@ -1116,6 +1198,7 @@ $('#recSearch').addEventListener('input', renderRecords);
 $('#recList').addEventListener('click', ev=>{
   const b = ev.target.closest('.rec-btn'); if(!b) return;
   const e = readArchive().find(x=>x.uid===b.dataset.uid); if(!e) return;
+  if(b.dataset.act==='report'){ showReport(mergedFor(e)); return; }
   if(b.dataset.act==='view'){
     const d = document.getElementById('det-'+e.uid);
     if(d.classList.contains('hidden')){ d.innerHTML = recordHTML(mergedFor(e)); d.classList.remove('hidden'); b.textContent='🔼 إخفاء'; }
@@ -1153,6 +1236,116 @@ $('#clinByIdBtn').addEventListener('click', ()=>{
 });
 $('#recBack').addEventListener('click', startForm);
 
+/* ===================== PRINTABLE REPORT ===================== */
+const SHORT = {
+  s2_birds:'تربية طيور أو السكن مع طيور', s2_indirect_birds:'تعرض غير مباشر للطيور', s2_feathers:'وسائد / ألحفة / ملابس ريش',
+  s2_wool_cotton:'فُرش ووسائد صوف أو قطن مخزون', s2_other_animals:'مخالطة حيوانات / صوف خام وجلود',
+  s3_mold:'رطوبة أو عفن ظاهر في المنزل', s3_water_leak:'تسرب مياه / رطوبة أساسات / فيضان سابق', s3_evap_cooler:'مبردة صحراوية (ماء وحشوات)',
+  s3_damp_storage:'تخزين مؤونة / سجاد / كتب في مكان رطب', s3_plants:'نباتات داخلية / تربة رطبة',
+  s4_humidifier:'أجهزة ترطيب أو تبخير', s4_water_tanks:'خزانات مياه مكشوفة أو راكدة', s4_water_aerosols:'تعرض متكرر لرذاذ المياه',
+  s5_farming:'زراعة / بستنة / سماد عضوي', s5_hay_tandoor:'قش / تبن / أعلاف / حطب التنور', s5_grains:'حبوب مخزونة',
+  s5_flour_bakery:'مطاحن / مخابز (غبار الطحين)', s5_spices_cheese:'عطارة / بهارات / أعشاب / أجبان ومخللات', s5_wood_upholstery:'نجارة / مناشر / تنجيد وندافة',
+  s6_metalworking:'سوائل تشغيل المعادن (خراطة / حدادة)', s6_paint_foam:'أصباغ / رش سيارات / فوم وإيزوسيانات / لواصق',
+  s6_textile_carpet:'نسيج / غزل / غسل سجاد', s6_labs_chemicals:'مختبرات / مصانع دوائية / منظفات / تدوير نفايات'
+};
+const DOMAIN_OF = {s2:'avian', s3:'fungi', s4:'water', s5:'agri', s6:'chem'};
+const isOne = v => String(v)==='1';
+function fieldByName(n){ return FBN[n]; }
+function ans(n, r){ const f = FBN[n]; return f ? answerText(f, r) : (r[n]==null ? '' : String(r[n])); }
+function cleanLabel(t){ return String(t||'').replace(/\s*\([^)]*\)\s*/g,' ').replace(/[:؟?]/g,'').trim(); }
+function subDetails(q, r){
+  const parts = [];
+  q.fields.slice(1).forEach(f=>{
+    const a = answerText(f, r); if(a==='') return;
+    if(f.type==='num' && /_years$/.test(f.k)) parts.push('المدة: '+a+' سنة');
+    else parts.push((f.otherOf ? 'أخرى' : cleanLabel(f.label))+': '+a);
+  });
+  return parts.join(' · ');
+}
+function reportPositives(r){
+  const groups = [], unknown = [];
+  ['s2','s3','s4','s5','s6'].forEach(sid=>{
+    const sec = SECTIONS.find(x=>x.id===sid), items = [];
+    if(sec.gate && String(r[sid+'_gate'])==='0') return;
+    sec.qs.forEach(q=>{
+      const m = q.fields[0];
+      if(!m.main || !m.ex) return;
+      const v = r[m.name];
+      if(isOne(v)) items.push({t:SHORT[m.name]||cleanLabel(m.label), d:subDetails(q, r)});
+      else if(String(v)==='9') unknown.push(SHORT[m.name]||cleanLabel(m.label));
+    });
+    if(sid==='s3'){
+      if(String(r.s3_building)==='2') items.push({t:'بناء قديم (حجر حلّان وجص أو سقف خشبي/جندل)', d:''});
+      if(isOne(r.s3_poor_vent)) items.push({t:'تهوية ضعيفة / لا تدخل الشمس جيداً', d:''});
+      if(isOne(r.s3_ac) && String(r.s3_ac_cleaned)==='0') items.push({t:'مكيف لا تُنظف فلاتره بانتظام', d:''});
+    }
+    if(items.length) groups.push({title:DOMAIN_LABELS[DOMAIN_OF[sid]], items});
+  });
+  if(isOne(r.s7_other_exposure)) groups.push({title:'تعرضات أخرى ذكرها المريض', items:[{t:r.s7_other_exposure_details||'تعرض آخر (لم تُذكر التفاصيل)', d:''}]});
+  return {groups, unknown};
+}
+function repRow(k, v){ return `<td class="k">${esc(k)}</td><td>${esc(v===''||v==null?'—':v)}</td>`; }
+function buildReport(r){
+  const sex = ans('s1_sex', r), age = r.s1_age!=='' && r.s1_age!=null ? r.s1_age+' سنة' : '';
+  let resid = ans('s1_residence', r);
+  const dist = ans('s1_residence_detail', r), distO = ans('s1_residence_detail_other_txt', r);
+  if(dist) resid += ' – ' + (String(r.s1_residence_detail)==='99' ? (distO||'أخرى') : dist);
+  const job = String(r.s1_job_current)==='99' ? (r.s1_job_current_other_txt||'أخرى') : ans('s1_job_current', r);
+  const jobP = String(r.s1_job_prev)==='99' ? (r.s1_job_prev_other_txt||'أخرى') : ans('s1_job_prev', r);
+  let smoke = ans('s1_smoking', r);
+  if(r.s1_smoke_packs!=='' && r.s1_smoke_packs!=null) smoke += ` · ${r.s1_smoke_packs} باكيت/يوم`;
+  if(r.s1_smoke_years!=='' && r.s1_smoke_years!=null) smoke += ` · ${r.s1_smoke_years} سنة`;
+  if(r.s1_pack_years!=='' && r.s1_pack_years!=null) smoke += ` · المجموع ${r.s1_pack_years} باكيت-سنة`;
+  const dur = (r.s1_dur_val!=='' && r.s1_dur_val!=null) ? `${r.s1_dur_val} ${ans('s1_dur_unit', r)}` : '';
+  const pos = reportPositives(r);
+  const nPos = pos.groups.reduce((n,g)=>n+g.items.length, 0);
+  let h = `<div class="rep-head"><div><div class="rep-clinic">${esc(CLINIC_NAME)}</div><div class="rep-sub">استبيان التعرضات البيئية والمهنية</div></div>
+    <div class="rep-sub" style="text-align:left">رقم الاستمارة: <b dir="ltr">${esc(r.study_id||'—')}</b><br>التاريخ: ${esc(r.form_date||todayStr())}</div></div>
+    <div class="rep-title">تقرير التعرضات الإيجابية</div>
+    <table class="rep-info"><tr>${repRow('اسم المريض', r.patient_name)}${repRow('العمر / الجنس', [age, sex].filter(Boolean).join(' / '))}</tr>
+    <tr>${repRow('الهاتف', r.patient_phone)}${repRow('السكن', resid)}</tr>
+    <tr>${repRow('المهنة الحالية', job)}${repRow('المهنة السابقة', jobP)}</tr>
+    <tr>${repRow('التدخين', smoke)}${repRow('مدة الأعراض', dur)}</tr>
+    <tr>${repRow('نوبات تشبه الإنفلونزا', ans('s1_flu', r))}${repRow('عدد مجالات التعرض الإيجابية', String(pos.groups.length))}</tr></table>`;
+  h += `<div class="rep-sec">التعرضات الإيجابية (${nPos})</div>`;
+  if(!pos.groups.length) h += `<div class="rep-none">لم يذكر المريض أي تعرض إيجابي من القائمة.</div>`;
+  pos.groups.forEach(g=>{
+    h += `<div style="margin-top:8px;font-weight:800">● ${esc(g.title)}</div>`;
+    g.items.forEach(it=>{ h += `<div class="rep-item"><b>${esc(it.t)}</b>${it.d?`<span>${esc(it.d)}</span>`:''}</div>`; });
+  });
+  if(pos.unknown.length) h += `<div class="rep-item rep-unk"><b>غير متأكد / لا يعلم:</b><span>${esc(pos.unknown.join('، '))}</span></div>`;
+  const timing = [['الأعراض تتحسن عند الابتعاد عن البيت أو العمل', ans('s7_avoidance', r)], ['التعرض موجود قبل ظهور الأعراض', ans('s7_pre_onset', r)],
+                  ['موسم زيادة الأعراض', ans('s7_season', r)], ['ارتداء الكمامة أثناء التعرض', ans('s7_mask', r)]].filter(x=>x[1]);
+  if(timing.length){
+    h += `<div class="rep-sec">العلاقة الزمنية والوقاية</div><table class="rep-info">` +
+      timing.map(x=>`<tr><td class="k" style="width:45%;white-space:normal">${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('') + `</table>`;
+  }
+  const clin = [['تقييم الباحث', ans('clin_assessment', r)], ['المجموعة المسببة المرجحة', ans('clin_ers', r)], ['الأوكسجين المنزلي', ans('clin_o2', r)],
+    ['FVC (% predicted)', (r.clin_fvc!=='' && r.clin_fvc!=null) ? r.clin_fvc + (String(r.clin_fvc_cat)==='1' ? ' (Normal)' : (String(r.clin_fvc_cat)==='2' ? ' (Reduced)' : '')) : ''],
+    ['HRCT', ans('clin_hrct', r)], ['تنظير القصبات', ans('clin_bronch', r)],
+    ['BAL lymphocytes %', (r.clin_bal_lymph!=='' && r.clin_bal_lymph!=null) ? String(r.clin_bal_lymph) : ''],
+    ['نتيجة الغسل القصبي (BAL)', [ans('clin_bal_result', r), r.clin_bal_result_other_txt].filter(Boolean).join('، ')]].filter(x=>x[1]);
+  if(clin.length){
+    h += `<div class="rep-sec">البيانات السريرية</div><table class="rep-info">` +
+      clin.map(x=>`<tr><td class="k" style="width:35%">${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('') + `</table>`;
+  }
+  h += `<div class="rep-sign">توقيع الطبيب: ............................</div>
+    <div class="rep-foot"><span>هذا التقرير ملخص لإجابات المريض على استبيان التعرضات، ولا يُعد تشخيصاً طبياً.</span><span>طُبع: ${esc(new Date().toLocaleDateString('en-GB'))}</span></div>`;
+  return h;
+}
+function showReport(r){
+  $('#repPage').innerHTML = buildReport(r);
+  $('#reportView').classList.remove('hidden');
+  $('#reportView').scrollTop = 0;
+}
+$('#repClose').addEventListener('click', ()=>{ $('#reportView').classList.add('hidden'); document.body.classList.remove('printing'); });
+$('#repPrint').addEventListener('click', ()=>{
+  document.body.classList.add('printing');
+  const done = ()=>{ document.body.classList.remove('printing'); window.removeEventListener('afterprint', done); };
+  window.addEventListener('afterprint', done);
+  setTimeout(()=>window.print(), 50);
+});
+
 /* ===================== EXPORT ===================== */
 function mergedRecords(){ return readArchive().filter(e=>e.kind==='new' && e.status!=='duplicate').map(mergedFor); }
 function csvCell(v){
@@ -1188,7 +1381,7 @@ function exportCodebook(){
     });
   });
   add('s1_duration_months','Symptom duration in months (derived)','numeric');
-  add('s1_pack_years','Pack-years = cigs/day / 20 x years (derived)','numeric');
+  add('s1_pack_years','Pack-years = packs/day x years (derived)','numeric');
   Object.keys(DOMAINS).forEach(d=>add('domain_'+d,'Exposure domain: '+DOMAIN_LABELS[d]+' (derived)','0=no; 1=yes; 9=unknown only; blank=not asked'));
   add('domain_count','Number of positive domains (derived)','0-5');
   add('clin_fvc_cat','FVC category (derived)','1=normal (>=80%); 2=reduced (<80%)');
