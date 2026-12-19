@@ -358,6 +358,7 @@ input[readonly]{background:#f1f5f9}
 /* ===================== CONFIG ===================== */
 const SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbxBmz4bNJWjPpjlWNU8zsag_JrXnQucTxNwZV4SVFJ7IyUUXmVcG9-pYXwZ0SHbR8zc/exec";
 const SHARED_SECRET = "mousl_hp_panal";   // must equal SECRET in Code.gs
+const APP_VERSION   = "19";
 const ARCHIVE_KEY   = "hp_ibn_sina_records_v2";
 const CLINIC_NAME   = "عيادة الدكتور رامي الحيالي";
 // The researcher PIN is NOT stored in this page. It is checked by Code.gs (STAFF_PIN there).
@@ -1158,7 +1159,7 @@ function showDone(st, kind, sid, record){
   $('#progressFill').style.width='100%'; $('#stepBadge').textContent='مكتمل ✓';
   window.scrollTo({top:0});
 }
-$('#newFormBtn').addEventListener('click', startForm);
+$('#newFormBtn').addEventListener('click', ()=>{ if(document.getElementById('updBar')){ location.reload(); return; } startForm(); });
 $('#doneReportBtn').addEventListener('click', ()=>{ if(lastRecord) showReport(lastRecord); });
 $('#toRecordsBtn').addEventListener('click', openRecords);
 
@@ -1706,8 +1707,34 @@ $('#lockBtn').addEventListener('click', ()=>{ lockStaff(); updateStaffUI(); toas
 
 /* ===================== INIT ===================== */
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
-  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).then(reg=>{ try{ reg.update(); }catch(e){} }).catch(()=>{});
 }
+/* ---- self-update: the fixed link always loads the newest version ---- */
+function formTouched(){
+  return Array.from(form.querySelectorAll('input,select,textarea')).some(el=>{
+    if(el.id==='form_date' || el.classList.contains('num-pick')) return false;
+    return (el.type==='radio'||el.type==='checkbox') ? el.checked : el.value.trim()!=='';
+  });
+}
+async function checkForUpdate(){
+  if(!navigator.onLine) return;
+  try{
+    const t = await fetch('./index.html?check='+Date.now(), {cache:'no-store'}).then(r=>r.text());
+    const m = t.match(/const APP_VERSION\s*=\s*"(\d+)"/);
+    if(!m || m[1]===APP_VERSION) return;
+    if(curStep==='start' && !formTouched()){ location.reload(); return; }
+    if(!document.getElementById('updBar')){
+      const d = document.createElement('div');
+      d.id = 'updBar';
+      d.style.cssText = 'position:fixed;bottom:84px;left:50%;transform:translateX(-50%);z-index:120;background:#1e3a8a;color:#fff;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.85rem;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer';
+      d.textContent = '🔄 يوجد تحديث للاستمارة – سيُطبق بعد إنهاء هذه الاستمارة';
+      d.onclick = ()=>{ if(!formTouched() || curStep==='done' || curStep==='records') location.reload(); };
+      document.body.appendChild(d);
+    }
+  }catch(e){}
+}
+setTimeout(checkForUpdate, 2500);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') checkForUpdate(); });
 $('#form_date').value = todayStr();
 refresh(); updateBar();
 startForm(); updateStaffUI();

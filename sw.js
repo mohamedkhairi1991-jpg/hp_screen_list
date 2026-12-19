@@ -1,5 +1,5 @@
 /* Service worker for the HP questionnaire: lets the form open and work without internet. */
-const CACHE = 'hp-form-v18';
+const CACHE = 'hp-form-v19';
 const CORE = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
@@ -22,8 +22,9 @@ self.addEventListener('fetch', (e) => {
 
   if (url.origin === self.location.origin) {
     // our own files: newest version first, cached copy only when offline
+    // always ask the server for the newest page (revalidate), fall back to the saved copy only when offline
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then((res) => {
           if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
           return res;
