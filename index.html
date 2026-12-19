@@ -300,8 +300,8 @@ input[readonly]{background:#f1f5f9}
 
 </form>
 <div class="staff-bar">
-  <button type="button" class="staff-link" id="staffLoginBtn">🔒 دخول الباحث</button>
-  <span class="staff-on hidden" id="staffOn">🩺 وضع الباحث</span>
+  <button type="button" class="staff-link" id="staffLoginBtn">🔒 دخول الطبيب</button>
+  <span class="staff-on hidden" id="staffOn">🩺 وضع الطبيب</span>
   <button type="button" class="staff-link hidden" id="toRecordsLink">📂 الاستمارات السابقة</button>
   <button type="button" class="staff-link hidden" id="lockBtn">خروج</button>
 </div>
@@ -487,9 +487,9 @@ const SECTIONS = [
    Q('هل يوجد أي تعرض، هواية، أو مادة أخرى لم تُذكر وتشك أنها تزيد أعراضك؟','other_exposure',YN,[
      {k:'other_exposure_details',label:'اذكر التفاصيل',type:'textarea',ph:'اكتب أي تعرض أو مادة أخرى...'}],{noex:true})
  ]},
- {id:'clin', title:'قسم الباحث (الفريق الطبي)', sub:'تُملأ من ملف المريض، ويمكن إضافتها لاحقاً من "الاستمارات السابقة"', qs:[
-   F('تقييم الباحث',[
-     {k:'assessment',label:'نتيجة تقييم الباحث',type:'radio',vertical:true,req:true,
+ {id:'clin', title:'قسم الطبيب (الفريق الطبي)', sub:'تُملأ من ملف المريض، ويمكن إضافتها لاحقاً من "الاستمارات السابقة"', qs:[
+   F('تقييم الطبيب',[
+     {k:'assessment',label:'نتيجة تقييم الطبيب',type:'radio',vertical:true,req:true,
        opts:[['1','تعرض محدد واضح (Single Identified)'],['2','تعرض محتمل متعدد (Multiple)'],['3','غير محدد (Unidentified / Cryptogenic)']]},
      {k:'ers',label:'المجموعة المسببة الرئيسية المرجحة (ERS)',type:'multi',
        opts:[['avian','طيور / حيوانات'],['fungi','فطريات / رطوبة / مبردات'],['agri','زراعة / مواد عضوية'],['water','مياه / رذاذ (NTM)'],['chem','كيميائية / صناعية']]}]),
@@ -599,7 +599,7 @@ function renderSection(sec){
     pre = `<div class="target-box hidden" id="clinTarget"></div>
       <div class="q-card" id="filledByCard"><label class="q-label">من قام بملء الاستمارة؟</label>
       <div class="fld" data-name="filled_by"><div class="options-group">
-        <label class="opt-pill"><input type="radio" name="filled_by" value="1"><span>الباحث</span></label>
+        <label class="opt-pill"><input type="radio" name="filled_by" value="1"><span>الطبيب</span></label>
         <label class="opt-pill"><input type="radio" name="filled_by" value="2"><span>الممرضة</span></label>
         <label class="opt-pill"><input type="radio" name="filled_by" value="3"><span>المريض بنفسه</span></label>
       </div></div></div>`;
@@ -609,8 +609,8 @@ function renderSection(sec){
   }
   return `<section class="step" data-step="${sec.id}"><div class="section-banner"><h2>${sec.title}</h2><p>${sec.sub}</p></div>${pre}${body}${extra}</section>`;
 }
-const CLIN_SEC_TITLE = 'قسم الباحث';
-const CLIN_PREVIEW = ['من قام بملء الاستمارة', 'تقييم الباحث', 'FVC / HRCT / الأوكسجين', 'تنظير القصبات ونتيجة الغسل (BAL)'];
+const CLIN_SEC_TITLE = 'قسم الطبيب';
+const CLIN_PREVIEW = ['من قام بملء الاستمارة', 'تقييم الطبيب', 'FVC / HRCT / الأوكسجين', 'تنظير القصبات ونتيجة الغسل (BAL)'];
 document.getElementById('sectionSteps').innerHTML = SECTIONS.map(renderSection).join('');
 
 /* ===================== HELPERS ===================== */
@@ -680,7 +680,7 @@ function flowFor(m){
   if(m==='form') return isStaff() ? FORM_STEPS.concat('clin') : FORM_STEPS;
   return null;
 }
-const TITLES = {start:'البداية', s1:'1 / 7', s2:'2 / 7', s3:'3 / 7', s4:'4 / 7', s5:'5 / 7', s6:'6 / 7', s7:'7 / 7', clin:'الباحث'};
+const TITLES = {start:'البداية', s1:'1 / 7', s2:'2 / 7', s3:'3 / 7', s4:'4 / 7', s5:'5 / 7', s6:'6 / 7', s7:'7 / 7', clin:'الطبيب'};
 let mode = null, idx = 0, warnedFor = null, clinTarget = null, curStep = 'start', reviewTarget = null;
 const stepEls = Array.from(document.querySelectorAll('.step'));
 const bottomNav = $('#bottomNav'), prevBtn = $('#prevBtn'), nextBtn = $('#nextBtn'), submitBtn = $('#submitBtn');
@@ -1014,14 +1014,14 @@ async function submitReview(){
   }
   const r = await postApi({kind:'review', staff_pin:staffPin(), approve, record});
   if(r && r.ok){ showDone('synced', r.edited ? 'edited' : (approve ? 'approved' : 'incomplete'), record.study_id, record); return; }
-  if(r && r.error==='bad_pin'){ toast('انتهت صلاحية دخول الباحث. ادخل من جديد.'); lockStaff(); updateStaffUI(); return; }
+  if(r && r.error==='bad_pin'){ toast('انتهت صلاحية دخول الطبيب. ادخل من جديد.'); lockStaff(); updateStaffUI(); return; }
   if(r && r.error==='locked'){ toast('الدخول مقفل مؤقتاً بسبب محاولات خاطئة. حاول بعد 15 دقيقة.'); return; }
   toast(r && r.error==='not_found' ? 'لم تعد هذه الاستمارة في قائمة المراجعة (ربما اعتُمدت من جهاز آخر).' : 'تعذر الحفظ. تأكد من الاتصال وحاول مرة أخرى.');
 }
 function missText(r){
   const p = Number(r.missing_patient)||0, s = Number(r.missing_staff)||0;
   const parts = [];
-  if(s>0) parts.push(`قسم الباحث (${s})`);
+  if(s>0) parts.push(`قسم الطبيب (${s})`);
   if(p>0) parts.push(`أسئلة المريض (${p})`);
   return parts.length ? 'ينقصها: '+parts.join(' · ') : '';
 }
@@ -1096,7 +1096,7 @@ function detRows(items){ return items.map(it=>`<div class="det-row"><span>${esc(
 function recordHTML(r){
   let h = detRows([
     ['الاسم', r.patient_name||'—'], ['الهاتف', r.patient_phone||'—'], ['التاريخ', r.form_date||'—'],
-    ['ملأها', {1:'الباحث',2:'الممرضة',3:'المريض'}[r.filled_by]||'—']]);
+    ['ملأها', {1:'الطبيب',2:'الممرضة',3:'المريض'}[r.filled_by]||'—']]);
   SECTIONS.forEach(sec=>{
     const items = [];
     if(sec.gate && r[sec.id+'_gate']!=='' && r[sec.id+'_gate']!=null) items.push(['سؤال البوابة', String(r[sec.id+'_gate'])==='1'?'نعم':'لا (تم تجاوز القسم)']);
@@ -1122,7 +1122,7 @@ async function loadPending(){
     r = (o && o.ok) ? {ok:true, pending:o.rows||[], approved:[], old:true} : o;
   }
   if(!r || !r.ok){
-    if(r && r.error==='bad_pin'){ lockStaff(); updateStaffUI(); toast('ادخل كباحث من جديد.'); return; }
+    if(r && r.error==='bad_pin'){ lockStaff(); updateStaffUI(); toast('ادخل كطبيب من جديد.'); return; }
     box.innerHTML = `<div class="empty-note">${r && r.error==='locked' ? 'الدخول مقفل مؤقتاً (محاولات خاطئة). حاول بعد 15 دقيقة.' : (r && r.error==='unknown_kind' ? 'حدّث Code.gs لتفعيل هذه القائمة.' : 'تعذر التحميل. حاول مرة أخرى.')}</div>`;
     return;
   }
@@ -1497,7 +1497,7 @@ function exportCodebook(){
   add('timestamp','Entry time (ISO)','text'); add('client_uid','Internal unique id','text');
   add('study_id','Study ID (automatic, HP-0001...)','text'); add('patient_name','Patient name (optional)','text');
   add('patient_phone','Phone (optional)','text'); add('form_date','Form date','date');
-  add('filled_by','Filled by','1=researcher; 2=nurse; 3=patient'); add('consent','Consent','1=yes');
+  add('filled_by','Filled by','1=doctor; 2=nurse; 3=patient'); add('consent','Consent','1=yes');
   SECTIONS.forEach(sec=>{
     if(sec.gate) add(sec.id+'_gate','Gate: '+sec.gate.text,'0=no (section skipped, items coded 0); 1=yes');
     sec.fields.forEach(f=>{
@@ -1600,9 +1600,9 @@ async function tryPin(){
   } else {
     let h = ''; try{ h = localStorage.getItem(STAFF_HASH_KEY)||''; }catch(e){}
     if(h && h===pinHash(v)) ok = true;
-    else msg = h ? 'الرمز غير صحيح' : 'أول دخول للباحث على هذا الجهاز يحتاج إنترنت.';
+    else msg = h ? 'الرمز غير صحيح' : 'أول دخول للطبيب على هذا الجهاز يحتاج إنترنت.';
   }
-  if(ok){ pinFails = 0; closePin(); unlockStaff(v); updateStaffUI(); toast('✓ تم دخول الباحث', 2500, 'ok'); return; }
+  if(ok){ pinFails = 0; closePin(); unlockStaff(v); updateStaffUI(); toast('✓ تم دخول الطبيب', 2500, 'ok'); return; }
   pinFails++;
   $('#pinInput').value='';
   if(pinFails>=5){ pinBlockedUntil = Date.now()+60000; pinFails = 0; msg = 'محاولات كثيرة. انتظر دقيقة.'; }
@@ -1613,7 +1613,7 @@ $('#pinCancel').addEventListener('click', closePin);
 $('#pinInput').addEventListener('keydown', e=>{ if(e.key==='Enter'){ e.preventDefault(); tryPin(); } });
 $('#staffLoginBtn').addEventListener('click', openPin);
 $('#toRecordsLink').addEventListener('click', openRecords);
-$('#lockBtn').addEventListener('click', ()=>{ lockStaff(); updateStaffUI(); toast('تم الخروج من وضع الباحث', 2500, 'ok'); });
+$('#lockBtn').addEventListener('click', ()=>{ lockStaff(); updateStaffUI(); toast('تم الخروج من وضع الطبيب', 2500, 'ok'); });
 
 /* ===================== INIT ===================== */
 if('serviceWorker' in navigator && (location.protocol==='https:' || location.hostname==='localhost')){
