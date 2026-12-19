@@ -1454,18 +1454,7 @@ function buildReport(r){
   if(isOne(r.s7_other_exposure) && v(r.s7_other_exposure_details)) concl += `<p><b>ذكر المريض أيضاً:</b> ${esc(r.s7_other_exposure_details)}</p>`;
   h += `<div class="rp-concl"><h3>الخلاصة</h3>${concl}</div>`;
 
-  // clinical (only if entered)
-  const clin = [];
-  if(v(r.clin_fvc)) clin.push(['FVC (% predicted)', r.clin_fvc + '%' + (String(r.clin_fvc_cat)==='2' ? ' – منخفض' : (String(r.clin_fvc_cat)==='1' ? ' – طبيعي' : ''))]);
-  if(ans('clin_hrct', r)) clin.push(['HRCT', ans('clin_hrct', r)]);
-  if(v(r.clin_bronch)) clin.push(['تنظير القصبات', ans('clin_bronch', r)]);
-  if(v(r.clin_bal_lymph)) clin.push(['BAL lymphocytes', r.clin_bal_lymph + '%']);
-  const br = [ans('clin_bal_result', r), v(r.clin_bal_result_other_txt)].filter(Boolean).join('، ');
-  if(br) clin.push(['نتيجة الغسل (BAL)', br]);
-  if(ans('clin_o2', r)) clin.push(['الأوكسجين المنزلي', ans('clin_o2', r)]);
-  if(ans('clin_assessment', r)) clin.push(['تقييم الطبيب', ans('clin_assessment', r)]);
-  if(clin.length) h += `<div class="rp-h">المعطيات السريرية</div><div class="rp-grid">${clin.map(c=>F(c[0], c[1])).join('')}</div>`;
-
+  // the printed report covers the questionnaire only; the researcher section is never printed
   h += `<div class="rp-notes">ملاحظات الطبيب:<div></div></div>
     <div class="rp-sign"><div>اسم الطبيب وتوقيعه</div><div>التاريخ</div></div>
     <div class="rp-foot"><span>درجة التعرض تقدير تقريبي مبني على وجود التعرض واستمراره ومدته وشدة التماس، ويلخص إجابات المريض. لا يُعد هذا التقرير تشخيصاً طبياً.</span><span style="white-space:nowrap">طُبع: ${esc(new Date().toLocaleDateString('en-GB'))}</span></div>`;
