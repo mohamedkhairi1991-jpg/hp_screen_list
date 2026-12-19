@@ -864,7 +864,8 @@ let syncing = false;
 async function syncAll(silent){
   if(syncing) return; syncing = true; updateBar();
   let done = 0, issues = 0;
-  const pend = readArchive().filter(e=>e.status==='pending' || e.status==='server_old');
+  // refused forms (old script / wrong secret) are retried too, so they reach the sheet once the script is fixed
+  const pend = readArchive().filter(e=>['pending','server_old','auth_error'].indexOf(e.status)>=0 || (!silent && e.status==='not_found'));
   // new forms first, so their numbers exist before clinical updates are sent
   pend.sort((a,b)=>(a.kind==='new'?0:1)-(b.kind==='new'?0:1));
   for(const e of pend){
