@@ -44,6 +44,12 @@ body{margin:0;font-family:'Cairo','Tahoma','Segoe UI',Arial,sans-serif;backgroun
 .fld.sub{background:#f8fafc;border-right:3px solid var(--primary);padding:10px 12px;border-radius:10px;margin-top:12px;animation:fs .22s ease}
 .fld.err{outline:2px solid #dc2626;outline-offset:4px;border-radius:10px}
 .fld.warn{outline:2px dashed #f59e0b;outline-offset:4px;border-radius:10px;background:#fffbeb}
+.num-row{display:flex;gap:8px;align-items:stretch}
+.num-row input{flex:1 1 auto;min-width:0}
+.num-row select.num-pick{flex:0 0 46%;width:auto;background:var(--primary-bg);border-color:#99f6e4;font-weight:700;color:var(--primary-dark)}
+.fld.next-hl{box-shadow:0 0 0 3px rgba(15,118,110,.35);border-radius:10px;transition:box-shadow .3s}
+@keyframes pulseBtn{0%,100%{box-shadow:0 0 0 0 rgba(15,118,110,.55)}50%{box-shadow:0 0 0 8px rgba(15,118,110,0)}}
+.btn.pulse{animation:pulseBtn 1s ease 3}
 input[type=text],input[type=tel],input[type=number],input[type=date],input[type=search],textarea,select{width:100%;padding:12px 14px;font-family:inherit;font-size:16px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--text)}
 select{appearance:auto}
 input:focus,textarea:focus,select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(15,118,110,.14)}
@@ -549,6 +555,24 @@ ALL_KEYS.push(...CLIN_KEYS, 'clin_timestamp');
 /* ===================== RENDER ===================== */
 const form = document.getElementById('hpForm');
 function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+function nrange(a, b, st){ const o = []; for(let x=a; x<=b+1e-9; x+=(st||1)) o.push(Math.round(x*100)/100); return o; }
+const YEARS_PICK = [0.5].concat(nrange(1,30), [35,40,45,50,60,70]);
+const NUM_PICKS = {
+  s1_age: nrange(18,100), s1_smoke_packs: [0.25,0.5,0.75,1,1.5,2,2.5,3,4,5], s1_smoke_years: nrange(1,60),
+  s1_dur_val: nrange(1,30).concat([36,48,60]), clin_fvc: nrange(20,130), clin_bal_lymph: nrange(0,100)
+};
+function numPickValues(f){
+  if(NUM_PICKS[f.name]) return NUM_PICKS[f.name];
+  if(/_years$/.test(f.name)) return YEARS_PICK;
+  const lo = f.min!=null ? f.min : 0, hi = Math.min(f.max!=null ? f.max : 50, lo+100);
+  return nrange(lo, hi, f.step && f.step>=1 ? f.step : 1);
+}
+function syncPick(name){
+  const inp = form.querySelector(`input[name="${name}"]`), sel = form.querySelector(`select.num-pick[data-for="${name}"]`);
+  if(!inp || !sel) return;
+  const v = inp.value.trim();
+  sel.value = Array.from(sel.options).some(o=>o.value!=='' && Number(o.value)===Number(v)) && v!=='' ? String(Number(v)) : '';
+}
 function renderField(f){
   const ph = f.ph ? ` placeholder="${f.ph}"` : '';
   let inner = '';
@@ -562,7 +586,9 @@ function renderField(f){
     inner = `<select name="${f.name}"><option value="">— اختر —</option>` +
       f.opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('') + '</select>';
   } else if(f.type==='num'){
-    inner = `<input type="number" name="${f.name}" inputmode="decimal"${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''} step="${f.step||1}"${ph}>`;
+    const pv = numPickValues(f);
+    inner = `<div class="num-row"><input type="number" name="${f.name}" inputmode="decimal"${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''} step="${f.step||1}"${ph}>` +
+      `<select class="num-pick" data-for="${f.name}" aria-label="اختر رقماً"><option value="">📋 اختر من القائمة</option>${pv.map(x=>`<option value="${x}">${x}</option>`).join('')}</select></div>`;
   } else if(f.type==='textarea'){
     inner = `<textarea name="${f.name}" rows="3"${ph}></textarea>`;
   } else {
@@ -636,7 +662,7 @@ function setVal(name, v){
   if(!els.length) return;
   const t = els[0].type;
   if(t==='radio') els.forEach(e=>{ e.checked = String(e.value)===String(v); });
-  else els[0].value = (v==null ? '' : v);
+  else { els[0].value = (v==null ? '' : v); if(t==='number') syncPick(name); }
 }
 function numv(v){ return (typeof v==='string' && /^-?\d+(\.\d+)?$/.test(v)) ? Number(v) : v; }
 function fieldNode(name){ return form.querySelector(`.fld[data-name="${name}"]`); }
@@ -669,8 +695,52 @@ function refresh(){
   const fvc = parseFloat(getVal('clin_fvc'));
   $('#fvcCat').value = isNaN(fvc) ? '' : (fvc>=80 ? 'Normal (≥80%)' : 'Reduced (<80%)');
 }
-form.addEventListener('change', e=>{ const n=e.target.closest('.fld'); if(n) n.classList.remove('warn'); refresh(); });
-form.addEventListener('input', e=>{ const n=e.target.closest('.fld'); if(n) n.classList.remove('warn'); refresh(); });
+form.addEventListener('change', e=>{
+  const t = e.target;
+  if(t.classList && t.classList.contains('num-pick')){
+    const inp = form.querySelector(`input[name="${t.dataset.for}"]`);
+    if(inp && t.value!==''){ inp.value = t.value; inp.dispatchEvent(new Event('input', {bubbles:true})); }
+  }
+  const n = t.closest('.fld'); if(n) n.classList.remove('warn');
+  refresh();
+  if(e.isTrusted !== false && (t.type==='radio' || t.tagName==='SELECT')) scheduleAdvance(t);
+});
+form.addEventListener('input', e=>{
+  const t = e.target;
+  if(t.type==='number' && t.name) syncPick(t.name);
+  const n = t.closest('.fld'); if(n) n.classList.remove('warn');
+  refresh();
+});
+
+/* ---- auto-advance: after a choice, move to the next unanswered question on the page ---- */
+let advTimer = null;
+function fieldEmpty(node){
+  const name = node.dataset.name;
+  if(name==null) return false;
+  const v = getVal(name);
+  return Array.isArray(v) ? v.length===0 : v==='';
+}
+function scheduleAdvance(from){
+  clearTimeout(advTimer);
+  advTimer = setTimeout(()=>{
+    const step = from.closest('.step');
+    if(!step || !step.classList.contains('active')) return;
+    const cur = from.closest('.fld');
+    const all = Array.from(step.querySelectorAll('.fld[data-name]')).filter(n=>!n.closest('.hidden'));
+    const i = cur ? all.indexOf(cur) : -1;
+    const next = all.slice(i+1).find(fieldEmpty);
+    if(next){
+      next.scrollIntoView({block:'center', behavior:'smooth'});
+      next.classList.add('next-hl'); setTimeout(()=>next.classList.remove('next-hl'), 1200);
+      const tx = next.querySelector('input[type=text],textarea');
+      if(tx) setTimeout(()=>tx.focus({preventScroll:true}), 350);
+    } else if(!all.some(fieldEmpty)){
+      const btn = !nextBtn.classList.contains('hidden') ? nextBtn : submitBtn;
+      btn.classList.remove('pulse'); void btn.offsetWidth; btn.classList.add('pulse');
+      window.scrollTo({top:document.body.scrollHeight, behavior:'smooth'});
+    }
+  }, 280);
+}
 
 /* ===================== STATE & FLOW ===================== */
 const FORM_STEPS = ['start','s1','s2','s3','s4','s5','s6','s7'];
