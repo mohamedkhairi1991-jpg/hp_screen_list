@@ -1124,7 +1124,7 @@ function renderSrv(){
       <div class="rec-actions">
         <button type="button" class="rec-btn pri" data-pact="review" data-sid="${esc(p.study_id)}">✏️ ${srvTab==='pending'?'مراجعة وإكمال':'فتح وتعديل'}</button>
         <button type="button" class="rec-btn" data-pact="report" data-sid="${esc(p.study_id)}">🖨️ تقرير</button>
-        ${srvTab==='pending' ? `<button type="button" class="rec-btn del" data-pact="del" data-sid="${esc(p.study_id)}">🗑️</button>` : ''}
+        <button type="button" class="rec-btn del" data-pact="del" data-sid="${esc(p.study_id)}">🗑️</button>
       </div></div>`;
   }).join('');
 }
@@ -1140,8 +1140,16 @@ $('#pendList').addEventListener('click', async ev=>{
   const p = srvForms[srvTab].find(x=>String(x.study_id)===b.dataset.sid); if(!p) return;
   if(b.dataset.pact==='review'){ openReview(p); return; }
   if(b.dataset.pact==='report'){ showReport(p); return; }
-  if(!await askConfirm(`حذف الاستمارة ${p.study_id} (${p.patient_name||'بدون اسم'}) نهائياً؟\nاستخدم هذا فقط للاستمارات الخاطئة أو الوهمية.`, '🗑️ نعم، احذفها', 'إلغاء', true)) return;
-  const r = await postApi({kind:'delete_pending', staff_pin:staffPin(), study_id:p.study_id});
+  const approvedOne = srvTab==='approved';
+  const msg = approvedOne
+    ? `⚠️ حذف استمارة معتمدة من الجدول النهائي\n\n${p.study_id} – ${p.patient_name||'بدون اسم'}\n\nستُحذف بياناتها نهائياً من Google Sheets، ويُعطى رقمها لأول استمارة جديدة.`
+    : `حذف الاستمارة ${p.study_id} (${p.patient_name||'بدون اسم'}) نهائياً؟\nاستخدم هذا فقط للاستمارات الخاطئة أو الوهمية.`;
+  if(!await askConfirm(msg, '🗑️ نعم، احذفها نهائياً', 'إلغاء', true)) return;
+  let r = await postApi({kind:'delete_form', staff_pin:staffPin(), study_id:p.study_id});
+  if(r && r.error==='unknown_kind'){
+    if(approvedOne){ toast('لحذف الاستمارات المعتمدة حدّث Code.gs (النسخة 5).'); return; }
+    r = await postApi({kind:'delete_pending', staff_pin:staffPin(), study_id:p.study_id});
+  }
   if(r && r.ok){
     writeArchive(readArchive().filter(e=>String(e.record.study_id)!==String(p.study_id)));
     renderRecords(); toast('تم الحذف.', 2500, 'ok'); loadPending();
