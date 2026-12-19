@@ -121,30 +121,58 @@ input[readonly]{background:#f1f5f9}
 #reportView{position:fixed;inset:0;z-index:300;background:rgba(15,23,42,.6);overflow:auto;padding:12px}
 .rep-actions{position:sticky;top:0;display:flex;gap:8px;max-width:760px;margin:0 auto 10px}
 .rep-actions .btn{flex:1}
-.rep-page{background:#fff;max-width:760px;margin:0 auto;padding:28px 30px;border-radius:6px;color:#000;font-size:13.5px;line-height:1.7}
-.rep-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid #0f766e;padding-bottom:10px;margin-bottom:14px}
-.rep-clinic{font-size:20px;font-weight:800;color:#0f766e}
-.rep-sub{font-size:12px;color:#475569}
-.rep-title{font-size:16px;font-weight:800;text-align:center;margin:6px 0 14px}
-.rep-info{width:100%;border-collapse:collapse;margin-bottom:14px}
-.rep-info td{border:1px solid #cbd5e1;padding:6px 8px;font-size:13px}
-.rep-info td.k{background:#f1f5f9;font-weight:700;width:18%;white-space:nowrap}
-.rep-sec{margin:14px 0 6px;font-size:14px;font-weight:800;color:#0f766e;border-bottom:1px solid #99f6e4;padding-bottom:3px}
-.rep-item{padding:5px 0;border-bottom:1px dashed #e2e8f0}
-.rep-item b{display:block}
-.rep-item span{color:#334155;font-size:12.5px}
-.rep-none{color:#64748b;font-style:italic}
-.rep-unk{color:#92400e}
-.rep-foot{margin-top:22px;padding-top:10px;border-top:1px solid #cbd5e1;font-size:11.5px;color:#475569;display:flex;justify-content:space-between;gap:12px}
-.rep-sign{margin-top:30px;text-align:left;font-size:12.5px}
+.rep-page{background:#fff;max-width:780px;margin:0 auto;padding:26px 30px;border-radius:4px;color:#111827;font-size:12.5px;line-height:1.5;font-family:'Cairo','Tahoma',Arial,sans-serif}
+.rp-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding-bottom:12px;border-bottom:2px solid #0f766e}
+.rp-clinic{font-size:21px;font-weight:800;color:#0f766e;line-height:1.3}
+.rp-clinic small{display:block;font-size:12px;font-weight:600;color:#4b5563;margin-top:2px}
+.rp-meta{font-size:12px;color:#374151;text-align:left;line-height:1.8;white-space:nowrap}
+.rp-meta b{color:#111827;direction:ltr;display:inline-block}
+.rp-title{text-align:center;margin:10px 0 6px}
+.rp-title h1{margin:0;font-size:17px;font-weight:800;letter-spacing:.3px}
+.rp-title span{font-size:11.5px;color:#6b7280;letter-spacing:1px}
+.rp-h{font-size:13px;font-weight:800;color:#0f766e;margin:12px 0 4px;padding-bottom:3px;border-bottom:1px solid #d1d5db}
+.rp-grid{display:grid;grid-template-columns:1fr 1fr;column-gap:22px;row-gap:2px}
+.rp-f{display:flex;gap:8px;padding:3px 0;border-bottom:1px dotted #e5e7eb;font-size:12.5px}
+.rp-f span{color:#6b7280;min-width:92px}
+.rp-f b{font-weight:700;color:#111827}
+.rp-tbl{width:100%;border-collapse:collapse;font-size:12.5px}
+.rp-tbl th{background:#f3f4f6;color:#374151;font-weight:800;text-align:right;padding:5px 8px;border:1px solid #d1d5db}
+.rp-tbl td{padding:5px 8px;border:1px solid #e5e7eb;vertical-align:top}
+.rp-tbl td.dom{font-weight:800;white-space:nowrap;width:24%}
+.rp-tbl td.dom small{display:block;font-weight:600;color:#9ca3af;font-size:10.5px;direction:ltr;text-align:right}
+.rp-tbl td.lvl{width:15%;text-align:center}
+.rp-tbl tr.none td{color:#9ca3af}
+.lv{display:inline-block;min-width:58px;padding:2px 10px;border-radius:999px;font-weight:800;font-size:11.5px;border:1px solid}
+.lv3{color:#991b1b;background:#fef2f2;border-color:#fca5a5}
+.lv2{color:#92400e;background:#fffbeb;border-color:#fcd34d}
+.lv1{color:#065f46;background:#ecfdf5;border-color:#a7f3d0}
+.lv0{color:#9ca3af;background:#fff;border-color:#e5e7eb}
+.lv9{color:#6b7280;background:#f9fafb;border-color:#d1d5db}
+.rp-src{margin:0;padding:0;list-style:none}
+.rp-src li{padding:1px 0}
+.rp-src li em{font-style:normal;color:#6b7280;font-size:11.5px}
+.rp-concl{margin-top:12px;border:1.5px solid #0f766e;border-radius:6px;padding:12px 14px;background:#f8fffd}
+.rp-concl h3{margin:0 0 6px;font-size:13.5px;font-weight:800;color:#0f766e}
+.rp-concl p{margin:2px 0;font-size:12.5px}
+.rp-concl ul{margin:4px 0 0;padding-inline-start:18px;font-size:12.5px}
+.rp-clin{font-size:12.5px;margin:0}
+.rp-notes{margin-top:14px;font-size:12.5px;color:#374151}
+.rp-notes div{border-bottom:1px solid #d1d5db;height:22px}
+.rp-sign{display:flex;justify-content:space-between;margin-top:22px;font-size:12.5px}
+.rp-sign div{min-width:40%;border-top:1px solid #9ca3af;padding-top:4px;text-align:center;color:#374151}
+.rp-foot{margin-top:18px;padding-top:8px;border-top:1px solid #e5e7eb;font-size:10.5px;color:#6b7280;display:flex;justify-content:space-between;gap:12px}
 @media print{
-  @page{size:A4;margin:12mm}
+  @page{size:A4;margin:10mm 12mm}
   body{background:#fff;padding:0}
   body.printing > *:not(#reportView){display:none!important}
   body.printing #reportView{position:static;background:#fff;padding:0;overflow:visible}
   body.printing .rep-actions{display:none!important}
   body.printing .rep-page{max-width:none;padding:0;border-radius:0}
-  .rep-item{break-inside:avoid}
+  .rp-tbl tr,.rp-concl,.rp-sign{break-inside:avoid}
+  .rep-page{font-size:11.5px;line-height:1.45}
+  .rp-f,.rp-tbl,.rp-concl p{font-size:11.5px}
+  .rp-tbl td,.rp-tbl th{padding:4px 7px}
+  .rp-title{margin:6px 0 4px}
 }
 .staff-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:18px 8px 6px}
 .staff-link{background:none;border:1px solid #cbd5e1;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:.78rem;color:#64748b;cursor:pointer}
@@ -1314,53 +1342,133 @@ function reportPositives(r){
   if(isOne(r.s7_other_exposure)) groups.push({title:'تعرضات أخرى ذكرها المريض', items:[{t:r.s7_other_exposure_details||'تعرض آخر (لم تُذكر التفاصيل)', d:''}]});
   return {groups, unknown};
 }
-function repRow(k, v){ return `<td class="k">${esc(k)}</td><td>${esc(v===''||v==null?'—':v)}</td>`; }
-function buildReport(r){
-  const sex = ans('s1_sex', r), age = r.s1_age!=='' && r.s1_age!=null ? r.s1_age+' سنة' : '';
-  let resid = ans('s1_residence', r);
-  const dist = ans('s1_residence_detail', r), distO = ans('s1_residence_detail_other_txt', r);
-  if(dist) resid += ' – ' + (String(r.s1_residence_detail)==='99' ? (distO||'أخرى') : dist);
-  const job = String(r.s1_job_current)==='99' ? (r.s1_job_current_other_txt||'أخرى') : ans('s1_job_current', r);
-  const jobP = String(r.s1_job_prev)==='99' ? (r.s1_job_prev_other_txt||'أخرى') : ans('s1_job_prev', r);
-  let smoke = ans('s1_smoking', r);
-  if(r.s1_smoke_packs!=='' && r.s1_smoke_packs!=null) smoke += ` · ${r.s1_smoke_packs} باكيت/يوم`;
-  if(r.s1_smoke_years!=='' && r.s1_smoke_years!=null) smoke += ` · ${r.s1_smoke_years} سنة`;
-  if(r.s1_pack_years!=='' && r.s1_pack_years!=null) smoke += ` · المجموع ${r.s1_pack_years} باكيت-سنة`;
-  const dur = (r.s1_dur_val!=='' && r.s1_dur_val!=null) ? `${r.s1_dur_val} ${ans('s1_dur_unit', r)}` : '';
-  const pos = reportPositives(r);
-  const nPos = pos.groups.reduce((n,g)=>n+g.items.length, 0);
-  let h = `<div class="rep-head"><div><div class="rep-clinic">${esc(CLINIC_NAME)}</div><div class="rep-sub">استبيان التعرضات البيئية والمهنية</div></div>
-    <div class="rep-sub" style="text-align:left">رقم الاستمارة: <b dir="ltr">${esc(r.study_id||'—')}</b><br>التاريخ: ${esc(r.form_date||todayStr())}</div></div>
-    <div class="rep-title">تقرير التعرضات الإيجابية</div>
-    <table class="rep-info"><tr>${repRow('اسم المريض', r.patient_name)}${repRow('العمر / الجنس', [age, sex].filter(Boolean).join(' / '))}</tr>
-    <tr>${repRow('الهاتف', r.patient_phone)}${repRow('السكن', resid)}</tr>
-    <tr>${repRow('المهنة الحالية', job)}${repRow('المهنة السابقة', jobP)}</tr>
-    <tr>${repRow('التدخين', smoke)}${repRow('مدة الأعراض', dur)}</tr>
-    <tr>${repRow('نوبات تشبه الإنفلونزا', ans('s1_flu', r))}${repRow('عدد مجالات التعرض الإيجابية', String(pos.groups.length))}</tr></table>`;
-  h += `<div class="rep-sec">التعرضات الإيجابية (${nPos})</div>`;
-  if(!pos.groups.length) h += `<div class="rep-none">لم يذكر المريض أي تعرض إيجابي من القائمة.</div>`;
-  pos.groups.forEach(g=>{
-    h += `<div style="margin-top:8px;font-weight:800">● ${esc(g.title)}</div>`;
-    g.items.forEach(it=>{ h += `<div class="rep-item"><b>${esc(it.t)}</b>${it.d?`<span>${esc(it.d)}</span>`:''}</div>`; });
+const DOMAIN_EN = {avian:'Avian / Animal', fungi:'Fungal / Damp / Cooler', water:'Water / Aerosol (NTM)', agri:'Agricultural / Organic dust', chem:'Industrial / Chemical'};
+const DOMAIN_AR = {avian:'الطيور والحيوانات', fungi:'الفطريات والرطوبة والمبردات', water:'المياه والرذاذ', agri:'الزراعة والمواد العضوية', chem:'المواد الصناعية والكيميائية'};
+const LEVEL_TXT = {0:'لا يوجد', 1:'منخفض', 2:'متوسط', 3:'مرتفع', 9:'غير مؤكد'};
+function num(v){ const x = parseFloat(v); return isNaN(x) ? null : x; }
+// item score: present (1) + currently exposed (+1) + 5 years or more (+1) + direct/heavy contact (+1); level = min(3, score)
+function itemOf(q, r){
+  const m = q.fields[0], base = m.name;
+  const parts = [];
+  const st = r[base+'_status'], yrs = num(r[base+'_years']);
+  let score = 1;
+  if(String(st)==='1'){ score++; parts.push('حالي'); } else if(String(st)==='2') parts.push('سابق');
+  if(yrs!==null){ if(yrs>=5) score++; parts.push(yrs+' سنة'); }
+  q.fields.slice(1).forEach(f=>{
+    if(/_status$|_years$/.test(f.name)) return;
+    if(f.type==='multi' || f.type==='text' || f.type==='textarea'){ const a = answerText(f, r); if(a) parts.push(a); }
   });
-  if(pos.unknown.length) h += `<div class="rep-item rep-unk"><b>غير متأكد / لا يعلم:</b><span>${esc(pos.unknown.join('، '))}</span></div>`;
-  const timing = [['الأعراض تتحسن عند الابتعاد عن البيت أو العمل', ans('s7_avoidance', r)], ['التعرض موجود قبل ظهور الأعراض', ans('s7_pre_onset', r)],
-                  ['موسم زيادة الأعراض', ans('s7_season', r)], ['ارتداء الكمامة أثناء التعرض', ans('s7_mask', r)]].filter(x=>x[1]);
-  if(timing.length){
-    h += `<div class="rep-sec">العلاقة الزمنية والوقاية</div><table class="rep-info">` +
-      timing.map(x=>`<tr><td class="k" style="width:45%;white-space:normal">${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('') + `</table>`;
+  let heavy = false;
+  if(base==='s2_birds' && isOne(r.s2_birds_contact)){ heavy = true; parts.push('تماس مباشر'); }
+  if(base==='s3_evap_cooler'){
+    if(isOne(r.s3_evap_cooler_mold)){ heavy = true; parts.push('عفن / طحالب'); }
+    if(String(r.s3_evap_cooler_cleaned)==='0'){ heavy = true; parts.push('لا تُنظف بانتظام'); }
   }
-  const clin = [['تقييم الباحث', ans('clin_assessment', r)], ['المجموعة المسببة المرجحة', ans('clin_ers', r)], ['الأوكسجين المنزلي', ans('clin_o2', r)],
-    ['FVC (% predicted)', (r.clin_fvc!=='' && r.clin_fvc!=null) ? r.clin_fvc + (String(r.clin_fvc_cat)==='1' ? ' (Normal)' : (String(r.clin_fvc_cat)==='2' ? ' (Reduced)' : '')) : ''],
-    ['HRCT', ans('clin_hrct', r)], ['تنظير القصبات', ans('clin_bronch', r)],
-    ['BAL lymphocytes %', (r.clin_bal_lymph!=='' && r.clin_bal_lymph!=null) ? String(r.clin_bal_lymph) : ''],
-    ['نتيجة الغسل القصبي (BAL)', [ans('clin_bal_result', r), r.clin_bal_result_other_txt].filter(Boolean).join('، ')]].filter(x=>x[1]);
-  if(clin.length){
-    h += `<div class="rep-sec">البيانات السريرية</div><table class="rep-info">` +
-      clin.map(x=>`<tr><td class="k" style="width:35%">${esc(x[0])}</td><td>${esc(x[1])}</td></tr>`).join('') + `</table>`;
+  if(heavy) score++;
+  return {t:SHORT[base]||cleanLabel(m.label), d:parts.join(' · '), score:Math.min(3, score), raw:score};
+}
+function exposureProfile(r){
+  const out = [];
+  ['s2','s3','s4','s5','s6'].forEach(sid=>{
+    const key = DOMAIN_OF[sid], sec = SECTIONS.find(x=>x.id===sid);
+    const items = [], unknown = [];
+    const skipped = sec.gate && String(r[sid+'_gate'])==='0';
+    if(!skipped){
+      sec.qs.forEach(q=>{
+        const m = q.fields[0];
+        if(!m.main || !m.ex) return;
+        if(isOne(r[m.name])) items.push(itemOf(q, r));
+        else if(String(r[m.name])==='9') unknown.push(SHORT[m.name]||cleanLabel(m.label));
+      });
+      if(sid==='s3'){
+        if(String(r.s3_building)==='2') items.push({t:'بناء قديم (حجر وجص / سقف خشبي)', d:'', score:1});
+        if(isOne(r.s3_poor_vent)) items.push({t:'تهوية ضعيفة', d:'', score:1});
+        if(isOne(r.s3_ac) && String(r.s3_ac_cleaned)==='0') items.push({t:'مكيف لا تُنظف فلاتره', d:'', score:1});
+      }
+    }
+    let level = items.length ? Math.max(...items.map(i=>i.score)) : (unknown.length ? 9 : 0);
+    if(items.length>=3 && level<3) level++;
+    const top = items.length ? Math.max(...items.map(i=>i.raw||i.score)) : 0;
+    out.push({key, items, unknown, level, top});
+  });
+  return out;
+}
+function buildReport(r){
+  const v = x => (x===''||x==null) ? '' : String(x);
+  const sex = ans('s1_sex', r), age = v(r.s1_age) ? r.s1_age+' سنة' : '';
+  let resid = ans('s1_residence', r);
+  const dist = String(r.s1_residence_detail)==='99' ? v(r.s1_residence_detail_other_txt) : ans('s1_residence_detail', r);
+  if(dist) resid += ' – ' + dist;
+  const job = String(r.s1_job_current)==='99' ? v(r.s1_job_current_other_txt) : ans('s1_job_current', r);
+  const jobP = String(r.s1_job_prev)==='99' ? v(r.s1_job_prev_other_txt) : ans('s1_job_prev', r);
+  let smoke = ans('s1_smoking', r);
+  if(v(r.s1_pack_years)) smoke += ` (${r.s1_pack_years} باكيت-سنة)`;
+  else if(v(r.s1_smoke_packs)) smoke += ` (${r.s1_smoke_packs} باكيت/يوم)`;
+  const dur = v(r.s1_dur_val) ? `${r.s1_dur_val} ${ans('s1_dur_unit', r)}` : '';
+  const prof = exposureProfile(r);
+  const pos = prof.filter(d=>d.items.length);
+  const F = (k, x) => `<div class="rp-f"><span>${esc(k)}</span><b>${esc(x||'—')}</b></div>`;
+
+  let h = `<div class="rp-head">
+      <div class="rp-clinic">${esc(CLINIC_NAME)}<small>تقييم التعرضات البيئية والمهنية</small></div>
+      <div class="rp-meta">رقم الاستمارة: <b>${esc(r.study_id||'—')}</b><br>تاريخ الاستمارة: <b>${esc(r.form_date||todayStr())}</b></div>
+    </div>
+    <div class="rp-title"><h1>تقرير تقييم التعرض</h1><span>EXPOSURE ASSESSMENT REPORT</span></div>
+    <div class="rp-h">بيانات المريض</div>
+    <div class="rp-grid">
+      ${F('الاسم', r.patient_name)}${F('العمر / الجنس', [age, sex].filter(Boolean).join(' / '))}
+      ${F('السكن', resid)}${F('الهاتف', r.patient_phone)}
+      ${F('المهنة الحالية', job)}${F('المهنة السابقة', jobP)}
+      ${F('التدخين', smoke)}${F('مدة الأعراض', dur)}
+    </div>`;
+
+  h += `<div class="rp-h">درجة التعرض حسب المجال</div>
+    <table class="rp-tbl"><thead><tr><th>المجال</th><th style="text-align:center">الدرجة</th><th>مصادر التعرض</th></tr></thead><tbody>` +
+    prof.map(d=>{
+      const src = d.items.length
+        ? `<ul class="rp-src">${d.items.map(i=>`<li>${esc(i.t)}${i.d?` <em>– ${esc(i.d)}</em>`:''}</li>`).join('')}</ul>`
+        : (d.unknown.length ? `<em style="color:#6b7280">غير متأكد: ${esc(d.unknown.join('، '))}</em>` : '—');
+      return `<tr class="${d.items.length||d.unknown.length?'':'none'}"><td class="dom">${esc(DOMAIN_AR[d.key])}<small>${esc(DOMAIN_EN[d.key])}</small></td>
+        <td class="lvl"><span class="lv lv${d.level}">${LEVEL_TXT[d.level]}</span></td><td>${src}</td></tr>`;
+    }).join('') + `</tbody></table>`;
+
+  // conclusion
+  const order = pos.slice().sort((a,b)=>b.level-a.level || b.top-a.top || b.items.length-a.items.length);
+  let concl = '';
+  if(!order.length){
+    concl = `<p>لم يُسجَّل أي تعرض بيئي أو مهني إيجابي ضمن المجالات الخمسة المشمولة بالاستبيان.</p>`;
+  } else {
+    const main = order[0];
+    const mainItems = main.items.slice().sort((a,b)=>(b.raw||b.score)-(a.raw||a.score)).map(i=>i.t).slice(0,2);
+    concl = `<p><b>التعرض الأبرز:</b> ${esc(DOMAIN_AR[main.key])} – درجة <b>${LEVEL_TXT[main.level]}</b> (${esc(mainItems.join('، '))}).</p>`;
+    if(order.length>1) concl += `<p><b>تعرضات أخرى:</b> ${order.slice(1).map(d=>`${esc(DOMAIN_AR[d.key])} (${LEVEL_TXT[d.level]})`).join('، ')}.</p>`;
+    concl += `<p><b>عدد المجالات الإيجابية:</b> ${order.length} من 5.</p>`;
   }
-  h += `<div class="rep-sign">توقيع الطبيب: ............................</div>
-    <div class="rep-foot"><span>هذا التقرير ملخص لإجابات المريض على استبيان التعرضات، ولا يُعد تشخيصاً طبياً.</span><span>طُبع: ${esc(new Date().toLocaleDateString('en-GB'))}</span></div>`;
+  const sup = [];
+  if(isOne(r.s1_flu)) sup.push('نوبات تشبه الإنفلونزا بعد التواجد في مكان معين');
+  if(String(r.s7_avoidance)==='1') sup.push('تحسن الأعراض عند الابتعاد عن البيت أو العمل');
+  if(isOne(r.s7_pre_onset)) sup.push('التعرض كان موجوداً قبل ظهور الأعراض');
+  if(v(r.s7_season) && String(r.s7_season)!=='4') sup.push('زيادة الأعراض في موسم: ' + ans('s7_season', r));
+  if(order.length && String(r.s7_mask)==='3') sup.push('لا يستخدم الكمامة أثناء التعرض');
+  if(sup.length) concl += `<p style="margin-top:4px"><b>معطيات داعمة:</b> ${sup.map(esc).join('؛ ')}.</p>`;
+  if(isOne(r.s7_other_exposure) && v(r.s7_other_exposure_details)) concl += `<p><b>ذكر المريض أيضاً:</b> ${esc(r.s7_other_exposure_details)}</p>`;
+  h += `<div class="rp-concl"><h3>الخلاصة</h3>${concl}</div>`;
+
+  // clinical (only if entered)
+  const clin = [];
+  if(v(r.clin_fvc)) clin.push(['FVC (% predicted)', r.clin_fvc + '%' + (String(r.clin_fvc_cat)==='2' ? ' – منخفض' : (String(r.clin_fvc_cat)==='1' ? ' – طبيعي' : ''))]);
+  if(ans('clin_hrct', r)) clin.push(['HRCT', ans('clin_hrct', r)]);
+  if(v(r.clin_bronch)) clin.push(['تنظير القصبات', ans('clin_bronch', r)]);
+  if(v(r.clin_bal_lymph)) clin.push(['BAL lymphocytes', r.clin_bal_lymph + '%']);
+  const br = [ans('clin_bal_result', r), v(r.clin_bal_result_other_txt)].filter(Boolean).join('، ');
+  if(br) clin.push(['نتيجة الغسل (BAL)', br]);
+  if(ans('clin_o2', r)) clin.push(['الأوكسجين المنزلي', ans('clin_o2', r)]);
+  if(ans('clin_assessment', r)) clin.push(['تقييم الطبيب', ans('clin_assessment', r)]);
+  if(clin.length) h += `<div class="rp-h">المعطيات السريرية</div><div class="rp-grid">${clin.map(c=>F(c[0], c[1])).join('')}</div>`;
+
+  h += `<div class="rp-notes">ملاحظات الطبيب:<div></div></div>
+    <div class="rp-sign"><div>اسم الطبيب وتوقيعه</div><div>التاريخ</div></div>
+    <div class="rp-foot"><span>درجة التعرض تقدير تقريبي مبني على وجود التعرض واستمراره ومدته وشدة التماس، ويلخص إجابات المريض. لا يُعد هذا التقرير تشخيصاً طبياً.</span><span style="white-space:nowrap">طُبع: ${esc(new Date().toLocaleDateString('en-GB'))}</span></div>`;
   return h;
 }
 function showReport(r){
