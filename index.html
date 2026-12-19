@@ -45,9 +45,12 @@ body{margin:0;font-family:'Cairo','Tahoma','Segoe UI',Arial,sans-serif;backgroun
 .fld.err{outline:2px solid #dc2626;outline-offset:4px;border-radius:10px}
 .fld.warn{outline:2px dashed #f59e0b;outline-offset:4px;border-radius:10px;background:#fffbeb}
 .num-row{display:flex;gap:8px;align-items:stretch}
-.num-row input{flex:1 1 auto;min-width:0}
-.num-row select.num-pick{flex:0 0 46%;width:auto;background:var(--primary-bg);border-color:#99f6e4;font-weight:700;color:var(--primary-dark)}
-.fld.next-hl{box-shadow:0 0 0 3px rgba(15,118,110,.35);border-radius:10px;transition:box-shadow .3s}
+.num-row select.num-pick{flex:1 1 auto;width:auto;min-width:0;background:var(--primary-bg);border-color:#99f6e4;font-weight:800;font-size:17px;color:var(--primary-dark)}
+.num-row .kb-btn{flex:0 0 52px;border:1.5px solid var(--border);border-radius:10px;background:#fff;font-size:20px;cursor:pointer}
+.num-row .kb-btn.on{background:var(--primary);border-color:var(--primary)}
+.num-kb{margin-top:8px}
+.num-kb.off{display:none}
+.fld.next-hl{box-shadow:0 0 0 3px rgba(15,118,110,.55);background:#f0fdfa;border-radius:10px;transition:box-shadow .3s,background .3s}
 @keyframes pulseBtn{0%,100%{box-shadow:0 0 0 0 rgba(15,118,110,.55)}50%{box-shadow:0 0 0 8px rgba(15,118,110,0)}}
 .btn.pulse{animation:pulseBtn 1s ease 3}
 input[type=text],input[type=tel],input[type=number],input[type=date],input[type=search],textarea,select{width:100%;padding:12px 14px;font-family:inherit;font-size:16px;border:1.5px solid var(--border);border-radius:10px;background:#fff;color:var(--text)}
@@ -571,7 +574,10 @@ function syncPick(name){
   const inp = form.querySelector(`input[name="${name}"]`), sel = form.querySelector(`select.num-pick[data-for="${name}"]`);
   if(!inp || !sel) return;
   const v = inp.value.trim();
-  sel.value = Array.from(sel.options).some(o=>o.value!=='' && Number(o.value)===Number(v)) && v!=='' ? String(Number(v)) : '';
+  if(v==='' || isNaN(Number(v))){ sel.value = ''; return; }
+  let opt = Array.from(sel.options).find(o=>o.value!=='' && Number(o.value)===Number(v));
+  if(!opt){ opt = document.createElement('option'); opt.value = String(Number(v)); opt.textContent = String(Number(v)); opt.dataset.custom = '1'; sel.insertBefore(opt, sel.options[1] || null); }
+  sel.value = opt.value;
 }
 function renderField(f){
   const ph = f.ph ? ` placeholder="${f.ph}"` : '';
@@ -587,8 +593,9 @@ function renderField(f){
       f.opts.map(o=>`<option value="${o[0]}">${o[1]}</option>`).join('') + '</select>';
   } else if(f.type==='num'){
     const pv = numPickValues(f);
-    inner = `<div class="num-row"><input type="number" name="${f.name}" inputmode="decimal"${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''} step="${f.step||1}"${ph}>` +
-      `<select class="num-pick" data-for="${f.name}" aria-label="اختر رقماً"><option value="">📋 اختر من القائمة</option>${pv.map(x=>`<option value="${x}">${x}</option>`).join('')}</select></div>`;
+    inner = `<div class="num-row"><select class="num-pick" data-for="${f.name}" aria-label="اختر رقماً"><option value="">📋 اضغط واختر الرقم</option>${pv.map(x=>`<option value="${x}">${x}</option>`).join('')}</select>` +
+      `<button type="button" class="kb-btn" data-kb="${f.name}" aria-label="كتابة الرقم بالكيبورد" title="كتابة بالكيبورد">⌨️</button></div>` +
+      `<div class="num-kb off"><input type="number" name="${f.name}" inputmode="decimal"${f.min!=null?` min="${f.min}"`:''}${f.max!=null?` max="${f.max}"`:''} step="${f.step||1}" placeholder="اكتب الرقم"></div>`;
   } else if(f.type==='textarea'){
     inner = `<textarea name="${f.name}" rows="3"${ph}></textarea>`;
   } else {
@@ -712,6 +719,14 @@ form.addEventListener('input', e=>{
   refresh();
 });
 
+form.addEventListener('click', e=>{
+  const b = e.target.closest('.kb-btn'); if(!b) return;
+  const box = b.closest('.fld').querySelector('.num-kb');
+  const open = box.classList.toggle('off') === false;
+  b.classList.toggle('on', open);
+  if(open) setTimeout(()=>box.querySelector('input').focus(), 30);
+});
+
 /* ---- auto-advance: after a choice, move to the next unanswered question on the page ---- */
 let advTimer = null;
 function fieldEmpty(node){
@@ -730,8 +745,12 @@ function scheduleAdvance(from){
     const i = cur ? all.indexOf(cur) : -1;
     const next = all.slice(i+1).find(fieldEmpty);
     if(next){
-      next.scrollIntoView({block:'center', behavior:'smooth'});
-      next.classList.add('next-hl'); setTimeout(()=>next.classList.remove('next-hl'), 1200);
+      const card = next.closest('.q-card, .gate-card') || next;
+      const target = (card.querySelector('.fld[data-name]')===next ? card : next);
+      const head = (document.querySelector('.app-header')||{}).offsetHeight || 0;
+      const bar = $('#syncBar').classList.contains('show') ? $('#syncBar').offsetHeight : 0;
+      window.scrollTo({top: Math.max(0, target.getBoundingClientRect().top + window.scrollY - head - bar - 12), behavior:'smooth'});
+      next.classList.add('next-hl'); setTimeout(()=>next.classList.remove('next-hl'), 1600);
       const tx = next.querySelector('input[type=text],textarea');
       if(tx) setTimeout(()=>tx.focus({preventScroll:true}), 350);
     } else if(!all.some(fieldEmpty)){
