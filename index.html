@@ -287,6 +287,16 @@ input[readonly]{background:#f1f5f9}
   <div class="rep-page" id="repPage"></div>
 </div>
 
+<div class="pin-overlay hidden" id="askOverlay">
+  <div class="pin-box">
+    <p id="askMsg" style="white-space:pre-line;margin:0 0 14px;font-size:.95rem;font-weight:600;text-align:right"></p>
+    <div class="pin-actions" style="flex-direction:column">
+      <button type="button" class="btn btn-primary" id="askOk">نعم</button>
+      <button type="button" class="btn btn-secondary" id="askCancel" style="flex:none">إلغاء</button>
+    </div>
+  </div>
+</div>
+
 <div class="pin-overlay hidden" id="pinOverlay">
   <div class="pin-box">
     <h3>🔒 الرمز</h3>
@@ -972,7 +982,7 @@ async function submitReview(){
   const miss = record.missing_patient + record.missing_staff;
   let approve = true;
   if(miss>0 && reviewTarget._tab!=='approved'){
-    approve = confirm(`الاستمارة ما زال ينقصها ${miss} بند.\n\nموافق (OK): اعتمادها ونقلها للجدول النهائي رغم النقص.\nإلغاء (Cancel): حفظ التعديلات وإبقاؤها في قائمة غير المكتملة.`);
+    approve = await askConfirm(`الاستمارة ما زال ينقصها ${miss} بند.`, '✅ اعتمادها ونقلها للجدول النهائي رغم النقص', '📥 حفظها وإبقاؤها في قائمة غير المكتملة');
   }
   const r = await postApi({kind:'review', staff_pin:staffPin(), approve, record});
   if(r && r.ok){ showDone('synced', r.edited ? 'edited' : (approve ? 'approved' : 'incomplete'), record.study_id, record); return; }
@@ -1130,7 +1140,7 @@ $('#pendList').addEventListener('click', async ev=>{
   const p = srvForms[srvTab].find(x=>String(x.study_id)===b.dataset.sid); if(!p) return;
   if(b.dataset.pact==='review'){ openReview(p); return; }
   if(b.dataset.pact==='report'){ showReport(p); return; }
-  if(!confirm(`حذف الاستمارة ${p.study_id} (${p.patient_name||'بدون اسم'}) نهائياً؟ استخدم هذا فقط للاستمارات الخاطئة أو الوهمية.`)) return;
+  if(!await askConfirm(`حذف الاستمارة ${p.study_id} (${p.patient_name||'بدون اسم'}) نهائياً؟\nاستخدم هذا فقط للاستمارات الخاطئة أو الوهمية.`, '🗑️ نعم، احذفها', 'إلغاء', true)) return;
   const r = await postApi({kind:'delete_pending', staff_pin:staffPin(), study_id:p.study_id});
   if(r && r.ok){ toast('تم الحذف.', 2500, 'ok'); loadPending(); } else toast('تعذر الحذف.');
 });
@@ -1392,12 +1402,26 @@ function exportCodebook(){
 $('#toolSync').addEventListener('click', ()=>syncAll(false));
 $('#toolExport').addEventListener('click', exportAll);
 $('#toolCodebook').addEventListener('click', exportCodebook);
-$('#toolClear').addEventListener('click', ()=>{
+$('#toolClear').addEventListener('click', async ()=>{
   const a = readArchive(), keep = a.filter(e=>e.status!=='synced');
   if(a.length===keep.length) return toast('لا توجد سجلات مرسلة لحذفها.');
-  if(!confirm(`سيتم حذف ${a.length-keep.length} سجل مرسل من هذا الجهاز فقط (تبقى في Google Sheets). متابعة؟`)) return;
+  if(!await askConfirm(`سيتم حذف ${a.length-keep.length} سجل مرسل من هذا الجهاز فقط (تبقى في Google Sheets). متابعة؟`, 'نعم، احذف من الجهاز', 'إلغاء', true)) return;
   writeArchive(keep); renderRecords(); updateBar(); toast('تم الحذف.', 2500, 'ok');
 });
+
+/* ===================== IN-PAGE CONFIRM (works where confirm() is blocked) ===================== */
+function askConfirm(msg, okText, cancelText, danger){
+  return new Promise(res=>{
+    $('#askMsg').textContent = msg;
+    $('#askOk').textContent = okText || 'نعم';
+    $('#askCancel').textContent = cancelText || 'إلغاء';
+    $('#askOk').style.background = danger ? '#b91c1c' : '';
+    $('#askOverlay').classList.remove('hidden');
+    const done = v=>{ $('#askOverlay').classList.add('hidden'); $('#askOk').onclick = $('#askCancel').onclick = null; res(v); };
+    $('#askOk').onclick = ()=>done(true);
+    $('#askCancel').onclick = ()=>done(false);
+  });
+}
 
 /* ===================== RESEARCHER ACCESS (hidden) ===================== */
 function sha256hex(str){
