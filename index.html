@@ -1142,7 +1142,10 @@ $('#pendList').addEventListener('click', async ev=>{
   if(b.dataset.pact==='report'){ showReport(p); return; }
   if(!await askConfirm(`حذف الاستمارة ${p.study_id} (${p.patient_name||'بدون اسم'}) نهائياً؟\nاستخدم هذا فقط للاستمارات الخاطئة أو الوهمية.`, '🗑️ نعم، احذفها', 'إلغاء', true)) return;
   const r = await postApi({kind:'delete_pending', staff_pin:staffPin(), study_id:p.study_id});
-  if(r && r.ok){ toast('تم الحذف.', 2500, 'ok'); loadPending(); } else toast('تعذر الحذف.');
+  if(r && r.ok){
+    writeArchive(readArchive().filter(e=>String(e.record.study_id)!==String(p.study_id)));
+    renderRecords(); toast('تم الحذف.', 2500, 'ok'); loadPending();
+  } else toast('تعذر الحذف.');
 });
 function fillForm(r){
   resetForm();
@@ -1199,6 +1202,7 @@ function renderRecords(){
       <div class="rec-actions">
         <button type="button" class="rec-btn" data-act="view" data-uid="${e.uid}">👁️ عرض</button>
         <button type="button" class="rec-btn" data-act="report" data-uid="${e.uid}">🖨️ تقرير</button>
+        <button type="button" class="rec-btn del" data-act="dellocal" data-uid="${e.uid}">🗑️</button>
         <button type="button" class="rec-btn pri" data-act="clin" data-uid="${e.uid}">🩺 ${hasClin?'تعديل':'إضافة'} البيانات السريرية</button>
       </div>
       <div class="rec-detail hidden" id="det-${e.uid}"></div>
@@ -1210,6 +1214,13 @@ $('#recList').addEventListener('click', ev=>{
   const b = ev.target.closest('.rec-btn'); if(!b) return;
   const e = readArchive().find(x=>x.uid===b.dataset.uid); if(!e) return;
   if(b.dataset.act==='report'){ showReport(mergedFor(e)); return; }
+  if(b.dataset.act==='dellocal'){
+    const unsent = e.status!=='synced';
+    askConfirm(`حذف ${e.record.study_id||'هذه الاستمارة'} (${e.record.patient_name||'بدون اسم'}) من هذا الجهاز فقط؟` +
+      (unsent ? '\n⚠️ هذه الاستمارة لم تصل إلى Google Sheets بعد، وستُفقد نهائياً.' : '\nتبقى نسختها في Google Sheets.'), '🗑️ نعم، احذف من الجهاز', 'إلغاء', true)
+      .then(ok=>{ if(!ok) return; writeArchive(readArchive().filter(x=>x.uid!==e.uid && !(x.kind==='update' && e.record.study_id && x.record.study_id===e.record.study_id))); renderRecords(); updateBar(); toast('حُذفت من هذا الجهاز.', 2500, 'ok'); });
+    return;
+  }
   if(b.dataset.act==='view'){
     const d = document.getElementById('det-'+e.uid);
     if(d.classList.contains('hidden')){ d.innerHTML = recordHTML(mergedFor(e)); d.classList.remove('hidden'); b.textContent='🔼 إخفاء'; }
