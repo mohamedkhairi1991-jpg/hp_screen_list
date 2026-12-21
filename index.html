@@ -358,7 +358,7 @@ input[readonly]{background:#f1f5f9}
 /* ===================== CONFIG ===================== */
 const SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbxBmz4bNJWjPpjlWNU8zsag_JrXnQucTxNwZV4SVFJ7IyUUXmVcG9-pYXwZ0SHbR8zc/exec";
 const SHARED_SECRET = "mousl_hp_panal";   // must equal SECRET in Code.gs
-const APP_VERSION   = "19";
+const APP_VERSION   = "20";
 const ARCHIVE_KEY   = "hp_ibn_sina_records_v2";
 const CLINIC_NAME   = "عيادة الدكتور رامي الحيالي";
 // The researcher PIN is NOT stored in this page. It is checked by Code.gs (STAFF_PIN there).
@@ -1031,6 +1031,11 @@ function updateBar(){
   } else bar.classList.remove('show');
 }
 window.addEventListener('online', ()=>{ updateBar(); syncAll(true); });
+// keep retrying unsent forms every minute while the page is open
+setInterval(()=>{
+  if(navigator.onLine && !syncing && readArchive().some(e=>['pending','server_old','auth_error'].indexOf(e.status)>=0)) syncAll(true);
+}, 60000);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && navigator.onLine) syncAll(true); });
 window.addEventListener('offline', ()=>{ updateBar(); toast('انقطع الاتصال — سيتم الحفظ على الجهاز.', 3000, 'warn'); });
 $('#syncNowBtn').addEventListener('click', ()=>syncAll(false));
 
