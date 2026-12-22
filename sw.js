@@ -1,5 +1,5 @@
 /* Service worker for the HP questionnaire: lets the form open and work without internet. */
-const CACHE = 'hp-form-v20';
+const CACHE = 'hp-form-v21';
 const CORE = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {
@@ -26,7 +26,7 @@ self.addEventListener('fetch', (e) => {
     e.respondWith(
       fetch(req, { cache: 'no-cache' })
         .then((res) => {
-          if (res && res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
+          if (res && res.ok && !url.searchParams.has('check')) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(req, copy)); }
           return res;
         })
         .catch(() => caches.match(req).then((hit) => hit || caches.match('./index.html')))

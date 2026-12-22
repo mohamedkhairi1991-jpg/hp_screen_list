@@ -183,6 +183,8 @@ input[readonly]{background:#f1f5f9}
   .rp-tbl td,.rp-tbl th{padding:4px 7px}
   .rp-title{margin:6px 0 4px}
 }
+.send-status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:14px;padding:10px 14px;border-radius:12px;border:1.5px solid #6ee7b7;background:#ecfdf5;color:#065f46;font-size:.84rem}
+.send-status.wait{border-color:#f59e0b;background:#fffbeb;color:#92400e}
 .staff-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:18px 8px 6px}
 .staff-link{background:none;border:1px solid #cbd5e1;border-radius:999px;padding:6px 14px;font-family:inherit;font-size:.78rem;color:#64748b;cursor:pointer}
 .staff-on{font-size:.8rem;font-weight:800;color:#1e3a8a;background:#dbeafe;border-radius:999px;padding:5px 12px}
@@ -308,7 +310,9 @@ input[readonly]{background:#f1f5f9}
   </section>
 
 </form>
+<div class="send-status hidden" id="sendStatus"></div>
 <div class="staff-bar">
+  <button type="button" class="staff-link" id="testSendBtn">📶 فحص الإرسال</button>
   <button type="button" class="staff-link" id="staffLoginBtn">🔒 دخول الطبيب</button>
   <span class="staff-on hidden" id="staffOn">🩺 وضع الطبيب</span>
   <button type="button" class="staff-link hidden" id="toRecordsLink">📂 الاستمارات السابقة</button>
@@ -358,7 +362,7 @@ input[readonly]{background:#f1f5f9}
 /* ===================== CONFIG ===================== */
 const SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbxBmz4bNJWjPpjlWNU8zsag_JrXnQucTxNwZV4SVFJ7IyUUXmVcG9-pYXwZ0SHbR8zc/exec";
 const SHARED_SECRET = "mousl_hp_panal";   // must equal SECRET in Code.gs
-const APP_VERSION   = "20";
+const APP_VERSION   = "21";
 const ARCHIVE_KEY   = "hp_ibn_sina_records_v2";
 const CLINIC_NAME   = "عيادة الدكتور رامي الحيالي";
 // The researcher PIN is NOT stored in this page. It is checked by Code.gs (STAFF_PIN there).
@@ -427,40 +431,66 @@ const SECTIONS = [
      {k:'indirect_birds_details',label:'التفاصيل',type:'multi',other:true,
        opts:[['neighbor_pigeons','جيران يربون حمام'],['neighbor_poultry','جيران يربون دواجن'],['market','التردد على أسواق الطيور'],['breeders','زيارة مربي الطيور'],['other','أخرى']]},
      'years']),
-   Q('استخدام وسائد (مخدات)، ألحفة، أو ملابس محشوة بالريش الطبيعي (ريش البط/الإوز/الدجاج):','feathers',YN9,['years']),
+   Q('التعرض لفضلات الطيور في مزرعة، مصنع، أو في المنزل (سطح، حظيرة، شرفة، أو ساحة) حتى لو لم تربِّ طيوراً:','bird_droppings',YN,['status','years']),
+   Q('استخدام وسائد (مخدات)، ألحفة، سترات محشوة، أو منفضات من الريش الطبيعي (ريش البط/الإوز/الدجاج):','feathers',YN9,['years']),
    Q('استخدام أو تنجيد فُرش ووسائد من الصوف الطبيعي أو القطن المخزون منذ فترة طويلة (خاصة في أماكن رطبة):','wool_cotton',YN,['years']),
    Q('تربية أو مخالطة حيوانات أخرى (أغنام، أبقار، ماعز، خيول، أرانب) أو التعامل مع الصوف الخام والجلود:','other_animals',YN,[
      {k:'other_animals_type',label:'النوع (يمكن اختيار أكثر من نوع)',type:'multi',req:true,other:true,
        opts:[['sheep','أغنام'],['cattle','أبقار'],['goats','ماعز'],['horses','خيول / حمير'],['rabbits','أرانب'],['wool_leather','صوف خام / جلود'],['other','أخرى']]},
+     'status','years']),
+   Q('العمل أو التعامل المتكرر مع أي مما يلي: الفراء، حيوانات المختبر، الخفافيش، مسحوق السمك، الأصداف البحرية، أو لفائف المومياوات؟','animal_products',YN,[
+     {k:'animal_products_type',label:'النوع (يمكن اختيار أكثر من نوع)',type:'multi',req:true,other:true,zero:true,
+       opts:[['fur','فراء / جلود حيوانات'],['lab_animals','حيوانات المختبر (بول، مصل، جلود)'],['bats','خفافيش أو فضلاتها'],['fishmeal','وجبات / مسحوق السمك'],
+             ['snail_shell','أصداف الحلزون البحري (رخويات)'],['pearl','محار اللؤلؤ'],['mummy','لفائف المومياوات'],['other','أخرى']]},
      'status','years'])
  ]},
  {id:'s3', title:'ثالثاً: الفطريات والعفن والرطوبة المنزلية', sub:'Fungi & Domestic Mold', qs:[
    Q('وجود رطوبة، تقشّر صبغ، أو عفن ظاهر (أسود/أخضر/أبيض) على جدران البيت، السقف، الحمامات، أو السرداب:','mold',YN,['status','years']),
    Q('حدوث تسرب مياه مستمر، رطوبة في الأساسات، أو طفح/فيضان سابق في المنزل:','water_leak',YN,['years']),
+   Q('وجود خشب رطب أو متعفن في المنزل أو مكان العمل:','wet_wood',YN,['years']),
+   Q('وجود سرداب (قبو) رطب أو ملوث بالعفن في المنزل أو مكان العمل:','basement',YN,['years']),
+   Q('استخدام دش أو حمام غير مهوّى (بدون شباك أو ساحبة هواء):','shower_unvent',YN,['years']),
+   Q('استخدام حصائر من القش (الحصيرة):','straw_mat',YN,['years']),
    Q('طبيعة البناء والتهوية:','building',
      [['1','بناء حديث (بلوك / سمنت)'],['2','بناء قديم (حجر حلّان وجص أو سقف خشبي/جندل)']],
      [{k:'poor_vent',label:'هل تهوية المنزل ضعيفة أو لا تدخله الشمس جيداً؟',type:'radio',opts:YN,req:true,always:true}],{vertical:true}),
    Q('استخدام المبردات الصحراوية (الماء وحشوات القش أو الكرتون) في الصيف:','evap_cooler',YN,[
-     {k:'evap_cooler_cleaned',label:'تُنظف وتُبدل حشواتها بانتظام؟',type:'radio',opts:YN,req:true},
-     {k:'evap_cooler_mold',label:'تنبعث منها رائحة عفن أو تظهر طحالب خضراء؟',type:'radio',opts:YN,req:true}]),
-   Q('استخدام أجهزة التكييف (السبلت أو المركزي):','ac',YN,[
-     {k:'ac_cleaned',label:'تُنظف فلاترها ومجاري تصريف الماء بانتظام؟',type:'radio',opts:YN,req:true}],{noex:true}),
+     {k:'evap_cooler_cleaned',label:'تُنظف وتُبدل حشواتها بانتظام (كل 4–6 أسابيع مثلاً)؟',type:'radio',opts:YN,req:true},
+     {k:'evap_cooler_mold',label:'تنبعث منها رائحة عفن، أو تظهر طحالب، أو يتغير لون الحشوات أو الماء؟',type:'radio',opts:YN,req:true},
+     {k:'evap_cooler_improve',label:'هل تتحسن الأعراض عند الابتعاد عن مكان المبردة؟',type:'radio',opts:YN9,req:true}]),
+   Q('استخدام أجهزة التكييف أو التدفئة (الشباكي، السبلت، أو المركزي HVAC):','ac',YN,[
+     {k:'ac_type',label:'نوع الجهاز (يمكن اختيار أكثر من نوع)',type:'multi',req:true,zero:true,
+       opts:[['window','شباكي'],['split','سبلت'],['central','مركزي (HVAC)']]},
+     {k:'ac_cleaned',label:'تُنظف فلاترها ومجاري الهواء وتصريف الماء بانتظام؟',type:'radio',opts:YN,req:true},
+     {k:'ac_mold',label:'هل لاحظت رطوبة أو نمو عفن داخل الجهاز أو المجاري الهوائية؟',type:'radio',opts:YN9,req:true},
+     {k:'ac_improve',label:'هل تتحسن الأعراض عند إيقاف الجهاز أو مغادرة المكان؟',type:'radio',opts:YN9,req:true}],{noex:true}),
+   Q('استخدام مدفأة زيتية بمروحة:','oil_heater',YN,[],{noex:true}),
    Q('تخزين المؤونة الغذائية (حنطة، برغل، بهارات، أعشاب)، السجاد، أو الكتب والكراتين في مخزن أو سرداب رطب:','damp_storage',YN,[
      {k:'damp_storage_type',label:'النوع',type:'multi',other:true,
        opts:[['food','مؤونة غذائية'],['carpets','سجاد'],['books','كتب / كراتين'],['other','أخرى']]},
      'years']),
-   Q('وجود نباتات ظل داخلية كثيرة (تربة رطبة داخل الغرف) أو العناية بحديقة منزلية ذات تربة رطبة وأوراق متحللة:','plants',YN,['years'])
+   Q('وجود نباتات ظل داخلية كثيرة (تربة رطبة داخل الغرف) أو العناية بحديقة منزلية ذات تربة رطبة وأوراق متحللة:','plants',YN,['years']),
+   Q('العزف على آلة نفخية خشبية أو نحاسية (الساكسفون، الباسون، البوق، القربة، الناي أو المطبج):','wind_instrument',YN,['years'])
  ]},
  {id:'s4', title:'رابعاً: المياه الملوثة والرذاذ', sub:'NTM & Water Aerosols', qs:[
-   Q('استخدام أجهزة ترطيب الهواء (Humidifiers) أو أجهزة التبخير المنزلي بالماء بشكل متكرر:','humidifier',YN,['years']),
+   Q('استخدام أجهزة ترطيب الهواء (Humidifiers)، نوافير الرذاذ، أو أجهزة التبخير المنزلي بالماء بشكل متكرر:','humidifier',YN,['years']),
    Q('وجود خزانات مياه (تانكيات) مكشوفة، آبار، أو أنابيب مياه قديمة يظهر فيها ركود أو طحالب/روائح:','water_tanks',YN9,['years']),
    Q('التعرض المتكرر لرذاذ المياه في البيئة أو العمل (مرشات التبريد الرذاذي في المقاهي والمطاعم، محطات غسل السيارات، المسابح المغلقة، أو الحمامات البخارية الشعبية):','water_aerosols',YN,[
      {k:'water_aerosols_details',label:'المصدر',type:'multi',other:true,
-       opts:[['misting','مرشات رذاذ (مقاهي / مطاعم)'],['carwash','غسل سيارات'],['pool','مسابح مغلقة'],['steam','حمامات بخارية'],['other','أخرى']]},
-     'years'])
+       opts:[['misting','مرشات رذاذ (مقاهي / مطاعم)'],['carwash','غسل سيارات'],['pool','مسابح مغلقة / عمل منقذ'],['steam','حمامات بخارية'],['other','أخرى']]},
+     'years']),
+   Q('الاستخدام المتكرر لحوض استحمام ساخن (جاكوزي) أو ساونا:','hot_tub',YN,[
+     {k:'hot_tub_type',label:'النوع',type:'multi',req:true,zero:true,opts:[['jacuzzi','جاكوزي / حوض ساخن'],['sauna','ساونا']]},'years']),
+   Q('وجود نافورة ماء في البيت أو محل العمل:','fountain',YN,[
+     {k:'fountain_cleaned',label:'هل تُنظف بانتظام؟',type:'radio',opts:YN,req:true},
+     {k:'fountain_mold',label:'هل لاحظت علامات تعفن أو تغيراً في رائحة الماء؟',type:'radio',opts:YN,req:true}]),
+   Q('استخدام جهاز ضغط الهواء الإيجابي (CPAP) أو جهاز تنفس منزلي يحتوي على مرطّب ماء:','cpap',YN,[
+     {k:'cpap_cleaned',label:'هل يُنظف خزان الماء بانتظام؟',type:'radio',opts:YN,req:true},
+     {k:'cpap_tapwater',label:'هل يُستخدم ماء الحنفية دون تعقيم؟',type:'radio',opts:YN,req:true}]),
+   Q('استخدام مكواة بخارية:','steam_iron',YN,[],{noex:true})
  ]},
  {id:'s5', title:'خامساً: الزراعة والمواد العضوية والغبار الغذائي', sub:'Thermophilic Bacteria & Organic Dusts',
-  gate:{text:'هل سبق أن عملت أو عشت في بيئة زراعية، أو تعاملت بشكل متكرر مع الحبوب، التبن، الأغذية، الخشب، أو التنور الطيني؟',
+  gate:{text:'هل سبق أن عملت أو عشت في بيئة زراعية، أو تعاملت بشكل متكرر مع الحبوب، التبن، الأعلاف، السماد، الخشب، أو التنور الطيني، أو عملت في إنتاج وتجهيز الأغذية (ألبان، سكر، شاي، تبغ، فطر وغيرها)؟',
         no:'لا (تجاوز القسم الخامس وانتقل للسادس)', yes:'نعم (أكمل الفقرات أدناه)',
         skip:'✓ تم تجاوز القسم الخامس — اضغط "التالي" للمتابعة.'}, qs:[
    Q('الزراعة، البستنة، أو التعامل مع السماد العضوي (الكمبوست/الدبال/مخلفات الحيوانات):','farming',YN,['status','years']),
@@ -471,19 +501,38 @@ const SECTIONS = [
      {k:'spices_cheese_type',label:'النوع',type:'multi',other:true,
        opts:[['spices','عطارة / بهارات'],['coffee','طحن قهوة / شاي'],['herbs','أعشاب مجففة'],['cheese','أجبان محلية'],['pickles','مخللات'],['other','أخرى']]},
      'years']),
-   Q('العمل في النجارة، المناشر، معامل الأثاث، أو التنجيد/الندافة (نشارة الخشب، القطن، الصوف):','wood_upholstery',YN,['status','years'])
+   Q('العمل في النجارة، المناشر، معامل الأثاث، أو التنجيد/الندافة (نشارة الخشب، القطن، الصوف):','wood_upholstery',YN,['status','years']),
+   Q('التعامل المتكرر مع تبن، علف، سيلاج، أو حبوب متعفنة أو تعرضت للرطوبة (في المزرعة أو العمل):','moldy_feed',YN,['status','years']),
+   Q('التقليب المنتظم للسماد العضوي، أوراق الأشجار، أو نشارة الخشب في المنزل أو العمل:','compost_turning',YN,['status','years']),
+   Q('هل عملت في أي من المجالات الزراعية التالية: بيت زجاجي، فطر، تبغ، قصب السكر، شاي، رش العنب، متاجر الأعلاف، أو السايلو؟','agri_work',YN,[
+     {k:'agri_work_type',label:'المجال (يمكن اختيار أكثر من مجال)',type:'multi',req:true,other:true,zero:true,
+       opts:[['greenhouse','مزرعة / بيت زجاجي'],['mushroom','مزارع أو مصانع الفطر'],['tobacco','نباتات التبغ'],['sugarcane','صناعة السكر / بقايا القصب (الباغاس)'],
+             ['tea_farm','مزارع الشاي'],['vineyard_spray','رش العنب (كبريتات النحاس)'],['feed','متاجر / مصانع الأعلاف'],['silo','مستودعات الحبوب (سايلو)'],['other','أخرى']]},
+     'status','years']),
+   Q('هل عملت في إنتاج أو تجهيز أي من المواد الغذائية التالية: نقانق مجففة، بطاطا، بصل، فليفلة، شاي أخضر، مأكولات بحرية، شعير ومالت، نبيذ، ألبان وأجبان، أو ذرة؟','food_work',YN,[
+     {k:'food_work_type',label:'النوع (يمكن اختيار أكثر من نوع)',type:'multi',req:true,other:true,zero:true,
+       opts:[['salami','سلامي / نقانق مجففة'],['potato','بطاطا'],['onion','بصل'],['pepper','فليفلة (تقطيع)'],['green_tea','شاي أخضر'],['seafood','مأكولات بحرية'],
+             ['malt','شعير / مالت / بيرة'],['wine','صناعة النبيذ'],['dairy','معامل ألبان / تعتيق أو غسل الجبن'],['corn','ذرة مخزونة / طحن الذرة'],['other','أخرى']]},
+     'status','years'])
  ]},
  {id:'s6', title:'سادساً: المستضدات الصناعية والكيميائية', sub:'Occupational & Chemical Antigens',
-  gate:{text:'هل سبق أن عملت في معامل، ورش صناعية (الحي الصناعي)، صباغة، أو مختبرات؟',
+  gate:{text:'هل سبق أن عملت في معامل، ورش صناعية (الحي الصناعي)، تصليح سيارات، صباغة، مختبرات، مطابع، لباخة جص، حفر آبار، أو جمع النفايات؟',
         no:'لا (تجاوز القسم السادس وانتقل للسابع)', yes:'نعم (أكمل الفقرات أدناه)',
         skip:'✓ تم تجاوز القسم السادس — اضغط "التالي" للمتابعة.'}, qs:[
-   Q('الخراطة، الحدادة، أو ورش المعادن التي تستخدم سوائل التبريد والتشحيم (Metalworking fluids):','metalworking',YN,['status','years']),
-   Q('ورش صبغ السيارات (الرش)، الأصباغ، البلاستيك، الفوم العازل (الإيزوسيانات/البولي يوريثان)، أو اللواصق الصناعية:','paint_foam',YN,['status','years']),
+   Q('الخراطة، الحدادة، أو ورش المعادن التي تستخدم سوائل التبريد والتشحيم (Metalworking fluids):','metalworking',YN,[
+     {k:'metalworking_mist',label:'تعرض متكرر لضباب أو بخار سوائل التبريد؟',type:'radio',opts:YN,req:true},'status','years']),
+   Q('ورش صبغ السيارات (الرش)، الأصباغ والدهانات، المذيبات، الراتنجات، البلاستيك، الفوم العازل (الإيزوسيانات/البولي يوريثان)، أو اللواصق الصناعية:','paint_foam',YN,['status','years']),
    Q('معامل النسيج، الغزل، الخياطة الصناعية، أو مغاسل وتنظيف السجاد:','textile_carpet',YN,['status','years']),
    Q('المختبرات، المصانع الدوائية، معامل المنظفات والإنزيمات، أو فرز وتدوير النفايات والكارتون:','labs_chemicals',YN,[
      {k:'labs_chemicals_type',label:'النوع',type:'multi',other:true,
        opts:[['lab','مختبرات'],['pharma','مصانع دوائية'],['detergent','منظفات / إنزيمات'],['waste','فرز وتدوير النفايات / الكارتون'],['other','أخرى']]},
-     'years'])
+     'years']),
+   Q('هل عملت في أي من المهن أو المعامل التالية؟ (مشغّل آلات، جمع القمامة، حفر الآبار، لباخة الجص، لحام البلاستيك، الإيبوكسي، المطابع، الفلين، تصليح السيارات، مستحضرات التجميل وغيرها)','ind_work',YN,[
+     {k:'ind_work_type',label:'المهنة (يمكن اختيار أكثر من مهنة)',type:'multi',req:true,other:true,zero:true,
+       opts:[['machine_op','مشغّل آلات'],['garbage','جامع قمامة'],['well_digger','حفّار آبار'],['plaster','لبّاخ جص'],['plastic_weld','لحّام بلاستيك'],
+             ['epoxy','راتنجات الإيبوكسي'],['printing','مطابع'],['car_aircraft','تصليح سيارات / صناعة طائرات'],['cork','مصنع فلّين'],['esparto','ألياف الإسبارتو (الحلفاء)'],
+             ['wood_pulp','لب الخشب / الورق'],['cosmetics','إنتاج مستحضرات التجميل'],['nylon','ألياف النايلون / المخمل'],['pyrethrum','مبيدات البيرثروم'],['other','أخرى']]},
+     'status','years'])
  ]},
  {id:'s7', title:'سابعاً: التقييم الزمني والوقائي', sub:'الخطوة الأخيرة قبل الإرسال', qs:[
    Q('ارتداء الكمامة الواقية أثناء التعرض للمصادر المذكورة:','mask',
@@ -494,6 +543,9 @@ const SECTIONS = [
      [['1','نعم'],['0','لا'],['9','غير متأكد']],[],{noex:true}),
    Q('هل ترتبط زيادة الأعراض بموسم معين من السنة؟','season',
      [['1','الصيف (فترة المبردات)'],['2','الشتاء (إغلاق النوافذ والرطوبة)'],['3','الربيع / الخريف (الحصاد / الطيور)'],['4','طوال السنة']],[],{vertical:true,noex:true}),
+   Q('هل تستنشق بشكل متكرر أي مواد أخرى في البيت أو العمل (مثل القاصر ومواد التنظيف)؟','inhaled',YN,[
+     {k:'inhaled_type',label:'ما هي؟ (يمكن اختيار أكثر من مادة)',type:'multi',req:true,other:true,zero:true,
+       opts:[['bleach','قاصر'],['cleaners','مواد تنظيف'],['insecticide','مبيدات حشرية'],['other','أخرى']]}],{noex:true}),
    Q('هل يوجد أي تعرض، هواية، أو مادة أخرى لم تُذكر وتشك أنها تزيد أعراضك؟','other_exposure',YN,[
      {k:'other_exposure_details',label:'اذكر التفاصيل',type:'textarea',ph:'اكتب أي تعرض أو مادة أخرى...'}],{noex:true})
  ]},
@@ -890,7 +942,7 @@ function gather(sec, rec){
   sec.fields.forEach(f=>{
     const vis = isVisible(f.name);
     if(f.type==='multi'){
-      const v = vis ? getVal(f.name) : null;
+      const v = vis ? getVal(f.name) : ((f.zero && (gateOff || getVal(f.when[0])==='0')) ? [] : null);
       f.opts.forEach(o=>{ rec[f.name+'_'+o[0]] = v===null ? '' : (v.indexOf(o[0])>=0 ? 1 : 0); });
       return;
     }
@@ -900,6 +952,7 @@ function gather(sec, rec){
   });
 }
 function domainValue(secId, rec){
+  if(secId==='s3' && rec.s3_ac===1 && rec.s3_ac_mold===1) return 1;   // mold inside the air conditioner
   const exs = SECTIONS.find(s=>s.id===secId).fields.filter(f=>f.ex).map(f=>rec[f.name]);
   if(exs.indexOf(1)>=0) return 1;
   if(exs.indexOf(9)>=0) return 9;
@@ -960,16 +1013,20 @@ function updateChips(){
 }
 
 /* ===================== STORAGE & SYNC ===================== */
-function readArchive(){ try{ return JSON.parse(localStorage.getItem(ARCHIVE_KEY)||'[]'); }catch(e){ return []; } }
+function readArchive(){
+  let raw = null;
+  try{ raw = localStorage.getItem(ARCHIVE_KEY); const a = JSON.parse(raw||'[]'); return Array.isArray(a) ? a : []; }
+  catch(e){ try{ if(raw) localStorage.setItem(ARCHIVE_KEY+'_damaged', raw); }catch(x){} return []; }
+}
 function writeArchive(a){ try{ localStorage.setItem(ARCHIVE_KEY, JSON.stringify(a)); return true; }catch(e){ return false; } }
 function setStatus(uid, status, sid){
   const a = readArchive(), e = a.find(x=>x.uid===uid);
-  if(e){ e.status = status; if(sid && e.kind==='new') e.record.study_id = sid; writeArchive(a); }
+  if(e){ e.status = status; if(status==='synced') e.sent_at = new Date().toISOString(); if(sid && e.kind==='new') e.record.study_id = sid; writeArchive(a); }
 }
 async function postApi(body){
   if(!SCRIPT_URL) return {ok:false, error:'not_configured'};
   if(!navigator.onLine) return {ok:false, error:'offline'};
-  const c = new AbortController(), t = setTimeout(()=>c.abort(), 25000);
+  const c = new AbortController(), t = setTimeout(()=>c.abort(), 45000);   // slow mobile internet
   try{
     const res = await fetch(SCRIPT_URL, {method:'POST', headers:{'Content-Type':'text/plain;charset=utf-8'},
       body: JSON.stringify(Object.assign({secret:SHARED_SECRET}, body)), signal:c.signal, redirect:'follow'});
@@ -977,7 +1034,12 @@ async function postApi(body){
   }catch(e){ return {ok:false, error:'network'}; }
   finally{ clearTimeout(t); }
 }
-function postEntry(entry){ return postApi({kind:entry.kind, record:entry.record}); }
+const inFlight = new Set();   // never send the same form twice at the same moment
+async function postEntry(entry){
+  inFlight.add(entry.uid);
+  try{ return await postApi({kind:entry.kind, record:entry.record}); }
+  finally{ inFlight.delete(entry.uid); }
+}
 function staffPin(){ try{ return sessionStorage.getItem(STAFF_KEY+'_pin') || ''; }catch(e){ return window._hpPin || ''; } }
 function statusFrom(r){
   if(r && r.ok) return 'synced';
@@ -991,26 +1053,64 @@ const BAD = ['duplicate','not_found','auth_error','server_old'];
 let syncing = false;
 async function syncAll(silent){
   if(syncing) return; syncing = true; updateBar();
-  let done = 0, issues = 0;
-  // refused forms (old script / wrong secret) are retried too, so they reach the sheet once the script is fixed
-  const pend = readArchive().filter(e=>['pending','server_old','auth_error'].indexOf(e.status)>=0 || (!silent && e.status==='not_found'));
-  // new forms first, so their numbers exist before clinical updates are sent
-  pend.sort((a,b)=>(a.kind==='new'?0:1)-(b.kind==='new'?0:1));
-  for(const e of pend){
-    const r = await postEntry(e);
-    const st = statusFrom(r);
-    if(st==='pending') break;
-    setStatus(e.uid, st, r && r.study_id);
-    if(st==='synced') done++; else issues++;
-  }
-  syncing = false; updateBar();
+  let done = 0, issues = 0, failed = 0, tried = 0;
+  try{
+    // refused forms (old script / wrong secret) are retried too, so they reach the sheet once the script is fixed
+    const pend = readArchive().filter(e=>!inFlight.has(e.uid) && (['pending','server_old','auth_error'].indexOf(e.status)>=0 || (!silent && e.status==='not_found')));
+    // new forms first, so their numbers exist before clinical updates are sent
+    pend.sort((a,b)=>(a.kind==='new'?0:1)-(b.kind==='new'?0:1));
+    tried = pend.length;
+    for(const e of pend){
+      const r = await postEntry(e);
+      const st = statusFrom(r);
+      if(st==='pending'){
+        failed++;
+        if(r && (r.error==='network' || r.error==='offline')) break;   // no connection: stop and retry later
+        continue;                                                     // one form refused by the server must not block the others
+      }
+      setStatus(e.uid, st, r && r.study_id);
+      if(st==='synced'){
+        done++;
+        // the finished screen of this form still says "waiting": turn it into a confirmed one
+        if(curStep==='done' && e.uid===lastUid) showDone('synced', doneKind(r, e.record), r.study_id, e.record);
+      } else issues++;
+    }
+  } finally { syncing = false; updateBar(); }
   if(mode==='records') renderRecords();
-  if(done) toast(`✓ تمت مزامنة ${done} استمارة مع Google Sheets`, 3500, 'ok');
+  if(done) toast(`✓ وصلت ${done} استمارة إلى Google Sheets`, 3500, 'ok');
   else if(issues) toast('بعض الاستمارات تحتاج مراجعة (افتح الاستمارات السابقة).');
-  else if(!silent && pend.length) toast('تعذر الاتصال بالخادم. البيانات محفوظة بأمان على الجهاز.');
-  else if(!silent) toast('لا توجد استمارات بانتظار الإرسال.', 2500, 'ok');
+  else if(!silent && failed) toast('لم تصل بعد. البيانات محفوظة على الجهاز وستُعاد المحاولة تلقائياً.');
+  else if(!silent && !tried) toast('لا توجد استمارات بانتظار الإرسال.', 2500, 'ok');
 }
+let lastUid = null;
+function doneKind(res, record){ return (res && res.where==='pending') ? (record.source==='patient' ? 'patient' : 'incomplete') : 'new'; }
+/* sending status of this device: visible to the nurse without the PIN (numbers and times only, no names) */
+function renderSendStatus(){
+  const el = $('#sendStatus'); if(!el) return;
+  const forms = readArchive().filter(e=>e.kind==='new');
+  el.classList.toggle('hidden', !forms.length);
+  if(!forms.length) return;
+  const ok = forms.filter(e=>e.status==='synced'), wait = forms.length - ok.length, last = ok[ok.length-1];
+  const when = last && last.sent_at ? new Date(last.sent_at).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'}) : '';
+  el.classList.toggle('wait', wait>0);
+  el.innerHTML = `<b>${wait ? `⏳ ${wait} لم تصل بعد` : '✅ كل استمارات هذا الجهاز وصلت'}</b><span>وصلت: ${ok.length}${last ? ` · آخرها <bdi dir="ltr">${esc(last.record.study_id||'')}</bdi>${when ? ` <bdi dir="ltr">${when}</bdi>` : ''}` : ''}</span>`;
+}
+async function testConnection(){
+  const b = $('#testSendBtn'); if(b.disabled) return;
+  b.disabled = true; const old = b.textContent; b.textContent = 'جاري الفحص...';
+  try{
+    const r = await postApi({kind:'ping'});          // writes nothing to the sheet
+    if(r && (r.ok || r.error==='unknown_kind')){
+      if(readArchive().some(e=>e.status!=='synced')) await syncAll(false);
+      else toast('✅ الإرسال يعمل، ولا توجد استمارات عالقة على هذا الجهاز.', 4500, 'ok');
+    } else if(r && r.error==='offline') toast('📴 لا يوجد إنترنت على هذا الجهاز. الاستمارات تُحفظ وتُرسل لاحقاً.', 5000, 'warn');
+    else if(r && r.error==='unauthorized') toast('⚠️ الخادم رفض الاتصال (الرمز السري غير مطابق). أبلغ الطبيب.', 5000);
+    else toast('⚠️ الإنترنت موجود لكن تعذر الوصول إلى Google. ستُعاد المحاولة تلقائياً.', 5000, 'warn');
+  } finally { b.disabled = false; b.textContent = old; }
+}
+$('#testSendBtn').addEventListener('click', testConnection);
 function updateBar(){
+  renderSendStatus();
   const a = readArchive();
   const pend = a.filter(e=>e.status==='pending').length;
   const bad = a.filter(e=>BAD.indexOf(e.status)>=0).length;
@@ -1031,10 +1131,10 @@ function updateBar(){
   } else bar.classList.remove('show');
 }
 window.addEventListener('online', ()=>{ updateBar(); syncAll(true); });
-// keep retrying unsent forms every minute while the page is open
+// keep retrying unsent forms every 20 seconds while the page is open
 setInterval(()=>{
   if(navigator.onLine && !syncing && readArchive().some(e=>['pending','server_old','auth_error'].indexOf(e.status)>=0)) syncAll(true);
-}, 60000);
+}, 20000);
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible' && navigator.onLine) syncAll(true); });
 window.addEventListener('offline', ()=>{ updateBar(); toast('انقطع الاتصال — سيتم الحفظ على الجهاز.', 3000, 'warn'); });
 $('#syncNowBtn').addEventListener('click', ()=>syncAll(false));
@@ -1056,7 +1156,7 @@ submitBtn.addEventListener('click', async ()=>{
 async function submitNew(){
   const record = buildRecord();
   const entry = {uid:newUid(), kind:'new', record, status:'pending'};
-  record.client_uid = entry.uid;
+  record.client_uid = entry.uid; lastUid = entry.uid;
   const archive = readArchive(); archive.push(entry);
   const saved = writeArchive(archive);
   const res = await postEntry(entry);
@@ -1065,7 +1165,7 @@ async function submitNew(){
     toast('تعذر الحفظ على الجهاز ولا يوجد اتصال. لا تغلق الصفحة وحاول مرة أخرى.'); return;
   }
   if(saved) setStatus(entry.uid, st, res && res.study_id);
-  showDone(st, (res && res.where==='pending') ? (record.source==='patient' ? 'patient' : 'incomplete') : 'new', res && res.study_id, record);
+  showDone(st, doneKind(res, record), res && res.study_id, record);
   updateBar();
   if(st==='synced') syncAll(true);
 }
@@ -1399,7 +1499,11 @@ const SHORT = {
   s5_farming:'زراعة / بستنة / سماد عضوي', s5_hay_tandoor:'قش / تبن / أعلاف / حطب التنور', s5_grains:'حبوب مخزونة',
   s5_flour_bakery:'مطاحن / مخابز (غبار الطحين)', s5_spices_cheese:'عطارة / بهارات / أعشاب / أجبان ومخللات', s5_wood_upholstery:'نجارة / مناشر / تنجيد وندافة',
   s6_metalworking:'سوائل تشغيل المعادن (خراطة / حدادة)', s6_paint_foam:'أصباغ / رش سيارات / فوم وإيزوسيانات / لواصق',
-  s6_textile_carpet:'نسيج / غزل / غسل سجاد', s6_labs_chemicals:'مختبرات / مصانع دوائية / منظفات / تدوير نفايات'
+  s2_bird_droppings:'التعرض لفضلات الطيور', s2_animal_products:'منتجات حيوانية خاصة',
+  s3_wet_wood:'خشب رطب أو متعفن', s3_basement:'سرداب رطب أو ملوث', s3_shower_unvent:'حمام غير مهوّى', s3_straw_mat:'حصائر قش', s3_wind_instrument:'العزف على آلة نفخية',
+  s4_hot_tub:'جاكوزي / ساونا', s4_fountain:'نافورة ماء', s4_cpap:'CPAP / جهاز تنفس مع مرطّب',
+  s5_moldy_feed:'تبن / علف / حبوب متعفنة', s5_compost_turning:'تقليب السماد أو الأوراق أو النشارة', s5_agri_work:'عمل زراعي', s5_food_work:'إنتاج / تجهيز أغذية',
+  s6_ind_work:'مهن صناعية', s6_textile_carpet:'نسيج / غزل / غسل سجاد', s6_labs_chemicals:'مختبرات / مصانع دوائية / منظفات / تدوير نفايات'
 };
 const DOMAIN_OF = {s2:'avian', s3:'fungi', s4:'water', s5:'agri', s6:'chem'};
 const isOne = v => String(v)==='1';
@@ -1459,6 +1563,12 @@ function itemOf(q, r){
     if(isOne(r.s3_evap_cooler_mold)){ heavy = true; parts.push('عفن / طحالب'); }
     if(String(r.s3_evap_cooler_cleaned)==='0'){ heavy = true; parts.push('لا تُنظف بانتظام'); }
   }
+  if(base==='s4_fountain' && isOne(r.s4_fountain_mold)){ heavy = true; parts.push('علامات تعفن'); }
+  if(base==='s4_cpap'){
+    if(String(r.s4_cpap_cleaned)==='0'){ heavy = true; parts.push('الخزان لا يُنظف بانتظام'); }
+    if(isOne(r.s4_cpap_tapwater)){ heavy = true; parts.push('ماء حنفية دون تعقيم'); }
+  }
+  if(base==='s6_metalworking' && isOne(r.s6_metalworking_mist)){ heavy = true; parts.push('ضباب سوائل التبريد'); }
   if(heavy) score++;
   return {t:SHORT[base]||cleanLabel(m.label), d:parts.join(' · '), score:Math.min(3, score), raw:score};
 }
@@ -1478,7 +1588,8 @@ function exposureProfile(r){
       if(sid==='s3'){
         if(String(r.s3_building)==='2') items.push({t:'بناء قديم (حجر وجص / سقف خشبي)', d:'', score:1});
         if(isOne(r.s3_poor_vent)) items.push({t:'تهوية ضعيفة', d:'', score:1});
-        if(isOne(r.s3_ac) && String(r.s3_ac_cleaned)==='0') items.push({t:'مكيف لا تُنظف فلاتره', d:'', score:1});
+        if(isOne(r.s3_ac) && isOne(r.s3_ac_mold)) items.push({t:'رطوبة أو عفن داخل جهاز التكييف', d:String(r.s3_ac_cleaned)==='0'?'لا يُنظف بانتظام':'', score:2});
+        else if(isOne(r.s3_ac) && String(r.s3_ac_cleaned)==='0') items.push({t:'مكيف لا تُنظف فلاتره', d:'', score:1});
       }
     }
     let level = items.length ? Math.max(...items.map(i=>i.score)) : (unknown.length ? 9 : 0);
@@ -1542,10 +1653,13 @@ function buildReport(r){
   const sup = [];
   if(isOne(r.s1_flu)) sup.push('نوبات تشبه الإنفلونزا بعد التواجد في مكان معين');
   if(String(r.s7_avoidance)==='1') sup.push('تحسن الأعراض عند الابتعاد عن البيت أو العمل');
+  if(isOne(r.s3_evap_cooler_improve)) sup.push('تحسن الأعراض عند الابتعاد عن المبردة');
+  if(isOne(r.s3_ac_improve)) sup.push('تحسن الأعراض عند إيقاف التكييف أو مغادرة المكان');
   if(isOne(r.s7_pre_onset)) sup.push('التعرض كان موجوداً قبل ظهور الأعراض');
   if(v(r.s7_season) && String(r.s7_season)!=='4') sup.push('زيادة الأعراض في موسم: ' + ans('s7_season', r));
   if(order.length && String(r.s7_mask)==='3') sup.push('لا يستخدم الكمامة أثناء التعرض');
   if(sup.length) concl += `<p style="margin-top:4px"><b>معطيات داعمة:</b> ${sup.map(esc).join('؛ ')}.</p>`;
+  if(isOne(r.s7_inhaled)) concl += `<p><b>مواد يستنشقها بشكل متكرر:</b> ${esc([ans('s7_inhaled_type', r), v(r.s7_inhaled_type_other_txt)].filter(Boolean).join('، ')||'لم تُحدد')}</p>`;
   if(isOne(r.s7_other_exposure) && v(r.s7_other_exposure_details)) concl += `<p><b>ذكر المريض أيضاً:</b> ${esc(r.s7_other_exposure_details)}</p>`;
   h += `<div class="rp-concl"><h3>الخلاصة</h3>${concl}</div>`;
 
@@ -1740,6 +1854,7 @@ async function checkForUpdate(){
 }
 setTimeout(checkForUpdate, 2500);
 document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') checkForUpdate(); });
+try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}   // ask the browser not to evict saved forms
 $('#form_date').value = todayStr();
 refresh(); updateBar();
 startForm(); updateStaffUI();
