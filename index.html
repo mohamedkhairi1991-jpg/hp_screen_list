@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0f766e" />
-<title>استبيان التعرضات – عيادة الدكتور رامي الحيالي</title>
+<title>استمارة التعرض للمواد العضوية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -69,8 +69,6 @@ input[readonly]{background:#f1f5f9}
 .skip-notice{display:none;background:#ecfdf5;border:1px solid #10b981;color:#065f46;padding:14px;border-radius:12px;text-align:center;font-weight:700;font-size:.92rem}
 .skip-notice.show{display:block}
 .info-box{background:var(--primary-bg);border:1px solid #99f6e4;border-radius:12px;padding:14px;font-size:.92rem;color:#134e4a;margin-bottom:14px}
-.consent-box{display:flex;align-items:flex-start;gap:10px;padding:14px;background:#f8fafc;border:1.5px solid var(--border);border-radius:12px;cursor:pointer}
-.consent-box input{width:22px;height:22px;accent-color:var(--primary);margin-top:3px;flex-shrink:0}
 .mode-btn{display:block;width:100%;text-align:right;background:#fff;border:1.5px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:10px;font-family:inherit;cursor:pointer;box-shadow:var(--shadow)}
 .mode-btn strong{display:block;font-size:1.02rem;color:var(--primary-dark)}
 .mode-btn span{font-size:.85rem;color:var(--muted)}
@@ -206,8 +204,7 @@ input[readonly]{background:#f1f5f9}
 <header class="app-header">
   <div class="header-top">
     <div>
-      <h1 class="header-title">استبيان التهاب الرئة بفرط التحسس (HP)</h1>
-      <p class="header-sub" id="clinicName">عيادة الدكتور رامي الحيالي</p>
+      <h1 class="header-title">استمارة التعرض للمواد العضوية</h1>
     </div>
     <div class="header-badges">
       <div class="net-badge" id="netBadge">متصل</div>
@@ -230,7 +227,7 @@ input[readonly]{background:#f1f5f9}
   <!-- MODE -->
   <!-- START -->
   <section class="step active" data-step="start">
-    <div class="section-banner"><h2>ملء الاستبيان</h2><p>يرجى الإجابة بدقة، وإذا لم تفهم سؤالاً اسأل الممرضة أو الطبيب</p></div>
+    <div class="section-banner"><h2>ملء الاستمارة</h2><p>يرجى الإجابة بدقة، وإذا لم تفهم سؤالاً اسأل الممرضة أو الطبيب</p></div>
     <div class="info-box">
       <strong>رقم الاستمارة يُعطى تلقائياً</strong> عند الإرسال (مثال: HP-0001).<br>
       تشمل الأسئلة التالية <strong>أي تعرض حالي أو سابق</strong> (حتى لو انتهى قبل سنوات، وخصوصاً قبل ظهور ضيق النفس أو السعال)، سواء في البيت، السطح، الحديقة، العمل، أو عند الجيران.
@@ -250,12 +247,7 @@ input[readonly]{background:#f1f5f9}
       </div>
     </div>
     <div class="q-card">
-      <label class="q-label">الموافقة على المشاركة البحثية</label>
-      <p style="font-size:.88rem;color:var(--muted);margin-top:0">تُستخدم الإجابات لأغراض طبية وبحثية في عيادة الدكتور رامي الحيالي مع الحفاظ على سرية المعلومات وعدم نشر أي بيانات شخصية.</p>
-      <label class="consent-box">
-        <input type="checkbox" id="consent">
-        <span><strong>أوافق طوعاً على المشاركة</strong> في هذا الاستبيان البحثي وأؤكد صحة المعلومات قدر الإمكان.</span>
-      </label>
+      <p style="font-size:.9rem;color:var(--muted);margin:0">🔒 تساعد إجاباتك الطبيب على معرفة المواد التي تعرضت لها. معلوماتك الشخصية سرية.</p>
     </div>
   </section>
 
@@ -300,7 +292,7 @@ input[readonly]{background:#f1f5f9}
   <section class="step" data-step="done">
     <div class="success-card">
       <div class="success-icon" id="successIcon">✓</div>
-      <h2 id="successTitle" style="margin:0 0 8px;color:#065f46">شكراً لمشاركتك!</h2>
+      <h2 id="successTitle" style="margin:0 0 8px;color:#065f46">شكراً لك!</h2>
       <div id="successId"></div>
       <p id="successMsg" style="color:var(--muted);margin:0 0 18px"></p>
       <button type="button" class="btn btn-print block hidden" id="doneReportBtn" style="margin-bottom:8px">🖨️ عرض وطباعة التقرير</button>
@@ -362,9 +354,8 @@ input[readonly]{background:#f1f5f9}
 /* ===================== CONFIG ===================== */
 const SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbxBmz4bNJWjPpjlWNU8zsag_JrXnQucTxNwZV4SVFJ7IyUUXmVcG9-pYXwZ0SHbR8zc/exec";
 const SHARED_SECRET = "mousl_hp_panal";   // must equal SECRET in Code.gs
-const APP_VERSION   = "21";
+const APP_VERSION   = "22";
 const ARCHIVE_KEY   = "hp_ibn_sina_records_v2";
-const CLINIC_NAME   = "عيادة الدكتور رامي الحيالي";
 // The researcher PIN is NOT stored in this page. It is checked by Code.gs (STAFF_PIN there).
 // After the first online login, this device keeps only a hash of it so the researcher can log in offline.
 const STAFF_KEY = "hp_staff_session";
@@ -565,7 +556,9 @@ const SECTIONS = [
      {k:'bal_result',label:'نتيجة الغسل القصبي (Wash / BAL) – يمكن اختيار أكثر من نتيجة',type:'multi',other:true,req:true,when:['bronch',['1']],
        opts:[['lymphocytosis','زيادة اللمفاويات (Lymphocytosis)'],['neutrophilia','زيادة العدلات (Neutrophilia)'],['eosinophilia','زيادة الحمضات (Eosinophilia)'],
              ['afb','AFB / TB موجب'],['fungal','زرع فطري موجب'],['bacterial','نمو بكتيري'],['malignant','خلايا خبيثة'],
-             ['normal','طبيعي / سلبي'],['pending','النتيجة لم تصدر بعد'],['other','أخرى']]}])
+             ['normal','طبيعي / سلبي'],['pending','النتيجة لم تصدر بعد'],['other','أخرى']]}]),
+   F('استخدام البيانات في البحث العلمي',[
+     {k:'research_consent',label:'هل وافق المريض على استخدام بياناته في البحث؟',type:'radio',opts:[['1','نعم'],['0','لا'],['9','لم يُسأل']]}])
  ]}
 ];
 
@@ -841,7 +834,7 @@ function showStep(id, keepScroll){
     submitBtn.classList.toggle('hidden', !last);
     prevBtn.classList.toggle('hidden', idx===0 && mode==='form');
     prevBtn.textContent = (idx===0 && mode!=='form') ? '← القائمة' : 'السابق';
-    nextBtn.textContent = id==='start' ? 'ابدأ الاستبيان ←' : 'التالي ←';
+    nextBtn.textContent = id==='start' ? 'ابدأ ←' : 'التالي ←';
     submitBtn.textContent = submitLabel();
     $('#progressFill').style.width = Math.round((idx+1)/flow.length*100)+'%';
     $('#stepBadge').textContent = TITLES[id];
@@ -852,7 +845,7 @@ function showStep(id, keepScroll){
   if(id==='clin') updateChips();
   if(!keepScroll) window.scrollTo({top:0, behavior:'smooth'});
 }
-function submitLabel(){ return mode==='clinical' ? 'حفظ البيانات ✓' : (mode==='review' ? (reviewTarget && reviewTarget._tab==='approved' ? 'حفظ التعديلات ✓' : 'حفظ / اعتماد ✓') : 'إنهاء الاستبيان ✓'); }
+function submitLabel(){ return mode==='clinical' ? 'حفظ البيانات ✓' : (mode==='review' ? (reviewTarget && reviewTarget._tab==='approved' ? 'حفظ التعديلات ✓' : 'حفظ / اعتماد ✓') : 'إنهاء الاستمارة ✓'); }
 function resetForm(){
   form.reset(); refresh();
   form.querySelectorAll('.fld.warn').forEach(n=>n.classList.remove('warn'));
@@ -880,7 +873,7 @@ function updateStaffUI(){
   showStep(curStep, true);   // refresh buttons (e.g. s7 gets "Next" to the researcher page)
 }
 
-/* ===================== WARNINGS (nothing is mandatory except consent) ===================== */
+/* ===================== WARNINGS (patients must answer; the doctor may skip with a second press) ===================== */
 function short(t){ t = String(t||''); return t.length>50 ? t.slice(0,50)+'…' : t; }
 function checkStep(id){
   const list = [];
@@ -905,9 +898,6 @@ function checkStep(id){
   return list;
 }
 function canProceed(id){
-  if(id==='start' && !$('#consent').checked){
-    toast('الموافقة على المشاركة البحثية ضرورية قبل البدء.'); return false;
-  }
   const list = checkStep(id);
   if(!list.length){ warnedFor = null; return true; }
   const strict = !isStaff();               // patients must answer everything
@@ -984,7 +974,7 @@ function buildRecord(){
   rec.patient_phone = $('#patient_phone').value.trim();
   rec.form_date = $('#form_date').value;
   rec.filled_by = isStaff() ? (getVal('filled_by') ? Number(getVal('filled_by')) : '') : 3;
-  rec.consent = 1;
+  rec.consent = (reviewTarget && reviewTarget.consent!=null) ? reviewTarget.consent : '';
   SECTIONS.forEach(sec=>{ if(sec.id!=='clin') gather(sec, rec); });
   if(isStaff()){
     gatherClin(rec);
@@ -1228,7 +1218,7 @@ function showDone(st, kind, sid, record){
   icon.classList.toggle('warn', st!=='synced');
   $('#successId').innerHTML = sid ? `<div style="font-size:.85rem;color:var(--muted)">رقم الاستمارة</div><div class="id-big">${esc(sid)}</div>` : '';
   if(st==='synced' && kind==='patient'){
-    icon.textContent='✓'; title.style.color='#065f46'; title.textContent='شكراً لمشاركتك!';
+    icon.textContent='✓'; title.style.color='#065f46'; title.textContent='شكراً لك!';
     msg.textContent = 'تم إرسال الاستمارة إلى الفريق الطبي. احتفظ برقم الاستمارة وأعطه للطبيب.';
   } else if(st==='synced' && kind==='incomplete'){
     icon.textContent='📥'; icon.classList.add('warn'); title.style.color='#92400e'; title.textContent='حُفظت في قائمة غير المكتملة';
@@ -1383,7 +1373,6 @@ function fillForm(r){
   $('#patient_name').value = r.patient_name || '';
   $('#patient_phone').value = r.patient_phone || '';
   if(r.form_date) $('#form_date').value = String(r.form_date).slice(0,10);
-  $('#consent').checked = String(r.consent)==='1';
   setVal('filled_by', r.filled_by);
   SECTIONS.forEach(sec=>{
     if(sec.gate) setVal(sec.id+'_gate', r[sec.id+'_gate']);
@@ -1616,10 +1605,9 @@ function buildReport(r){
   const F = (k, x) => `<div class="rp-f"><span>${esc(k)}</span><b>${esc(x||'—')}</b></div>`;
 
   let h = `<div class="rp-head">
-      <div class="rp-clinic">${esc(CLINIC_NAME)}<small>تقييم التعرضات البيئية والمهنية</small></div>
+      <div class="rp-clinic">تقرير التعرض للمواد العضوية<small>ORGANIC EXPOSURE REPORT</small></div>
       <div class="rp-meta">رقم الاستمارة: <b>${esc(r.study_id||'—')}</b><br>تاريخ الاستمارة: <b>${esc(r.form_date||todayStr())}</b></div>
     </div>
-    <div class="rp-title"><h1>تقرير تقييم التعرض</h1><span>EXPOSURE ASSESSMENT REPORT</span></div>
     <div class="rp-h">بيانات المريض</div>
     <div class="rp-grid">
       ${F('الاسم', r.patient_name)}${F('العمر / الجنس', [age, sex].filter(Boolean).join(' / '))}
@@ -1642,7 +1630,7 @@ function buildReport(r){
   const order = pos.slice().sort((a,b)=>b.level-a.level || b.top-a.top || b.items.length-a.items.length);
   let concl = '';
   if(!order.length){
-    concl = `<p>لم يُسجَّل أي تعرض بيئي أو مهني إيجابي ضمن المجالات الخمسة المشمولة بالاستبيان.</p>`;
+    concl = `<p>لم يُسجَّل أي تعرض بيئي أو مهني إيجابي ضمن المجالات الخمسة المشمولة بالاستمارة.</p>`;
   } else {
     const main = order[0];
     const mainItems = main.items.slice().sort((a,b)=>(b.raw||b.score)-(a.raw||a.score)).map(i=>i.t).slice(0,2);
@@ -1698,7 +1686,7 @@ function exportAll(){
   const recs = mergedRecords();
   if(!recs.length) return toast('لا توجد استمارات للتصدير.');
   const rows = recs.map(r=>ALL_KEYS.map(k=>csvCell(r[k])).join(','));
-  download(`HP_Study_${todayStr()}.csv`, ALL_KEYS.join(',')+'\n'+rows.join('\n'));
+  download(`Exposure_Forms_${todayStr()}.csv`, ALL_KEYS.join(',')+'\n'+rows.join('\n'));
 }
 function exportCodebook(){
   const rows = [['variable','label','values']];
@@ -1706,7 +1694,7 @@ function exportCodebook(){
   add('timestamp','Entry time (ISO)','text'); add('client_uid','Internal unique id','text');
   add('study_id','Study ID (automatic, HP-0001...)','text'); add('patient_name','Patient name (optional)','text');
   add('patient_phone','Phone (optional)','text'); add('form_date','Form date','date');
-  add('filled_by','Filled by','1=doctor; 2=nurse; 3=patient'); add('consent','Consent','1=yes');
+  add('filled_by','Filled by','1=doctor; 2=nurse; 3=patient'); add('consent','Research consent ticked by the patient (forms before 26 Dec 2026 only)','1=yes; blank=not asked on the form, see clin_research_consent');
   SECTIONS.forEach(sec=>{
     if(sec.gate) add(sec.id+'_gate','Gate: '+sec.gate.text,'0=no (section skipped, items coded 0); 1=yes');
     sec.fields.forEach(f=>{
