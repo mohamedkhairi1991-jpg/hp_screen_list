@@ -1,5 +1,5 @@
 /* Service worker for the HP questionnaire: lets the form open and work without internet. */
-const CACHE = 'hp-form-v23';
+const CACHE = 'hp-form-v24';
 const CORE = ['./', './index.html'];
 
 self.addEventListener('install', (e) => {

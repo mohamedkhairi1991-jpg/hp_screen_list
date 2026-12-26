@@ -181,6 +181,13 @@ input[readonly]{background:#f1f5f9}
   .rp-tbl td,.rp-tbl th{padding:4px 7px}
   .rp-title{margin:6px 0 4px}
 }
+.draft-card{background:#fffbeb;border:1.5px solid #f59e0b;border-radius:var(--radius);padding:14px 16px;margin-bottom:14px}
+.draft-card h3{margin:0 0 8px;font-size:.98rem;color:#92400e}
+.draft-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-top:1px dashed #fcd34d}
+.draft-row div{flex:1;min-width:0;font-size:.86rem;color:#78350f}
+.draft-row b{display:block;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.draft-row button{border:none;border-radius:10px;padding:10px 14px;font-family:inherit;font-weight:700;font-size:.9rem;cursor:pointer;background:var(--primary);color:#fff}
+.draft-row button.del{background:#fde68a;color:#78350f;padding:10px 12px}
 .send-status{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;margin-top:14px;padding:10px 14px;border-radius:12px;border:1.5px solid #6ee7b7;background:#ecfdf5;color:#065f46;font-size:.84rem}
 .send-status.wait{border-color:#f59e0b;background:#fffbeb;color:#92400e}
 .staff-bar{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px;padding:18px 8px 6px}
@@ -228,6 +235,7 @@ input[readonly]{background:#f1f5f9}
   <!-- START -->
   <section class="step active" data-step="start">
     <div class="section-banner"><h2>ملء الاستمارة</h2><p>أجب عن أي تعرض حالي أو سابق، حتى لو انتهى قبل سنوات.</p></div>
+    <div class="draft-card hidden" id="draftCard"></div>
     <div class="q-card">
       <div class="fld">
         <label class="sub-label" for="patient_name">اسم المريض <span class="opt-note">(اختياري)</span></label>
@@ -348,7 +356,7 @@ input[readonly]{background:#f1f5f9}
 /* ===================== CONFIG ===================== */
 const SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbxBmz4bNJWjPpjlWNU8zsag_JrXnQucTxNwZV4SVFJ7IyUUXmVcG9-pYXwZ0SHbR8zc/exec";
 const SHARED_SECRET = "mousl_hp_panal";   // must equal SECRET in Code.gs
-const APP_VERSION   = "23";
+const APP_VERSION   = "24";
 const ARCHIVE_KEY   = "hp_ibn_sina_records_v2";
 // The researcher PIN is NOT stored in this page. It is checked by Code.gs (STAFF_PIN there).
 // After the first online login, this device keeps only a hash of it so the researcher can log in offline.
@@ -837,6 +845,8 @@ function showStep(id, keepScroll){
     $('#stepBadge').textContent = id==='done' ? 'مكتمل ✓' : (id==='records' ? 'السجلات' : '—');
   }
   if(id==='clin') updateChips();
+  if(id==='start') renderDrafts();
+  saveDraft();
   if(!keepScroll) window.scrollTo({top:0, behavior:'smooth'});
 }
 function submitLabel(){ return mode==='clinical' ? 'حفظ البيانات ✓' : (mode==='review' ? (reviewTarget && reviewTarget._tab==='approved' ? 'حفظ التعديلات ✓' : 'حفظ / اعتماد ✓') : 'إنهاء الاستمارة ✓'); }
@@ -846,13 +856,80 @@ function resetForm(){
   $('#form_date').value = todayStr();
 }
 function startForm(){
+  clearTimeout(draftTimer); setCurDraft(null);
   mode = 'form'; clinTarget = null; reviewTarget = null; resetForm();
   $('#chipsWrap').classList.remove('hidden');
   $('#clinTarget').classList.add('hidden');
   $('#filledByCard').classList.remove('hidden');
   showStep('start');
 }
+/* ---- unfinished forms: saved on this device after every answer, reopened at the same page ---- */
+const DRAFT_KEY = 'hp_drafts_v1', DRAFT_CUR = 'hp_draft_current', DRAFT_DAYS = 3;
+let draftId = null, draftTimer = null;
+function readDrafts(){
+  try{
+    const a = JSON.parse(localStorage.getItem(DRAFT_KEY)||'[]');
+    return (Array.isArray(a) ? a : []).filter(d=>d && d.id && d.vals && Date.now()-d.at < DRAFT_DAYS*86400000);
+  }catch(e){ return []; }
+}
+function writeDrafts(a){ try{ localStorage.setItem(DRAFT_KEY, JSON.stringify(a.slice(-10))); }catch(e){} }
+function setCurDraft(id){ draftId = id; try{ id ? sessionStorage.setItem(DRAFT_CUR, id) : sessionStorage.removeItem(DRAFT_CUR); }catch(e){} }
+function saveDraft(){
+  clearTimeout(draftTimer);
+  if(mode!=='form' || flowFor('form').indexOf(curStep)<0 || !formTouched()) return;
+  const vals = {};
+  form.querySelectorAll('[name]').forEach(el=>{
+    if(el.type==='radio'){ if(el.checked) vals[el.name] = el.value; }
+    else if(el.type==='checkbox'){ if(el.checked) (vals[el.name] = vals[el.name] || []).push(el.value); }
+    else if(el.value.trim()!=='') vals[el.name] = el.value;
+  });
+  if(!draftId) setCurDraft(Date.now()+'-'+Math.random().toString(36).slice(2,8));
+  const a = readDrafts().filter(d=>d.id!==draftId);
+  a.push({id:draftId, at:Date.now(), step:curStep, vals});
+  writeDrafts(a);
+}
+function queueDraft(){ clearTimeout(draftTimer); draftTimer = setTimeout(saveDraft, 250); }
+function dropDraft(id){
+  clearTimeout(draftTimer);
+  writeDrafts(readDrafts().filter(d=>d.id!==id));
+  if(id===draftId) setCurDraft(null);
+}
+function resumeDraft(id){
+  const d = readDrafts().find(x=>x.id===id); if(!d) return false;
+  startForm(); setCurDraft(d.id);
+  Object.keys(d.vals).forEach(n=>{
+    const v = d.vals[n];
+    if(Array.isArray(v)) v.forEach(x=>{ const el = form.querySelector(`[name="${n}"][value="${x}"]`); if(el) el.checked = true; });
+    else setVal(n, v);
+  });
+  refresh();
+  const flow = flowFor('form');
+  showStep(flow.indexOf(d.step)>=0 ? d.step : 's7');
+  if(d.step==='clin' && !isStaff()) toast('رجعت الاستمارة. ادخل كطبيب لإكمال قسم الطبيب.', 4500, 'warn');
+  else toast('✓ رجعت الاستمارة من المكان الذي توقفت عنده', 3500, 'ok');
+  return true;
+}
+function renderDrafts(){
+  const el = $('#draftCard'), list = mode==='form' ? readDrafts().filter(d=>d.id!==draftId).reverse() : [];
+  el.classList.toggle('hidden', !list.length);
+  el.innerHTML = list.length ? '<h3>📝 استمارة لم تكتمل</h3>' + list.map(d=>{
+    const when = new Date(d.at).toLocaleString('en-GB',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'});
+    return `<div class="draft-row"><div><b>${esc(d.vals.patient_name||'بدون اسم')}</b>${esc(TITLES[d.step]||'')} · <bdi dir="ltr">${when}</bdi></div>
+      <button type="button" data-dact="go" data-id="${esc(d.id)}">إكمال</button><button type="button" class="del" data-dact="del" data-id="${esc(d.id)}" aria-label="حذف">🗑️</button></div>`;
+  }).join('') : '';
+}
+$('#draftCard').addEventListener('click', async ev=>{
+  const b = ev.target.closest('[data-dact]'); if(!b) return;
+  if(b.dataset.dact==='go'){ saveDraft(); resumeDraft(b.dataset.id); return; }
+  if(await askConfirm('حذف هذه الاستمارة غير المكتملة؟', '🗑️ نعم، احذفها', 'إلغاء', true)){ dropDraft(b.dataset.id); renderDrafts(); }
+});
+form.addEventListener('change', queueDraft);
+form.addEventListener('input', queueDraft);
+window.addEventListener('pagehide', saveDraft);
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='hidden') saveDraft(); });
+
 function openRecords(){
+  saveDraft();
   if(!isStaff()) return;
   mode = 'records'; reviewTarget = null; renderRecords(); showStep('records'); loadPending();
 }
@@ -1148,6 +1225,7 @@ async function submitNew(){
   if(!saved && st!=='synced'){
     toast('تعذر الحفظ على الجهاز ولا يوجد اتصال. لا تغلق الصفحة وحاول مرة أخرى.'); return;
   }
+  dropDraft(draftId);
   if(saved) setStatus(entry.uid, st, res && res.study_id);
   showDone(st, doneKind(res, record), res && res.study_id, record);
   updateBar();
@@ -1839,7 +1917,11 @@ document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState=
 try{ if(navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(()=>{}); }catch(e){}   // ask the browser not to evict saved forms
 $('#form_date').value = todayStr();
 refresh(); updateBar();
-startForm(); updateStaffUI();
+{
+  let cur = null; try{ cur = sessionStorage.getItem(DRAFT_CUR); }catch(e){}
+  if(!(cur && resumeDraft(cur))) startForm();   // same tab reloaded: continue directly
+}
+updateStaffUI();
 if(navigator.onLine) syncAll(true);
 </script>
 </body>
