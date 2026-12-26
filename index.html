@@ -227,11 +227,7 @@ input[readonly]{background:#f1f5f9}
   <!-- MODE -->
   <!-- START -->
   <section class="step active" data-step="start">
-    <div class="section-banner"><h2>ملء الاستمارة</h2><p>يرجى الإجابة بدقة، وإذا لم تفهم سؤالاً اسأل الممرضة أو الطبيب</p></div>
-    <div class="info-box">
-      <strong>رقم الاستمارة يُعطى تلقائياً</strong> عند الإرسال (مثال: HP-0001).<br>
-      تشمل الأسئلة التالية <strong>أي تعرض حالي أو سابق</strong> (حتى لو انتهى قبل سنوات، وخصوصاً قبل ظهور ضيق النفس أو السعال)، سواء في البيت، السطح، الحديقة، العمل، أو عند الجيران.
-    </div>
+    <div class="section-banner"><h2>ملء الاستمارة</h2><p>أجب عن أي تعرض حالي أو سابق، حتى لو انتهى قبل سنوات.</p></div>
     <div class="q-card">
       <div class="fld">
         <label class="sub-label" for="patient_name">اسم المريض <span class="opt-note">(اختياري)</span></label>
@@ -246,9 +242,7 @@ input[readonly]{background:#f1f5f9}
         <input type="date" id="form_date" name="form_date">
       </div>
     </div>
-    <div class="q-card">
-      <p style="font-size:.9rem;color:var(--muted);margin:0">🔒 تساعد إجاباتك الطبيب على معرفة المواد التي تعرضت لها. معلوماتك الشخصية سرية.</p>
-    </div>
+    <p style="font-size:.85rem;color:var(--muted);margin:0;text-align:center">🔒 معلوماتك سرية</p>
   </section>
 
   <div id="sectionSteps"></div>
@@ -354,7 +348,7 @@ input[readonly]{background:#f1f5f9}
 /* ===================== CONFIG ===================== */
 const SCRIPT_URL    = "https://script.google.com/macros/s/AKfycbxBmz4bNJWjPpjlWNU8zsag_JrXnQucTxNwZV4SVFJ7IyUUXmVcG9-pYXwZ0SHbR8zc/exec";
 const SHARED_SECRET = "mousl_hp_panal";   // must equal SECRET in Code.gs
-const APP_VERSION   = "22";
+const APP_VERSION   = "23";
 const ARCHIVE_KEY   = "hp_ibn_sina_records_v2";
 // The researcher PIN is NOT stored in this page. It is checked by Code.gs (STAFF_PIN there).
 // After the first online login, this device keeps only a hash of it so the researcher can log in offline.
